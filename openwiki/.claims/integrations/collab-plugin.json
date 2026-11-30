@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:832d6a5aa005d725e258b20cdada6ba1111e4f3db8113286852489df6a11b274",
+  "claims": [
+    {
+      "id": "claim_c75ebaf39b744cd897a6cc3eed6484f3",
+      "statement": "The collab plugin is hooks-only: hooks/hooks.json loads a single module, ./register.tsx, which registers all session hooks, transcript observers, the /collab command, and the pane UI.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/hooks.json",
+          "version": "repo-file-v1:sha256:d842d789476d67282d0f04b7e5fdc68a3d981ccec65dd79cfa2d11eed13fb828"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_73e4372e7b854031a21b8df8442f647a",
+      "statement": "The plugin's manifest declares its threads server as mcpServers.collab with type http and a URL only, with no headers, so the threads themselves live on the hosted collab MCP server outside this repository.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ee3dfbb4c3f46f18b53eeaaf24bf17f",
+      "statement": "The collab plugin is published from upstream psd401/psd-collab-mcp as recorded in plugins/collab/.publish-source; it is not developed in this repository, so fixes must be made upstream and re-published rather than hand-edited under plugins/collab/.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L20-L22",
+          "version": "repo-lines-v1:sha256:9ff68c0f15e45f8b16c6431c07d9a8a90e03c907aac40685038bfab9895d885a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNhYTVjYzcyZjNhNDg0NTg4YzIxZDNmYTc2ZTA5ODQ2MGY5NTFiZGU0ZGYyYmYzYzExMDI0NTY3MTIzMDg1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhMmJlYWY1YjVlZDc5MDg5MmU4N2EwY2I1MzQwYjgyZTQwNzUwNmI1MzU1ODQyYjIxMmU3YzY2OTg3YWYwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc3OWYzNDhjZjVjMTExNWFiOTU2MmE1NWRmMTZkMGU5YmU2MzRjM2JkMGIzYTgwNTQwYTE5Y2ZhZWFjN2M3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdhNzU3OTk3M2ZiMDZkZGEzZjcwYzIyMzhjNDIxYTFlMDBkZjE2MjEwZGUzMjY3ZGJhYTgyZDRhZTZmNjJkYSJ9"
+        },
+        {
+          "resource": "repo://plugins/collab/.publish-source",
+          "version": "repo-file-v1:sha256:6eba4282a0fbd3852868277c85df16c3345b26911629700f27000f27f63111e6"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0b9b395129b478b89651b666e1b94f2",
+      "statement": "The plugin version in plugins/collab/.claude-plugin/plugin.json equals the collab entry's version in the marketplace manifest (2.6.1 at the last publish), so the publish keeps the two in step.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:495555a4360df3270c8be0585ae6497544926ba3f6e56afba268e5d5dfee9475"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c0f773c387d4b1fa014e2917db26572",
+      "statement": "Each session runs its own inbox-check timer: session.start performs one check and registers a 30-second tick, and the tick asks the server every 30 seconds while the session is active.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_59b4d57982154e82929d8a90d485beb2",
+      "statement": "A session becomes resting when no prompt has come for 30 minutes, nothing is listened to, and the pane is closed; a resting session asks the server only every 5 minutes, and a prompt, a listened thread, or an open pane returns it to normal polling.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a8109b1d48b41b3993e806d37f209fd",
+      "statement": "After a check that asked the server, the session saves { at, threads, names } under the machine-wide store key checked, where at is the time the request began; other sessions on the same machine reuse that record instead of calling the server while it is under 25 seconds old (under 5 minutes while resting).",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8a96d97a6ff42b88612927c273c52f6",
+      "statement": "A failed inbox check saves nothing to the shared check record, so the last good check remains available to the other sessions on the machine.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts#L394-L410",
+          "version": "repo-lines-v1:sha256:42d79cfc7526341dfca9396a07537af48e48d8083f5afcc829d11c171b05a1a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmY2Y5OWE0NmJjMjMyMDhiNzlhZWJjNzVjOWNmYjBiOWZmM2QwYzBjMjg0MWQxZDg4YWM0YjJiNmRjOWFjZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMTRkNThhOTgxNzk1MzBiMzJhNmQ1YzAwMWNhMTcxMjQxMDEzMDRkZTZkOWM2MzVhYTU3YTUzZjA0YmI3YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxNDI3Y2JjOGUzYTY5ZjVhNDc3YTA4YTM2NjRjYTIwZGE2ZGI0YWUwODcwOGYxMmVlNDIyZmRhOTFiOWJlNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65a57a0fda334883b2007a86b8fa43a8",
+      "statement": "sharedCheckOf rejects a stored shared check unless its at is a number, its threads is an array, and its names is an object, so a malformed record is ignored and the session asks the server.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f2465d8523c40898013e51100eb66d6",
+      "statement": "Whole-inbox checks, requested after a pane action, before the pane opens, or while the pane is open, never use the shared check record and fetch every page, while timer checks with the pane closed stop at the first page holding a thread not waiting on the person.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts#L89-L110",
+          "version": "repo-lines-v1:sha256:d663666d0f86d3e10746874cfceb9ac98f8666671b50d488638d24311fb4669b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMTZjMzdmYWViMGRjMmY1NTM4ZjI1NzAzMGMzZGQ5NTI2MTU4NGZlYjc5OGUwYmU4OGVlYWJlMmJjZGJiOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMzkyZDg2N2VhNWY5OTlkZWZhZGY2NDUzNjkwZDA2MmY4YTlmYTU1MGQzM2Y2MDA4YzM4N2RlM2E0NGVhYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZDQxNDcwNWM2Mzc5MDNhMTE3N2YwODYyODY2ZmJlMmQ5MDM5ZjNkNTkwMjgyYmQyMjk4NGYwMzAxNGY1OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYzJkODY4YmM5ZmEyMTRhZDM1ZDcxMDYxMmY4M2U0MjRiODg0YzEwZWZjNzMyZmVkZTQ4YmNkNDgzMGE0ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba3f449bcbb747e097626def4f571c34",
+      "statement": "Every psd_collab_inbox_check and psd_collab_thread_read call the plugin makes carries plugin_version read from its own plugin.json, and omits the argument when the file cannot be read or its version is not a string.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts#L72-L86",
+          "version": "repo-lines-v1:sha256:3574d6494d42101ed7483ccd7174a6fc4045a92542125fcfde002569ccb17a17:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YmFhODE1NzYyNWVmMDFlNmE5ZmIzNTcxZTQyNjQ3NjkxOGI5Y2YyMmM1NDdjMmIwYWNhM2FkYTk2OGVmZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MGQ1OTE1MmQyNjc4MzViYzg4YTZkZjk4MGZjNDdkNjZmYjM1MmI5MTBlYjhiNjFlNzFiYTEwNDkwMzk5YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0YTgwMTY1Yjg2MTk1MWYxNzU0ZGNkYzA2ODE3MWJhZGU4NjBlNzgyNmQxMjU5NGZlNjExMjM2M2I2Y2VkMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDFhYjEzZjMyNTk4ZDY4YmE2MWVjYTU3MGViOTg4NjY2NDgzMGU1MmZkMzU2OWQ4NmUzNWEwMmEzMzgyODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7c7191a73d748f5b4a28ac157fc8d7e",
+      "statement": "The server, not the plugin, logs plugin_version and removes it before a tool runs; no tool schema lists it, so Claude never sees the argument. This behavior is upstream-only and cannot be checked in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_155b7a7816f8423b9abf7f71f7333917",
+      "statement": "The plugin registers no tool.call hook for Claude's collab calls because Claude Code's Code Mode refuses to start beside such hooks; hooks.test.ts fails if a registered event matches any event in the refused list, and it requires session.append to be hooked.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/hooks.test.ts",
+          "version": "repo-file-v1:sha256:5e278cb6c366ac219cb1bdb3a768265e3ab122dade5cbb03e7a381b73260ba7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc6d9238b7a54c79bf4ed8456d611eb9",
+      "statement": "The plugin learns of Claude's collab sends and inbox checks from transcript rows: the response row remembers each tool_use whose name is a send or an inbox check, and the tool-result row with the same id pairs with it, forgets the id, and passes the call's arguments and answer text on.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_44d6b6c7ef7c4aaba94c30bc809a3999",
+      "statement": "The transcript observers never fail a row: each catches its own errors into the debug log and passes the row on unchanged, and a failure after a send is logged without changing the stored result.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/listen.test.ts#L195-L205",
+          "version": "repo-lines-v1:sha256:8e742647395a5c425ca6c429f3cb1239295b90bade45face1cd72693ae38479f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOWQwZTZlNmMwYmVmOTVhNGIyYjdlOGRjOWIyYjIwMDA4NDYxY2FiM2I3YWYwMmQ1N2ExY2E4MGM1ZDNjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYzNmZmQyZGJjYWEzMDhmMTZiNDNlNjM2YjRjOGEyMWJjZTI5ODliN2FmOGFjYzlhOWRiZDkzNzE2NWMyMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjYmMwYmQ3MTk4MTcxNDUxZWE2MWRjMjRmZTU5MzkzMDUyMGE2ZDhmZmEyNGQzMmFjYTFlMWI3YmNmNDFkOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60e8c8dc5af94318bd83534ce17cad48",
+      "statement": "A send whose result row is an error sets no last-sent thread and shows no toast; a successful send's thread is read from its result JSON thread_id, else from the thread_id argument of a message send, else from the newest thread with the same title for a started thread.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/listen.test.ts#L121-L180",
+          "version": "repo-lines-v1:sha256:c3c1df8cc2270db6a14c6842a1893841ce0337a7283886625560f171d2e9df10:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NmY3ZjkxNDhhOTVhNjNmYjdjNDllNzIzNWMyODY3ZDc3ODY5MGViYWY0MWZlY2ZjZjliYTc0MWFkMGU5MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzMGYzYzcyMzEyMjc1YWI0YWVkODI5NTA5ODFjNWNhNjFmZTllOTA2ZjIzZDdjNWI5MTYxNGEwZjEyYzAwYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZGVmY2IxM2NiZGQ2MzNlNjI4ODA0NmU4ODNlODg5ZTQxNGRiYzBjZDlkNGRmNTkwYTkwNzYxMzQ3MTVlZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_882aaced8d8f4059a30c16f2b437d1b5",
+      "statement": "After a successful send into a thread the session does not listen to, the plugin toasts how to hear the reply; a bare /collab listen then listens to the thread Claude last sent to or started from that session.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfc335331d8a4ab8a5d7ae9f62fda88b",
+      "statement": "Each inbox check toasts every thread whose unread_to_you grew since the previous check, and the first check after start raises no toast because what already waited is not news.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_afa7cd3c581c4cc5888732e3df82a36b",
+      "statement": "Native notifications are raised once per arrival for the whole machine: sessions claim arrivals in the store key notified, and notification text names a sender or counts threads and never carries a thread title.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_e75502e905c54230a418469426ac00a5",
+      "statement": "Replies in threads a session listens to are handed to Claude as a prompt naming thread ids only, and a reply in a thread filed only under other projects is not handed over until it is filed where this session can read it.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_f129dbaa67aa44aea5c89aaa62dfb034",
+      "statement": "Pane reads call psd_collab_thread_read in JSON form with this session's project key as read_from and the plugin version; when the server tags the title and bodies for that version, untagged removes exactly the wrapper with the tag the read names and leaves other text unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/pane.ts",
+          "version": "repo-file-v1:sha256:312e309a609e79c69242f455d408e9ad4b384216a4ca32ae72d963a8275eb542"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_c824c18c1a4b43aebe22daca3da2e4b5",
+      "statement": "The session section, injected through prompt.submit context, tells Claude this session's project key, to pass it as sent_from on thread start and message send and as read_from on thread reads, and it is resent after /clear, after compaction, or when the conversation no longer holds it word for word.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/prompt.ts",
+          "version": "repo-file-v1:sha256:01d3534d4f9c8bcab74d70a24e544c90ca4504d8de56c274ef1960381a306fd3"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_c17b084295c64e06aba1ac6e9d6c8d5a",
+      "statement": "prompt.submit drops Claude Code's notice that one of the plugin's own inbox checks ended, unless that check was one Claude itself made and was told to wait for.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/notice.test.ts",
+          "version": "repo-file-v1:sha256:6cd3e728fc012c93b4667e870d240abc9a025980115a0556e79f88b6fe3fd3f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_093b37a115f5453f9b7c4a30dbed50ab",
+      "statement": "Auto-filing files unfiled threads under their suggested project only when auto-filing is on and the project was opened on this machine, and records each settled suggestion in the store so a thread the person unfiled is not refiled.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/pane.test.ts#L292-L340",
+          "version": "repo-lines-v1:sha256:3a21212477a877189e6958894bce08868d1cf76e0ce2ede4c88c1b9d66dcba3f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOWM5YzMwYzA4ZGJhOWEzODY0ZGIxNmY4ZWFjNWIxN2M0NWJmMDBiMzg4NDFhN2RlYTQ1ODBkN2YyMmU4YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOTY4YzYyNWFkNTU4MmI3MzUzMTBjYmRhZDJiYzk0OGViYjk1M2M3ZDE0M2E1YzJmMzJhNDllZWQ0YTlhMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmMjY4ZDUxNmY2YWVmZTdjYTQzN2UzMzc4MjE3YzI1M2RjYjkyY2FkYTg0MGJkYWI4MDg3OGEwNjM5YmMyZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NjBmNTI1OTE2Y2Y3MzQ4NmRkNzY3YzE0MGNmYTg5M2U3YTgyYzAzNDY5YmUwNDRmNjNmMGVhYTdjZGJiMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5656afbf8eb74f70964346174e448219",
+      "statement": "Claude's collab argument checks and read guard are no longer in the plugin: the server refuses reads of threads filed only under other projects, and this refusal is server-side behavior defined upstream.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/prompt.ts",
+          "version": "repo-file-v1:sha256:01d3534d4f9c8bcab74d70a24e544c90ca4504d8de56c274ef1960381a306fd3"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0a201955e814bafa225ce02464a6108",
+      "statement": "Fifteen seconds after session start, checkLeftovers writes one transcript line with removal commands when the old collab server tools, the old status-line wrapper, or a second collab install from psd-collab is detected; it sends nothing to the server.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/leftovers.ts",
+          "version": "repo-file-v1:sha256:28be5ac087d5a12cbace19f3d8757eb7917d37cd8843487da61c76ab3b5e6968"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_63b79bcaa19744a5ab9f7cbe5ae1695a",
+      "statement": "The plugin's tests import the upstream claude-code/testing runtime and run against an in-memory collab server; the repository provides no package.json for plugins/collab and CI does not run plugins/collab/test.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L25-L27",
+          "version": "repo-lines-v1:sha256:f5e5cd5a73736d0667aa6ea4b543462297186e0cf036b5425b491781f1e30eb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzYzk3MmVhYTFiOWIzMmNjNGI0YzUyMGEwYzY5ODY3NzFlMjAyMWI5Mjk3Zjk1MGQ0ODk2OGM4YWVhM2QyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQwZGU3YjZjNmMwN2Q0NmQxNGE2Y2EyNmIxMmU3NGM1NjAyZGU0NDU1M2IxNTg0ODZlOTUwYTAzNzFjMTE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E1NTIyMzVlZTVhNGExMGQ4ODRkNDg2NDc0NTc3YTkwOTE5YmVhZDgzYTg2YzI0ZmUxYWM5NTYyNzFjOWI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZjZDhjMjMwMzYwYTAwZmIzYTdjMDE4OGI4MTJjZWFmNzFkMTg3YTNhYTc3YmZlMjhkMzExNTMyZTEzYmJiZCJ9"
+        },
+        {
+          "resource": "repo://plugins/collab/test/world.ts",
+          "version": "repo-file-v1:sha256:6ab4432bcc5d8f56f463492076f920fbc3f2486617ab51c8f125b80457876e68"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d2f52b812b14e5b8d691e877e474ada",
+      "statement": "Shared-check behavior is covered locally by named tests in plugins/collab/test/poll.test.ts, including the 25-second reuse, the 5-minute quiet reuse, the failed-check case, and the four malformed-record cases.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts#L340-L410",
+          "version": "repo-lines-v1:sha256:8bfa02b5d4f1a9976bb06def016e1a8e5b5e1e00f96863cf9b5d0c3b62078a41:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTMxM2FmOGViYzhiYjNiZWE4YmJmY2I0YTU5NWVhY2QwZGU2YTBlNzE0Njc1NGQ0MDc4MWYyN2FiM2Y0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNTU3Y2IxMTg4YTlkNDM0YWNmODc0N2U0ZDkwZGIzODUzMGY3YTY1MWJlNzZkZDdhYTVhN2M1NWU4Yjc5ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxNDI3Y2JjOGUzYTY5ZjVhNDc3YTA4YTM2NjRjYTIwZGE2ZGI0YWUwODcwOGYxMmVlNDIyZmRhOTFiOWJlNTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:01:48.026Z"
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:466847e664fae3e1e69b620c5ff690c13b5790c893c04ec8968bc3dfea483268",
+  "claims": [
+    {
+      "id": "claim_d018116733444401974fdd81083b3ad0",
+      "statement": "The psd-productivity plugin is at version 3.0.1 and ships 33 skills plus one agent (agents/enrollment-validator.md); the 33-skill count matches the 33 skill directories under skills/.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:c7bcf6e9326c6068ada708fd77ae042c247a1267d516fe3afb6342c5d1e83df1"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/README.md",
+          "version": "repo-file-v1:sha256:c8cee32158d99bf6db3311bd41162cf75edd9059cc8dd548b387972097233460"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+        }
+      ]
+    },
+    {
+      "id": "claim_d00d95271b1641d29a2d6feb8726cd3c",
+      "statement": "Version 3.0.0 was a breaking release that removed the docx, pdf, pptx, xlsx, and skill-creator skills (38 to 33 skills) because Claude ships built-in equivalents; presentation-master refers to the built-in pptx skill by name.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L51-L51",
+          "version": "repo-lines-v1:sha256:4c30b331e816cb707618a2fa46a50a6e7238ab809b6cdcffcdc044cf6468f4b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzMGIzMzFlODE2Y2I3MDc2MThhMmZhNDZhNTBhNmU3MjM4YWI4MDliNmNkY2ZmY2RjMDQ0Y2Y2NDY4ZjRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzMGIzMzFlODE2Y2I3MDc2MThhMmZhNDZhNTBhNmU3MjM4YWI4MDliNmNkY2ZmY2RjMDQ0Y2Y2NDY4ZjRiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIyOWVlNTBlNTE0NGEwMTFiYzk5YzhiOWJkZTMzN2M1YmZhOWVmOWFmOGVlN2VmYTkzODU4YTA2MzEyYzA2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDUyY2RhNjRkNTE2MjM5ZGJhYzQ5YTJiMTBhZWMzNGJiNjJjODg2MjA4OGFkMGFmOTBmYTJiZDUxOTczNGFlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_98d42babc4e2458a8dd4f69b5f5ccf4a",
+      "statement": "Since 2.36.0 the n8n-instance and documenso MCP servers are no longer part of psd-productivity; its plugin.json declares only the n8n-docs stdio server, started with bunx n8n-mcp@2.94.3, and the n8n and documenso proxy scripts live in their own plugins.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L60-L61",
+          "version": "repo-lines-v1:sha256:653864bfa9516603ff479661f36b233ff5c7cbfc1a447b8e3cfeb42ccbc46bc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y2NzQzZGZlMGE4MmMxMjBhOWU2OWMwYjI4ZTc0ODZmMTZmYzRhODM4N2U5M2NlZjZmMDA2M2ZmN2E4NGU5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDExOWExOGEyN2E4Y2IyY2UzNDNjNzM2YWJjYjk0NTUzYzY3YjdjNjYzNmM5MTZiNjlhZWI2ZTJhZWQ3ZTJjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmIzZmE3YjA2NTY2OGQzODFmOTk4NGZhMGIyNzYyYzk4OWY1Y2JkM2E3YzcyODg5MGY5NzA3MzE0MjA2MDk3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAxMTc2M2UxZDNhZTY2N2YwOTMwYjBjMzQwYzM0MWY3YTIxYjZmNDZhYWMyODRmODA1ZGU5M2NmNGNkNzM1OCJ9"
+        },
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh",
+          "version": "repo-file-v1:sha256:2fa3dd33e3f73dad904cd4f7fc67ce5028b24dec4ed6ae18e6dbd0e7ac576d88"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:c7bcf6e9326c6068ada708fd77ae042c247a1267d516fe3afb6342c5d1e83df1"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef48d4a65c314e5387daa166a77a2514",
+      "statement": "The enrollment-validator agent uses model claude-sonnet-5 with the tools Read, Bash, Glob, Grep, Write, and Edit, and must read fte-rules.md, school-config.md, and p223-process.md from the enrollment skill before running any validation.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md#L1-L30",
+          "version": "repo-lines-v1:sha256:d52c3209ee94e29479caa95f41be12c8f9178b131775d74e324cdc0bb24302c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5OGU1OThkOGU4NDZiNGVhNjhjYjgwNWQ0MThkNDUxYzRhMjMxZDIxMThkMTEwMmRjNWQ5ODQ2ZmY3YmEyMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e59b60cb22c14226bf24ef7c83bc0d6d",
+      "statement": "The enrollment-validator agent checks headcount consistency, FTE recalculation, consecutive-absence exclusions, entry/exit balancing, month-over-month backdated exits, Running Start combined FTE capped at 1.20, program compliance, non-FTE placeholder courses, and teacher assignments, and writes a markdown report that flags discrepancies for human review without submitting anything.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md#L20-L95",
+          "version": "repo-lines-v1:sha256:a25a36d1d56e0a63cf93a4f002a6628ea94db96e9bc19f877df1bdcab498f5bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5Yzg4NzBmZTIzNWRlNjg3ZmQ4ZGU3NDhkYzAwNmIxZjgyYzE5MmU2ODVkMGE2MDA4OTgxYzJmMjI4NDRjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOWY3YTQ2NWNmNTA2NjkxYzFhYWEyY2Q2N2I5MDc1MGU5ZDFkOGM2NDRkNmUxZWZhOWE1N2I0M2E0ZmM3ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a96cc2cc120450da28f5fe5a3a880f7",
+      "statement": "Secret lookup in secrets.js checks the process environment first, then the macOS login Keychain, then the legacy Geoffrey .env file, and the first non-empty value wins; secrets.js has no 1Password step.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f40c36f105d44f78b43abfe55b1bcb6",
+      "statement": "secrets.py uses the same environment, Keychain, and legacy .env order, then falls back to the 1Password CLI (op read through a VAULT_MAP of op:// references) only when op is installed and authenticated.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
+          "version": "repo-file-v1:sha256:e8f5b9c7335b95ec3fe9d720ed0d62392d047f7742d15e7f859afe55b7488b85"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ffc894029e2442abe01519ad74f2097",
+      "statement": "The Keychain lookup reads a generic password whose service is the secret name and whose account is the login user, runs only on darwin, and caches misses as well as hits in secrets.js, so an absent item costs one security call.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
+          "version": "repo-file-v1:sha256:e8f5b9c7335b95ec3fe9d720ed0d62392d047f7742d15e7f859afe55b7488b85"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5e6d1139486456894cccd6403fc0123",
+      "statement": "requireSecret and require_secret throw an error naming the missing key and listing setup options, and secrets.py --get prints only '<VAR>: set' on success and never any part of the value, exiting 1 with the setup message on stderr when the secret is missing.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L33-L33",
+          "version": "repo-lines-v1:sha256:d412064e30de6b5732da8fc7995b6552281224e71ea17dd1068fe5a727ee687c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQxMjA2NGUzMGRlNmI1NzMyZGE4ZmM3OTk1YjY1NTIyODEyMjRlNzFlYTE3ZGQxMDY4ZmU1YTcyN2VlNjg3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQxMjA2NGUzMGRlNmI1NzMyZGE4ZmM3OTk1YjY1NTIyODEyMjRlNzFlYTE3ZGQxMDY4ZmU1YTcyN2VlNjg3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWUzNmJlOGJlZjMyNTEzOTljMmJjMjcwNzY4M2FhM2Q0ZWZhZGNjYjBmYzBhODhiYzNiZDVlMjU5MDg0MjQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEwZDgwNWJhNTk3NzVlZmI4NjdjMmE5Yzk1MDdhNzI1ODQyM2U0YWRmZThhZTI4ODViNDYyMDA2M2M1MjQ3ZCJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
+          "version": "repo-file-v1:sha256:e8f5b9c7335b95ec3fe9d720ed0d62392d047f7742d15e7f859afe55b7488b85"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf03984f6ad6432982e53b13d5b8b71d",
+      "statement": "SECRETS-SETUP.md's 'How it works' section and README's config-file option describe a ~/.config/psd-productivity/.env file checked second and 1Password last, which does not match the loaders; the loaders read the Geoffrey legacy .env path, so the loader code is authoritative.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/README.md",
+          "version": "repo-file-v1:sha256:c8cee32158d99bf6db3311bd41162cf75edd9059cc8dd548b387972097233460"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/SECRETS-SETUP.md",
+          "version": "repo-file-v1:sha256:3aab53b33afab8f75261450f416d170802f7629dff7390fe4cf175cbb2bf089b"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        }
+      ]
+    },
+    {
+      "id": "claim_1613a29ccc6e418db100ad9ec072ec66",
+      "statement": "The shell MCP proxies for n8n and documenso look up their credentials in the environment, then the macOS Keychain, then the legacy .env file, and the n8n proxy exports only the resolved values.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh",
+          "version": "repo-file-v1:sha256:616ec65ff2e3372d5aba814902cee3e0f381bf70bc190356bbf3776a78e885c2"
+        },
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L1-L30",
+          "version": "repo-lines-v1:sha256:d4a1f4bad59f96a9563ca21b519d8e0e48adc39e3b5350c1f36e0f556beb2516:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYTg2NDA1YjM1YWNlMTFkYjE4YjBlY2RiZDJiMTUwZWU5NGEyMjk5YWVhYmRjMDI3MDRhMjI3YzQwYjhlOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OThjZTZhNzhkODIxMmM4M2E2NzNhMjE4MzJjZTkyYmUxNjFjNThiMmEyMDdkY2ZjNWY1ODRiMzg4ZDZiYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cd40b79666f4616a584f643379ea308",
+      "statement": "BaseApiClient is the shared API base: a subclass defines serviceName, buildBaseUrl, and buildAuthHeaders, and optionally buildUiUrl; the current subclasses are DocumensoClient, N8nClient, and AtriumClient.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/api_client.js#L1-L30",
+          "version": "repo-lines-v1:sha256:5e98031aef788a6687c9d8b50c9c588d07872abcc2d47a15f2be5e50a260264a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MmIzMDQzZTQ0N2JlZmQ1MzU0NTIxZGQ3Y2VkYjM3ZTIzMTUwZmZmMTU5ZDdiYzdiYWVjMzBkOWM0OWMyZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2N2Y2ODlkZmQ4ZDU4NmZiYTE2N2M5OGIxODQ2OTg5ZDg2Zjc2ZDQzZTNiYWYyMTc5MGQzZTlhMGNhOWI4OGIifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/documenso-manager/scripts/documenso_client.js",
+          "version": "repo-file-v1:sha256:bb3db4fa84c36046a57c1680170e86c05410d5e3c8b63ef82d4f0a22939579bc"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_client.js",
+          "version": "repo-file-v1:sha256:bf0109d57481adc40e035fbffef65769be8bd021f0851b0740665edbe22ea05e"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/atrium_client.js",
+          "version": "repo-file-v1:sha256:3cb96b394a87591ace5cfb0787788aa6a6bb8f58205ab5f6a20ddae8ccf815de"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3ecf8709a084ca0875bcff175886910",
+      "statement": "BaseApiClient.fetch returns parsed JSON, { success: true } for an empty body, { data: text } for a non-JSON body, or an { error, status } object for a non-2xx response, so callers must check result.error rather than catch exceptions for HTTP failures.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/api_client.js",
+          "version": "repo-file-v1:sha256:aa4ee4a100c75551869734313305a886e45fa79a1cf473a2dec1d5cd03a33f66"
+        }
+      ]
+    },
+    {
+      "id": "claim_ece4063d3d034077bea7ebff1776d7be",
+      "statement": "BaseApiClient offers three pagination helpers: fetchAllPages (page and perPage), fetchAllCursor (limit and cursor), and fetchAllOffset (start_position and count), and the offset helper has no current caller according to its source comment.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/api_client.js",
+          "version": "repo-file-v1:sha256:aa4ee4a100c75551869734313305a886e45fa79a1cf473a2dec1d5cd03a33f66"
+        }
+      ]
+    },
+    {
+      "id": "claim_f62f92348a3d4bdba961efe6a717628b",
+      "statement": "The optional RateLimiter is a token bucket with a default burst of 480 and refill of 16 tokens per second; when no tokens remain, acquire waits before the request proceeds, and fetch only acquires when a limiter is configured.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/api_client.js",
+          "version": "repo-file-v1:sha256:aa4ee4a100c75551869734313305a886e45fa79a1cf473a2dec1d5cd03a33f66"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcda2a331ec24d54a7ad3e8767752303",
+      "statement": "runHealthCheck prints the health result as JSON and exits with code 1 when the status is error or when the check throws, giving every API-backed skill a uniform health_check.js output.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/health_check_base.js",
+          "version": "repo-file-v1:sha256:a76aaf3ba0a158b375fb2c09dbea2c5c34b7bda70dd24dd63ca490a7ceec6f91"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5a417bdb0114341908b3c09dbee75af",
+      "statement": "URL host checks must match the parsed hostname exactly or as a dot-subdomain, never by substring: batch_format.py compares urlparse hostname against docs.google.com and drive.google.com, and extract-blog-samples.js uses new URL(...).hostname with an exact or subdomain hostIs test.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/board-policy-formatter/scripts/batch_format.py#L99-L110",
+          "version": "repo-lines-v1:sha256:b6656a749e80a368bf7877774709287e0aaf35c2a90162dfbef404c4faf439cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MzNiOTAzZDhjZjMzZDk4OGQ4MjUxZTA5ODRhNzFjNGRhN2VhNTk3ZjhhOTFjN2NiZjk4ZDYwNzkxNzRkZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiOWVlOTA3MzAxZTU2NmY2ZTRjNDY5NzYwNDk4ZDIwOTlmN2JhYzAxMjZiMGE2ODY4NGNjMGY1YWI3Njk1ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MDE0OWUwNjlhZDY3ZWNjZjQ3MzY0NmZmMWM3NTAwNTBkMzI5ZDExMDAxOGRjNTc2Njg3OGVhZmExZDYwN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMWYwOWRkMTE5ZmQ4ZTc2MDU4YWRkM2JjNDQ5MDkwOGEwMDllZmI2MzViYjMxZGRkZDUyZDA2NDUyZGJjNmEifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/writer/scripts/extract-blog-samples.js#L90-L105",
+          "version": "repo-lines-v1:sha256:fd8bfbec560e089304a776d57a8c5e660e2840dd7c0bc8e9008890c3760172a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNTQ4NjFmYTA4ZDYwMjhlZTFkYTQ2MDIwNzQ0MTlhNmJhZjdhOWE0OTIxOTA2ZDA2MGZjZDQ1ZGRkNWFhZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0OGY3N2I2NzA5MzRmOGEyMzY2OWQxOTUxMzY2MDc3YzI1MTRmZTE4NjUzYjNiMDA5OWFjM2MxMWZiODcwNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1YTgyYjE1NjUzYTljNTE5YjIxMzM3MDdhZTdmNzQ3YjEyMzI2OWMwNGQ4Mjc1NGRiMTdiNzQyMDgxYzI2NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e917afa87aa4b07b1af725f2c92ee2a",
+      "statement": "n8n-manager's deploy_workflow.js runs the workflow validator through execFileSync with an argv array, so workflow JSON is never parsed by a shell.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/deploy_workflow.js#L1-L60",
+          "version": "repo-lines-v1:sha256:1d02e6eea3c6dd5aa0ef93ad6ac0e87b9713e25d57715e3e1f5fc9fe1c5552e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MjQ5NDY3ZjQwN2JjZDI2YjU3ZTEyMTVkOTE3YTU3YmIxYTU5ODBhOTM5ZmQ2Y2E4OTRkMjI3N2YwNmIwMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f1e77706e394679825dc84f4e480525",
+      "statement": "scripts/test_pipeline.js writes its scratch files into directories created by mkdtempSync under the OS temp directory and removes them with rmSync, instead of using predictable names in shared /tmp.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/test_pipeline.js#L430-L440",
+          "version": "repo-lines-v1:sha256:8cf9e8ce3a381ad4abbc4388a657ed921d11742ecc83cca63225530f52086e73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYjdkZmNlNGZlOWM2YTFkOWE4OTcyODNiYmM4YjM2YTA1YTRkYWJkNDE0ZTllNGUxMzZkOWI0ZmZiODYzMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MzNjNWFiOWJlNzUzYTYzMmIyYjVlOWY1ZTIwNDQ5N2IwZmViMTFkMDNmOGIxMzI5ZTc4ZWFhNWE0YjZkYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlYmJmODA2ZTJiNjQ3YjM0NTNmZWU0ZjIxMWJhNWMyZWNhZjBiNDUwNTc5NGQ3MDZlNThlYjJiMTM3ZTEzNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwY2JmZWViYTNkYmY3Y2FlNmIwNzk5MjBiMTBhYmM1NjM5ZTFjYTkwMDIzNDRmZWM1OWI3NzgxYmFiZDE0ZDQifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/test_pipeline.js#L463-L463",
+          "version": "repo-lines-v1:sha256:22a356488207474f9e6a6d16a0cbbb9de2758d21148333e19973f5463f6bd966:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhMzU2NDg4MjA3NDc0ZjllNmE2ZDE2YTBjYmJiOWRlMjc1OGQyMTE0ODMzM2UxOTk3M2Y1NDYzZjZiZDk2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhMzU2NDg4MjA3NDc0ZjllNmE2ZDE2YTBjYmJiOWRlMjc1OGQyMTE0ODMzM2UxOTk3M2Y1NDYzZjZiZDk2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFhMmY2MTc0MDJiODZkYzdiN2UzYjNkYTMxNTU1OTZhNzExOWEzMmZiNjA5MTNjZGQ5NzMzMzc4MDUzMmViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIxY2Q4NThkYmJiMTIyOGEzYWVjMjBjZDU4NjBhMjFiOGVkNzRiYThiMGE1YzBjZWIzMTQ3NTg0MmFiYmU0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9794ca764c2248af8168af9c6d01b1c0",
+      "statement": "HTML handling decodes entities with &amp; last: extract-email-samples.js strips script, style, and head with Bun's HTMLRewriter before decoding, and get_committees.js decodes &amp; last so that &amp;lt; becomes &lt; rather than <.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/legislative-tracker/scripts/get_committees.js#L50-L55",
+          "version": "repo-lines-v1:sha256:aee6db4f3cfe6a93df12481694372f3527cc54fd8a323140bda1f233d7cfe2b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE2YTUxYzI0ZTA4NDRmMTg3Yjc3MzU2NzQzN2QxZmUwNWQyMTBlNDRlNDkxOTQ5YjYzYmEwOTZlNWQ0NDg1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJlNTAwMWMwMjdjNTdkM2M5NjdkNjgwZDg1Zjc0NzA4ZjkyYWVlNTIwYjg3MDBlOWZlZWJhZGY4OWFmYzk1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzljMDU4NjMxMjQ2ODZjMGQ5NTc2YzFhMWFhNmZiYTgzNTQ1YzE2NDI2ZWEwYjhhYzNiZGQ0MzliOTQ4ZTRkOCJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/writer/scripts/extract-email-samples.js#L115-L145",
+          "version": "repo-lines-v1:sha256:190bad6aee84ace050826aad6770cf94ebbd2aca670fcc19b06acca1fe5d2df3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NWNkM2ZlZjllNDZhZjgyMDIwMTNiMTJjYjM1ZTcyMWYxODc3MTU2OTdhNGYxN2I4MDE0NTRiZDlkNmI5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YzI1NGNhMzJkZmMwMTUxN2FjYzQ1NzIwODk5NzhjMGU5MzNmYmNiZjIxNjc3N2ViMGVlYjEyZGUyMjQ0MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2OGFmYmU1MjkyYmUxZDUyNWMzOGEzNTEzODhlZTc5ODgxYTVkMDY2NDA3YjlhMWZiMWVkYWNmYjg1NjZlZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b10e192af7847eabcb3220d18892dac",
+      "statement": "The html-artifact chart snippets route every data-derived string, including SVG aria-label values and label text, through esc() before it reaches innerHTML.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/html-artifact/assets/chart-snippets.html#L85-L140",
+          "version": "repo-lines-v1:sha256:ea04c69c83f845c0063501cb3b4f0a65807bfd334ebbd774c0309fb401bb5ac1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmN2IyZmQ3NzYyNDcyNzBlOTM3ZWZkOGJlZGZkMTM5MzFmMzZmMWM0YWE1MjNjOWJmOGMyZWQwNGJhYzU2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMzU0YjhkYzU5YzE0YzE5OTFmMzc1NzVlMmUxNDY5YmE0Y2M3MTQxNTYyMmZiMzQxNzk3YjFkNmM3YWUxY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNWIwYjI4OTZiMzYzZTcxMmI3Y2ZmMzc4ZDVmMjg1OTdmYzkzMjI2YjU2MjM3MjQwYmUwMGJhYWFmZTk4NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYzRjZWIzMmUwNWZiNmI5MzRlMzdkOTRiM2IzODY0YWExM2UwODA4NzhhMzgxODJjYzBiYTdlNGI5NWFiZmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcd4a46118e34dd1967d5308ef6f895b",
+      "statement": "CI runs only three plugin test suites: bun tests for psd-atrium, the uv pytest run for psd-brand-guidelines test_brand.py, and the parentsquare and class-intercom Go CLI suites, so the other plugin scripts, including the input-handling fixes, have no automated test.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L37",
+          "version": "repo-lines-v1:sha256:5e48df947bb10956314ddb059ae63e11cfb5e8817cfa7d9e7c799cfc25c29a28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDdkZWVmOTc5NWIzYThkYWU2NmM1MzJkYzFiNGM5YWU2ZTlmZTU3MWJkM2I3OTIwOTYyZWUyOWRmNzI5ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1OGNkODhjOTE4ZGZhMjZlYzRiYTQyYTM0YWU4N2UyMTBhZmE2NjVjNzhlYmY5ZTlmNTcxYjkwZjQ5M2U5ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js#L1-L30",
+          "version": "repo-lines-v1:sha256:74ef54063e823143b1a31ff4dfc156a29b53a8af2e013ea0084c25505d2acc32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYWVmOTM0NzBjNjI2NTNhZmU4YzJlMTk5ZWFmNzFhM2I2MjM4OWEwNWQ2YTdiZjUyYjRkOGM1YWI3NDZjNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZTZlN2E3Y2JlM2M4ZTVjZmQwZmZiNzBmYzU4Y2JhYjhiZjI5NTJmYmZjNWUzMDNjMTRmYmY3ZmVhMjU0YzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5a377b7c4e14c5497d195d7c5c26f87",
+      "statement": "psd-atrium's common.js exits with code 11 for an unauthorized or scope-missing key, 14 for rate limiting, and 12 for an upstream error, and its fail helper defaults to exit code 1.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.js#L20-L35",
+          "version": "repo-lines-v1:sha256:7a780efdd312d030bac32b30dea818675c87c890ad10e53a4b9e27972f8fa791:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMDVhN2Y1OTA5YWVmNTRmMmRjODYyMDgyYzQzYmY3NDVlZGNiYmZkOWQ3NGFmYzg4MGI2OWYxOGRiYjJjZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOWNjNTkxMmI0MjA4ZGEwYThlNzU3MmRkZTBiNGM2MDFiNmM2N2JmZTkyYjgwYzBiNmYxNmMwNThkMzUxZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMWIwOTYwZDBhY2VhNzNiN2U2ZjgzNmJmZTFiOTA3NjdmM2IxZTY2YTRhNmQ3ODcyY2FjODFhMzM3OWVkM2YifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.js#L245-L285",
+          "version": "repo-lines-v1:sha256:951ecd84b5d483a4b9911f08c765b571f2aa75ae893dd06d5c633afecac431ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhZDYzMWNjNzA0OGJjYzYyYzkxYWQzYzFmZDBjNDEyOTVmODE1OTU5NGQ3NGFhODQ2ZmZjZmY4NTc0YWNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjODhjOTVlMzhiYTc4MTg3MDk1YzYxMzA0NDkwMzJjYWJiNjNiNjY2YTEzNjkyNjA5MWI1MGQ0YmEwYmJiNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMDAxOGVkYWNkODNlZjU0NDJiM2FlNjI2Y2Q3MmEyZjllMjhlMjdhNzA5N2FkOGI4ZjMwNDE3N2ZkNTNjYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5OWNmZWY2YTNhZDIwNWNjZWYzYWI2OTMxNTQ3NjFhZjk1NjAxZWRhODc2NTFjZTdlMTkzNzQxODg1MzY5MGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b17eb80756e245819d40ff93e9f9775e",
+      "statement": "The psd-atrium content scopes are split so that public publishing is withheld by default: a public publish returns a queued-for-approval result instead of completing, and the approval-required path returns success status 0.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/SECRETS-SETUP.md",
+          "version": "repo-file-v1:sha256:3aab53b33afab8f75261450f416d170802f7629dff7390fe4cf175cbb2bf089b"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/SKILL.md",
+          "version": "repo-file-v1:sha256:35cfe3da6f75acbeed80f3ea1b98ee075d13c2fed6cdb22a8d247a5b80699ba0"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/run.js",
+          "version": "repo-file-v1:sha256:ad4b7330717d7003a4749420e58fc72502b87422433617035adc041e8c9e3c16"
+        }
+      ]
+    },
+    {
+      "id": "claim_95a3c7a56df446aa9471a284545e532a",
+      "statement": "The enrollment skill runs deterministic Python calculations and flags issues for human review, while people submit the P223 data to EDS; shared state lives in a Google tracking sheet written via the gws CLI.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:073f07331fc630920cdb5247739fa712bb0bf5dad4464c492d4bc00163ab4241"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f719940d44040c0ae83f215a9976c29",
+      "statement": "Adding a skill requires updating the skill counts in plugin.json, the marketplace entry, both READMEs, and CLAUDE.md, adding its keys to SECRETS-SETUP.md, and following the version-track rules; API-backed skills also need a BaseApiClient subclass, a SECRETS getter in secrets.js and secrets.py, and a health_check.js built on runHealthCheck.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L51-L56",
+          "version": "repo-lines-v1:sha256:9146ca6b1d0024526a876959539342781cf58462768b0152933970be07bccaff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzMGIzMzFlODE2Y2I3MDc2MThhMmZhNDZhNTBhNmU3MjM4YWI4MDliNmNkY2ZmY2RjMDQ0Y2Y2NDY4ZjRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIyOWVlNTBlNTE0NGEwMTFiYzk5YzhiOWJkZTMzN2M1YmZhOWVmOWFmOGVlN2VmYTkzODU4YTA2MzEyYzA2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmIzZmE3YjA2NTY2OGQzODFmOTk4NGZhMGIyNzYyYzk4OWY1Y2JkM2E3YzcyODg5MGY5NzA3MzE0MjA2MDk3YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/health_check_base.js",
+          "version": "repo-file-v1:sha256:a76aaf3ba0a158b375fb2c09dbea2c5c34b7bda70dd24dd63ca490a7ceec6f91"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:01:48.026Z"
+  }
+}
