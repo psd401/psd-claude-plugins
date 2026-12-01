@@ -11,7 +11,7 @@ jobs:
     with:
       # No lockfile at the root, so the reusable detects `none` and installs no
       # runtime. Pinned uv and bun; Go comes from the runner and fetches the
-      # go.mod toolchain (go1.26.5) itself.
+      # go.mod toolchain (go1.27.4) itself.
       install-command: |
         pipx install uv==0.12.17
         npm install -g bun@1.4.2
