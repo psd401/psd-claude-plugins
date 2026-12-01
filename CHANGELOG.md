@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- **Both Go CLIs now verify the server's TLS certificate** (source only; the published `v1.0.2` binaries do not have this fix).
+  - `surf` skips certificate verification unless the builder calls `SecureTLS()`, and neither `parentsquare/cli` nor `class-intercom/cli` called it. Each CLI's one HTTP client (`newHTTPClient` in `internal/client/client.go`) accepted any certificate, so a party on the network path could impersonate the service and receive the user's session. True with `surf` v1.0.199 and v1.0.256.
+  - `newHTTPClient` now ends its builder chain with `SecureTLS()`.
+  - New `internal/client/tls_verify_test.go` in both CLIs: `TestHTTPClientRejectsUntrustedCertificate` requires a request to a self-signed `httptest` server to fail on the certificate. It failed before the change and passes after.
+  - The fixed client still gets HTTP 200 from both services' public sites.
+  - **To reach users:** release new binaries and move the `ensure-binary.sh` pointers (`/bump-version`).
+
 ### Fixed
 - **Both Go CLIs build again** (source and CI only: no plugin version bump, and the published `v1.0.2` binaries are unchanged).
   - **What broke:** the `enetx` GitHub account, which published `surf` (the Chrome-impersonating HTTP client both CLIs use) and its dependencies, returns 404 (read 2026-12-01). The Go module proxy still serves the versions it had cached, but not `github.com/enetx/http3` v1.0.7, which `surf` v1.0.199 requires. With an empty module cache `go build`, `go vet` and `go test` failed in `parentsquare/cli` and `class-intercom/cli`, so `psd-ci` failed on every pull request from 2026-11-30.
