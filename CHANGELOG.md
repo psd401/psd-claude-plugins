@@ -19,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `newHTTPClient` now ends its builder chain with `SecureTLS()`.
   - New `internal/client/tls_verify_test.go` in both CLIs: `TestHTTPClientRejectsUntrustedCertificate` requires a request to a self-signed `httptest` server to fail on the certificate. It failed before the change and passes after.
   - The fixed client still gets HTTP 200 from both services' public sites.
+- **Workflow hardening** (CI only). zizmor `--offline` now reports no findings on `.github/workflows`.
+  - `claude.yml` (the `@claude` mention bot) runs only when the comment, review, or issue author is `OWNER`, `MEMBER`, or `COLLABORATOR`. The repo is public, so before this anyone could start the job and reach `id-token: write` and the OAuth token. claude-code-action also checks for write access, but only after the job has started. The `issue_comment` trigger is marked as an accepted zizmor `dangerous-triggers` finding, with that guard as the reason.
+  - `persist-credentials: false` on the checkouts in `claude.yml` and both CLI release workflows, so the job token isn't left in `.git/config` (zizmor `artipacked`). The release steps authenticate through `GH_TOKEN`, and the org claude-review reusable already runs claude-code-action this way.
+- **Every GitHub Actions `uses:` ref is pinned to a full commit SHA** (CI only, no plugin version bump).
+  - The four callers of the `PSD401/.github` reusable workflows (psd-ci, security-scan, claude-code-review, openwiki-update) moved from `@main` to `@1aa5f5351a78b15f5c71668037f5d35b9613ae41` (`PSD401/.github` main on 2026-10-21). The `@main is deliberate … zizmor: ignore[unpinned-uses]` comments are gone. This closes CodeQL `actions/unpinned-tag` #98–#101.
+  - `actions/checkout@v7` → `@3d3c42e…` (v7.0.1) and `actions/setup-go@v7` → `@b7ad1da…` (v7.0.0) in `claude.yml` and both CLI release workflows. CodeQL didn't flag these because GitHub-owned actions count as trusted, but a tag can still be moved.
+  - New `ci/check-workflow-pins.js` with 7 bun tests, run in psd-ci's `test-command`. It fails on any `uses:` that isn't a 40-character lowercase commit SHA (`./` local refs are exempt; `docker://` refs need an `@sha256:` digest) and names each `file:line`.
+  - psd-dev-standards standards/06 now requires this for every repo (psd401/psd-dev-standards#128). `PSD401/.github` cuts `vX.Y.Z` release tags (psd401/.github#30), and `1aa5f53` is `v1.0.0`. The four org pins now carry a `# v1.0.0` comment in place of `# PSD401/.github main @ 2026-10-21`, so Dependabot (`github-actions`, already configured) bumps the SHA and the comment together when a newer release is cut.
 
 ### Fixed
 - **Both Go CLIs build again** (shipped in the `v1.0.3` binaries).
@@ -28,16 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Verified** with an empty module cache and `GOPROXY=https://proxy.golang.org` only: `gofmt -l` empty, `go vet`, `go test ./...` (6 packages each), `go mod verify`, and the three release cross-builds (darwin/arm64, linux/amd64, windows/amd64, `CGO_ENABLED=0`) for both CLIs.
   - **Not verified:** live requests to ParentSquare or Class Intercom with the new `surf`. The release workflows run when the `v1.0.3` tags are pushed.
   - **Still true:** `surf` and the other `enetx` modules have no upstream repository. Builds depend on the proxy keeping its copies; `go.sum` pins what is fetched.
-
-### Security
-- **Workflow hardening** (CI only). zizmor `--offline` now reports no findings on `.github/workflows`.
-  - `claude.yml` (the `@claude` mention bot) runs only when the comment, review, or issue author is `OWNER`, `MEMBER`, or `COLLABORATOR`. The repo is public, so before this anyone could start the job and reach `id-token: write` and the OAuth token. claude-code-action also checks for write access, but only after the job has started. The `issue_comment` trigger is marked as an accepted zizmor `dangerous-triggers` finding, with that guard as the reason.
-  - `persist-credentials: false` on the checkouts in `claude.yml` and both CLI release workflows, so the job token isn't left in `.git/config` (zizmor `artipacked`). The release steps authenticate through `GH_TOKEN`, and the org claude-review reusable already runs claude-code-action this way.
-- **Every GitHub Actions `uses:` ref is pinned to a full commit SHA** (CI only, no plugin version bump).
-  - The four callers of the `PSD401/.github` reusable workflows (psd-ci, security-scan, claude-code-review, openwiki-update) moved from `@main` to `@1aa5f5351a78b15f5c71668037f5d35b9613ae41` (`PSD401/.github` main on 2026-10-21). The `@main is deliberate … zizmor: ignore[unpinned-uses]` comments are gone. This closes CodeQL `actions/unpinned-tag` #98–#101.
-  - `actions/checkout@v7` → `@3d3c42e…` (v7.0.1) and `actions/setup-go@v7` → `@b7ad1da…` (v7.0.0) in `claude.yml` and both CLI release workflows. CodeQL didn't flag these because GitHub-owned actions count as trusted, but a tag can still be moved.
-  - New `ci/check-workflow-pins.js` with 7 bun tests, run in psd-ci's `test-command`. It fails on any `uses:` that isn't a 40-character lowercase commit SHA (`./` local refs are exempt; `docker://` refs need an `@sha256:` digest) and names each `file:line`.
-  - psd-dev-standards standards/06 now requires this for every repo (psd401/psd-dev-standards#128). `PSD401/.github` cuts `vX.Y.Z` release tags (psd401/.github#30), and `1aa5f53` is `v1.0.0`. The four org pins now carry a `# v1.0.0` comment in place of `# PSD401/.github main @ 2026-10-21`, so Dependabot (`github-actions`, already configured) bumps the SHA and the comment together when a newer release is cut.
 
 ### Added
 - **Cloud routines for triage, lfg, and pr-fix** (no plugin version bump — routines are infrastructure, not part of `/plugin install` distribution):
