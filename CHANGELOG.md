@@ -7,21 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.37.2] - 2026-12-01
+
+### Changed
+- Versions: **marketplace 2.37.1 → 2.37.2**, **psd-productivity 3.0.1 → 3.0.2** (psd-coding-system unchanged at 3.8.11).
+- **ParentSquare and Class Intercom CLIs 1.0.2 → 1.0.3.** Both `ensure-binary.sh` scripts point at `v1.0.3`, and both `version.go` fallbacks say `1.0.3`. The `parentsquare-cli-v1.0.3` and `classintercom-cli-v1.0.3` binaries are the first built with certificate verification on (see Security below) and with `surf` v1.0.256 on Go 1.27 (see Fixed below). The next run of either skill fetches the new binary, because the cache directory is per version.
+
 ### Security
-- **Both Go CLIs now verify the server's TLS certificate** (source only; the published `v1.0.2` binaries do not have this fix).
+- **Both Go CLIs now verify the server's TLS certificate** (first shipped in the `v1.0.3` binaries; `v1.0.2` and earlier do not verify).
   - `surf` skips certificate verification unless the builder calls `SecureTLS()`, and neither `parentsquare/cli` nor `class-intercom/cli` called it. Each CLI's one HTTP client (`newHTTPClient` in `internal/client/client.go`) accepted any certificate, so a party on the network path could impersonate the service and receive the user's session. True with `surf` v1.0.199 and v1.0.256.
   - `newHTTPClient` now ends its builder chain with `SecureTLS()`.
   - New `internal/client/tls_verify_test.go` in both CLIs: `TestHTTPClientRejectsUntrustedCertificate` requires a request to a self-signed `httptest` server to fail on the certificate. It failed before the change and passes after.
   - The fixed client still gets HTTP 200 from both services' public sites.
-  - **To reach users:** release new binaries and move the `ensure-binary.sh` pointers (`/bump-version`).
 
 ### Fixed
-- **Both Go CLIs build again** (source and CI only: no plugin version bump, and the published `v1.0.2` binaries are unchanged).
+- **Both Go CLIs build again** (shipped in the `v1.0.3` binaries).
   - **What broke:** the `enetx` GitHub account, which published `surf` (the Chrome-impersonating HTTP client both CLIs use) and its dependencies, returns 404 (read 2026-12-01). The Go module proxy still serves the versions it had cached, but not `github.com/enetx/http3` v1.0.7, which `surf` v1.0.199 requires. With an empty module cache `go build`, `go vet` and `go test` failed in `parentsquare/cli` and `class-intercom/cli`, so `psd-ci` failed on every pull request from 2026-11-30.
   - **`github.com/enetx/surf` v1.0.199 → v1.0.256** in both CLIs, with `github.com/enetx/http` v1.0.28 → v1.0.49. From v1.0.205 `surf` no longer requires `http2`, `http3` or `iter`; it requires `enetx/quic-go` v1.0.40 and `enetx/utls` v1.0.10 instead. Every version in the new graph is served by proxy.golang.org (checked 2026-12-01). `go mod tidy` moved the other indirect versions it selects (`golang.org/x/crypto` v0.52.0 → v0.59.0, `x/net`, `x/sys`, `x/text`, `brotli`, `klauspost/compress`, `socks5`).
   - **Go 1.26 → 1.27** (`go 1.27`, `toolchain go1.27.4` in both `go.mod`): every `surf` release from v1.0.205 requires it. Both CLI release workflows build with `go-version: 1.27.x`, and the build-from-source fallback message in both `ensure-binary.sh` scripts says Go 1.27.4+.
   - **Verified** with an empty module cache and `GOPROXY=https://proxy.golang.org` only: `gofmt -l` empty, `go vet`, `go test ./...` (6 packages each), `go mod verify`, and the three release cross-builds (darwin/arm64, linux/amd64, windows/amd64, `CGO_ENABLED=0`) for both CLIs.
-  - **Not verified:** live requests to ParentSquare or Class Intercom with the new `surf`, and the release workflows themselves (no binaries were rebuilt or published).
+  - **Not verified:** live requests to ParentSquare or Class Intercom with the new `surf`. The release workflows run when the `v1.0.3` tags are pushed.
   - **Still true:** `surf` and the other `enetx` modules have no upstream repository. Builds depend on the proxy keeping its copies; `go.sum` pins what is fetched.
 
 ### Security
