@@ -42,7 +42,7 @@ if curl -fsSL "$URL" -o "${BIN}.gz" 2>/dev/null && gunzip -f "${BIN}.gz" 2>/dev/
 fi
 rm -f "${BIN}.gz" 2>/dev/null || true
 
-# Fallback: build from the vendored source (requires Go 1.26.5+).
+# Fallback: build from the vendored source (requires Go 1.27.4+).
 if command -v go >/dev/null 2>&1; then
   echo "class-intercom: download unavailable; building from vendored source with Go..." >&2
   ( cd "${SKILL_DIR}/cli" && CGO_ENABLED=0 go build -o "$BIN" ./cmd/classintercom-pp-cli )
@@ -52,6 +52,6 @@ fi
 
 echo "ERROR: could not download the prebuilt classintercom-pp-cli binary for ${OS}/${ARCH}" >&2
 echo "       from ${URL}, and Go is not installed to build from source." >&2
-echo "Fix: ensure network access to GitHub Releases, or install Go 1.26.5+ (https://go.dev/dl/)" >&2
+echo "Fix: ensure network access to GitHub Releases, or install Go 1.27.4+ (https://go.dev/dl/)" >&2
 echo "     and re-run; the skill will build the binary from plugins/.../class-intercom/cli/." >&2
 exit 1

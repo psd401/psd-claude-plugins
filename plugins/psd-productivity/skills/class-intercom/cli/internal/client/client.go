@@ -66,7 +66,12 @@ func newHTTPClient(timeout time.Duration, jar http.CookieJar) *http.Client {
 		Builder().
 		Impersonate().
 		Chrome().
-		Timeout(timeout)
+		Timeout(timeout).
+		// PSD local change (not from the generator): surf skips TLS
+		// certificate verification unless SecureTLS() is called. This
+		// client carries the user's session, so it must verify the
+		// server. Guarded by TestHTTPClientRejectsUntrustedCertificate.
+		SecureTLS()
 	if jar == nil {
 		builder = builder.Session()
 	}
