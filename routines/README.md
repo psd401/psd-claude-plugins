@@ -1,6 +1,6 @@
 # PSD Cloud Routines
 
-Production Claude Code routines that run on Anthropic's cloud infrastructure (claude.ai/code/routines), not on Hagel's machine. They survive reboots, network changes, and sleep — unlike the local `/loop` they replace.
+Production Claude Code routines that run on Anthropic's cloud infrastructure (claude.ai/code/routines), not on the CIO's machine. They survive reboots, network changes, and sleep — unlike the local `/loop` they replace.
 
 > **New here?** Read [`docs/routines/GETTING-STARTED.md`](../docs/routines/GETTING-STARTED.md) first — that's the user-facing guide with the infographic, setup walkthrough, and troubleshooting. This file is the architecture reference for people extending the system.
 

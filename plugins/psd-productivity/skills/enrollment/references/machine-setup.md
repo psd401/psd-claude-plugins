@@ -1,6 +1,6 @@
 # Machine Setup — Running /enrollment on a New Machine
 
-> The enrollment skill is designed to run on any Mac with Claude Code — Hagel's laptop,
+> The enrollment skill is designed to run on any Mac with Claude Code — the CIO's laptop,
 > the office Mac mini, or the enrollment officer's machine. This is the complete setup
 > checklist. Everything here is one-time per machine.
 

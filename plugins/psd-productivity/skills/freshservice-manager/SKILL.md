@@ -22,7 +22,7 @@ version: 0.1.0
 ## Configuration
 
 - **Domain**: `FRESHSERVICE_DOMAIN` (via `scripts/secrets.js`)
-- **Agent ID**: 6000130414 (Kris Hagel)
+- **Agent ID**: 6000130414 (the CIO)
 - **Primary Workspace**: 2 (Technology)
 - **API Key**: Stored in `~/Library/Mobile Documents/com~apple~CloudDocs/Geoffrey/secrets/.env`
 
