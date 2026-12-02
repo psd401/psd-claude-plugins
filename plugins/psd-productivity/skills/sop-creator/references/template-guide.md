@@ -172,7 +172,7 @@ Use exact titles:
 - **Superintendent** (Krestin Bahr)
 - **Chief Academic Officer (CAO)** (John Yellowlees)
 - **Chief of Schools** (Julie Shultz-Bartlett, Michael Farmer)
-- **Chief Information Officer (CIO)**
+- **Chief Information Officer (CIO)** (Kris Hagel)
 - **Chief of Finance and Operations** (Ashley Murphy)
 - **Executive Director of Student Services (ESS)**
 - **Director of Athletics and Activities** (Wendy Malich)
