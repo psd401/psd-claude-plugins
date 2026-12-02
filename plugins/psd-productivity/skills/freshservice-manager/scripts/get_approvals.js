@@ -9,7 +9,7 @@ const { SECRETS } = require('../../../scripts/secrets.js');
 const { domain, apiKey } = SECRETS.freshservice;
 const baseUrl = `https://${domain}/api/v2`;
 
-// Agent ID for Kris Hagel
+// Agent ID for the CIO
 const agentId = 6000130414;
 const status = process.argv[2] || 'requested';
 

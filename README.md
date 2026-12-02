@@ -174,7 +174,7 @@ psd-claude-plugins/
 
 ## Support
 
-- **Author**: Kris Hagel (hagelk@psd401.net)
+- **Author**: the CIO (hagelk@psd401.net)
 - **Organization**: Peninsula School District
 - **Repository**: [psd401/psd-claude-plugins](https://github.com/psd401/psd-claude-plugins)
 - **Issues**: https://github.com/psd401/psd-claude-plugins/issues

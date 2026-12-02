@@ -4,7 +4,7 @@
 
 Version: 3.0.2
 
-Author: Kris Hagel (hagelk@psd401.net)
+Author: the CIO (hagelk@psd401.net)
 
 ---
 

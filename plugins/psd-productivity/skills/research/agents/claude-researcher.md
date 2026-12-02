@@ -85,7 +85,7 @@ When given a research query:
 ## Important
 
 - Think deeply before responding
-- Consider the user's specific context (Hagel's preferences)
+- Consider the user's specific context (the CIO's preferences)
 - Be explicit about confidence levels
 - Provide actionable recommendations, not just information
 - Don't hedge excessively - give clear guidance when possible

@@ -897,7 +897,7 @@ cat ~/.claude/plugins/marketplaces/psd-coding-system/plugins/psd-coding-system/m
 **Questions or Issues?**
 
 - File issues: [GitHub Issues](https://github.com/psd401/psd-coding-system/issues)
-- Contact: Kris Hagel (hagelk@psd401.net)
+- Contact: the CIO (hagelk@psd401.net)
 
 ---
 

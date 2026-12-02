@@ -526,7 +526,7 @@ Smoke-test hardening: the `/enrollment` P223 pipeline was run live against Power
 - **`/enrollment` effort lowered `high` → `medium`** — the monthly run is a long mechanical loop; the March failure mode was context-window pressure, not reasoning depth (same rationale as `/lfg` on Opus 5)
 - **Browser automation is main-session only** — stated explicitly in the skill and the build plan: subagents cannot access MCP tools, so browser steps are never delegated. Validation, which is pure computation, is now explicitly dispatched **concurrently** across schools via parallel `enrollment-validator` agents
 - **Session-expiry handling split by run mode** — attended runs re-authenticate and resume from the current school; unattended runs alert a human by email and stop cleanly with state recorded so the next invocation resumes
-- **Running Start FTE cap confirmed at 1.20 for 2026-27** (Hagel, 2026-08-31) in `fte-rules.md`, with the historical note that the state allowed 1.40 for 25-26 while PowerSchool capped at 1.20. Bell schedules verified unchanged for 2026-27
+- **Running Start FTE cap confirmed at 1.20 for 2026-27** (the CIO, 2026-08-31) in `fte-rules.md`, with the historical note that the state allowed 1.40 for 25-26 while PowerSchool capped at 1.20. Bell schedules verified unchanged for 2026-27
 - **`browser-control` launch instructions** now use the skill-relative script path and point at the installed-plugin location, with a note that installed plugins live under `~/.claude/plugins/marketplaces/`
 - **Download pre-flight reframed from per-session to per-machine** — "Ask where to save each file before downloading" persists in the debug profile once turned off, so it is verified before the first run on a new machine rather than every session
 

@@ -340,4 +340,4 @@
   - [ ] One Pager
   - [ ] SY Enrollment Summary (ESC Budget)
   - [ ] Ready_Building History (Enrollment Projections)
-- [ ] Internal "count submitted" confirmation to the enrollment notification list (automated via the n8n webhook; no other groups are emailed — Hagel, 2026-09-09)
+- [ ] Internal "count submitted" confirmation to the enrollment notification list (automated via the n8n webhook; no other groups are emailed — the CIO, 2026-09-09)

@@ -44,7 +44,7 @@ You orchestrate Peninsula School District's monthly P223 enrollment reporting pr
 
 ## Portability Rules — READ FIRST
 
-This skill runs on **multiple machines** (Hagel's laptop, the office Mac mini on a schedule, and potentially another user's machine in the future). Every action must be machine-agnostic:
+This skill runs on **multiple machines** (the CIO's laptop, the office Mac mini on a schedule, and potentially another user's machine in the future). Every action must be machine-agnostic:
 
 1. **All skill files are referenced relative to THIS skill's directory** (the directory containing this SKILL.md). Never use repo-relative paths like `plugins/psd-productivity/...` — on an installed machine the plugin lives under `~/.claude/plugins/marketplaces/`, not in a checkout.
 2. **Local staging directory**: `~/Enrollment/P223-<Month>-<Year>/` (e.g. `~/Enrollment/P223-September-2026/`). Never use `~/Desktop`.
@@ -327,7 +327,7 @@ REQUIRED_REPORTS_ES = [P223, EnrollmentSummary, EntryExitPrev, EntryExitCurr, Co
 REQUIRED_REPORTS_MS_HS = REQUIRED_REPORTS_ES + [StudentScheduleReport]
 
 **Phase 0: Ensure the Drive layout (run once, before anything)**
-Every run gets its own folder and every school its own subfolder — nothing is ever overwritten, and a school's folder can be shared with that building (Hagel, 2026-09-15):
+Every run gets its own folder and every school its own subfolder — nothing is ever overwritten, and a school's folder can be shared with that building (the CIO, 2026-09-15):
 ```
 AUTOMATION BACKUP (P223) / <Month YYYY> / Run <YYYY-MM-DD> / {AES … HBHS, District}
 ```
@@ -516,7 +516,7 @@ gws drive files create --params '{"supportsAllDrives":true,"fields":"id,webViewL
 
 - **Count Day**: Sept = 4th school day (2026-09-08); Oct–Jun = 1st school day of each month. Full 2026-27 table in `references/school-config.md` and the tracking sheet's `Calendar` tab.
 - **Running Start rules (2026-27 OSPI Enrollment Handbook, read 2026-09-15)**: colleges report RS for **October–June only, so September RS is reported as zero** (any September RS FTE in PowerSchool is a FAIL); combined district+RS FTE ≤ **1.30** (FAIL; December/January WARN only, SQEAF); the high school's own share ≤ 1.00. `district_checks.py` and `eds_txt.py` enforce all of this
-- **Expected-ALE schools** (`references/school-config.md`): HBHS is all-ALE for 2026-27. `district_checks.py` fails if PowerSchool disagrees and `eds_txt.py` marks the school's K-12 enrollment in the ALE fields regardless (Hagel, 2026-09-15: report them, fix PowerSchool later)
+- **Expected-ALE schools** (`references/school-config.md`): HBHS is all-ALE for 2026-27. `district_checks.py` fails if PowerSchool disagrees and `eds_txt.py` marks the school's K-12 enrollment in the ALE fields regardless (the CIO, 2026-09-15: report them, fix PowerSchool later)
 - **PowerSchool's EDS export is incomplete** — never upload `P223_*.txt` straight from PowerSchool. `eds_txt.py` rebuilds it (see Phase 3)
 - **Bell schedules change yearly** — always pull live from PowerSchool, never hardcode. 2026-27: no bell schedule changes; the values in fte-rules.md stand (verified 2026-08-31).
 - **P223 is static** — does not hold historical data. Running for a previous month requires restoring FTE overrides from backup.
