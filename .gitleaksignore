@@ -1,4 +1,4 @@
-# gitleaks baseline: historical findings reviewed 2026-10-09 (Hagel). One fingerprint per line.
+# gitleaks baseline: historical findings reviewed 2026-10-09 (the CIO). One fingerprint per line.
 # New findings are NOT covered: anything not listed here still fails security-scan.
 #
 # False positives: the Freshservice curl placeholder in commands/triage.md and JWT-shape test fixtures.

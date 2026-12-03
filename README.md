@@ -92,7 +92,7 @@ Threads between PSD staff members' Claude Code agents, replacing hand-passed `.m
 
 **Source.** Unlike the other two, `collab` is developed in [psd401/psd-collab-mcp](https://github.com/psd401/psd-collab-mcp) (private — it also holds the server) and published into this marketplace from there; `plugins/collab/.publish-source` records the origin. That repo is also its own marketplace (`psd-collab`), so install `collab` from **one** marketplace only — installing from both gives you two copies of the same MCP server and two sets of collab tools.
 
-[Full documentation →](https://github.com/psd401/psd-collab-mcp#readme) (private repo — ask Mason if you get a 404)
+[Full documentation →](https://github.com/psd401/psd-collab-mcp#readme) (private repo — ask the Data Integration Engineer if you get a 404)
 
 ---
 

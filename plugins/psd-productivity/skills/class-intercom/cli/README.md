@@ -4,7 +4,7 @@ Discovered API spec for classintercom
 
 Learn more at [Classintercom](https://app.classintercom.com).
 
-Created by [@krishagel](https://github.com/krishagel) (Kris Hagel).
+Created by [@krishagel](https://github.com/krishagel) (the CIO).
 
 ## Install
 
