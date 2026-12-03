@@ -67,7 +67,7 @@ Unattended note: a launchd or scheduled task can read the login Keychain only wh
 that user is logged in (screen lock is fine; logged out is not). The Mac mini's
 scheduled `/enrollment` runs need the enrollment operator account logged in.
 
-Migrated on 2026-09-15: the three `N8N_*` values on Hagel's laptop now live only in the
+Migrated on 2026-09-15: the three `N8N_*` values on the CIO's laptop now live only in the
 Keychain; the legacy Geoffrey `.env` keeps a comment where each one was. The Geoffrey
 file is being retired — put new secrets in the Keychain, not there.
 

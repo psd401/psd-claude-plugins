@@ -56,7 +56,7 @@
 
 | School | Rule | Source |
 |--------|------|--------|
-| HBHS | **All** Henderson Bay students are ALE for 2026-27. `district_checks.py` fails when PowerSchool disagrees; `eds_txt.py` mirrors HBHS's K-12 enrollment into the ALE fields (30-57, 76-77) regardless, and the SAFS ALE application must be restated by program and home district | Hagel, 2026-09-15 |
+| HBHS | **All** Henderson Bay students are ALE for 2026-27. `district_checks.py` fails when PowerSchool disagrees; `eds_txt.py` mirrors HBHS's K-12 enrollment into the ALE fields (30-57, 76-77) regardless, and the SAFS ALE application must be restated by program and home district | the CIO, 2026-09-15 |
 
 Pass the list as `--expected-ale HBHS` (comma-separated if it grows).
 

@@ -4,7 +4,7 @@ Discovered API spec for parentsquare
 
 Learn more at [Parentsquare](https://www.parentsquare.com).
 
-Created by [@krishagel](https://github.com/krishagel) (Kris Hagel).
+Created by [@krishagel](https://github.com/krishagel) (the CIO).
 
 ## Install
 
