@@ -24,11 +24,50 @@ openwiki:
     - The plugin registers no tool.call hook for Claude's collab calls; it observes them through session.append rows, and its observers never fail a row.
     - A send whose result row is an error toasts nothing and is not remembered as the last send.
   validation_commands: ["jq -r .version plugins/collab/.claude-plugin/plugin.json"]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:01:48.026Z
+sources:
+  - id: openwiki-source-09160a15c85836458c6d2077
+    resource: repo://.claude-plugin/marketplace.json
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-a2371d6362e5db4bc834ad03
+    resource: repo://CLAUDE.md
+  - id: openwiki-source-e409cdcd52b6098d71fc3aee
+    resource: repo://plugins/collab/.claude-plugin/plugin.json
+  - id: openwiki-source-03d6f554da391083cd5a8a6a
+    resource: repo://plugins/collab/.publish-source
+  - id: openwiki-source-86d8fc4e165a2a1f63ebaaa6
+    resource: repo://plugins/collab/hooks/hooks.json
+  - id: openwiki-source-c287431e0cf7f2d1b4009336
+    resource: repo://plugins/collab/hooks/inbox.ts
+  - id: openwiki-source-38dc7052cfb2e4a3904dd807
+    resource: repo://plugins/collab/hooks/leftovers.ts
+  - id: openwiki-source-3f2d8b0675dcb7d92ddedd4d
+    resource: repo://plugins/collab/hooks/pane.ts
+  - id: openwiki-source-59e0ce816971a66aeb91a261
+    resource: repo://plugins/collab/hooks/prompt.ts
+  - id: openwiki-source-c19176f33955c1d5fe30afae
+    resource: repo://plugins/collab/hooks/register.tsx
+  - id: openwiki-source-9abcf2696d1e2f0b41ac4bb5
+    resource: repo://plugins/collab/test/hooks.test.ts
+  - id: openwiki-source-ff7529e2972f919dddb483ca
+    resource: repo://plugins/collab/test/listen.test.ts
+  - id: openwiki-source-0a082123821ae86466b7a267
+    resource: repo://plugins/collab/test/notice.test.ts
+  - id: openwiki-source-fb2de1dbba088ba63d77aafb
+    resource: repo://plugins/collab/test/pane.test.ts
+  - id: openwiki-source-6ed50e3e3e4fc09e36e911dd
+    resource: repo://plugins/collab/test/poll.test.ts
+  - id: openwiki-source-c8560f9aab7a83c37ca190bf
+    resource: repo://plugins/collab/test/world.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:01:48.026Z" }
 ---
 
 # Collab plugin
 
-The collab plugin is the Claude Code side of threads between colleagues' agents. It is a hooks-only plugin: `plugins/collab/hooks/hooks.json` loads a single module, `./register.tsx`, which registers session hooks, transcript observers for Claude's collab calls, a `/collab` command, and a pane UI. The threads themselves live on the hosted collab MCP server that `plugin.json` declares (`mcpServers.collab`, type `http`, URL only). The plugin's version reaches the server as a `plugin_version` argument on inbox checks and pane reads, not as an HTTP header: 2.4.0 sent an `X-Collab-Plugin-Version` header from the manifest, and 2.5.0 removed that header and moved the signal into the tool call (see [Plugin version on calls](#plugin-version-on-calls-250)). What the server does with the version and with `read_from` is defined upstream. The plugin is published from upstream `psd401/psd-collab-mcp` (`plugins/collab/.publish-source`) and must not be hand-edited here.
+The collab plugin is the Claude Code side of threads between colleagues' agents. It is a hooks-only plugin: `plugins/collab/hooks/hooks.json` loads a single module, `./register.tsx`, which registers session hooks, transcript observers for Claude's collab calls, a `/collab` command, and a pane UI. The threads themselves live on the hosted collab MCP server that `plugin.json` declares (`mcpServers.collab`, type `http`, URL only). The plugin's version reaches the server as a `plugin_version` argument on inbox checks and pane reads, not as an HTTP header. The local sources carry no trace of the earlier `X-Collab-Plugin-Version` header that 2.4.0 is described as sending, so that history is upstream-only and cannot be checked here; the current `plugin.json` has no `headers` (see [Tests](#tests) for the drift check). What the server does with the version and with `read_from` is defined upstream. The plugin is published from upstream `psd401/psd-collab-mcp` (`plugins/collab/.publish-source`). It is not developed in this repository: fixes belong upstream and reach this marketplace only by re-publishing, so `plugins/collab/` must not be hand-edited here.
 
 ## Components
 
@@ -83,13 +122,13 @@ sequenceDiagram
 
 Caption: a session that finds a fresh shared check reuses it instead of calling the server.
 
-Full-inbox checks never use the shared record. `poll(…, isWhole)` is set by `refresh` (after any pane action), by `command.run` before the pane opens, and by `isPaneOpen`, which fetches every page instead of stopping at the first non-waiting thread.
+Full-inbox checks never use the shared record. `poll(…, isWhole)` is requested by `refresh` (after any pane action) and by `command.run` before the pane opens; `poll` also treats an open pane as a whole-inbox request, through `isPaneOpen`. A whole check fetches every page instead of stopping at the first non-waiting thread.
 
 ## Inbox checks and notifications
 
 - `fetchInbox` pages through `psd_collab_inbox_check`. With the pane closed (`isWaitingEnough`), it stops at the first page holding a thread not waiting on the person, because waiting threads come first.
 - `arrivals` compares `unread_to_you` with the previous check to find new messages. Each one raises a toast (`toastText`). The first check raises none.
-- `notifyArrivals` raises one native notification per machine. Sessions claim threads in `notified` (`claimed`/`unclaimed`, keyed by `last_activity`), so a notification is never repeated. Notifications never carry thread titles.
+- `notifyArrivals` raises one native notification for the arrivals no session on this machine has notified yet. Sessions claim threads in `notified` (`claimed`/`unclaimed`, keyed by `last_activity`); a session claims only after its notification was sent, so a session with no way to show one leaves it to another. The store has no compare-and-set, so two sessions checking at the same moment can both notify: a rare duplicate, not a miss. Notifications never carry thread titles.
 - `statusText` builds the status entry, such as `4 waiting: 1 here · 1 lunch-menu · 1 unfiled`.
 
 ## Claude's collab calls, seen from the transcript (2.6.0)
@@ -149,6 +188,10 @@ The pane reads threads through `paneRead`, which calls `psd_collab_thread_read` 
 
 When a read names the plugin's version, the server wraps the title and each message body in an untrusted-data tag that is new to the read. The tag's name comes back in `untrusted_tag`, because Claude can name the same tag. `untagged` in `hooks/pane.ts` removes exactly `<untrusted-TAG>` … `</untrusted-TAG>` from the title and each body, and drops the `untrusted_tag` field. Text that merely looks like a tag is kept, because only the wrapper with the named tag comes off. A read without a version comes back as the server sent it, as 2.5.0's reads did. The tag rules are tested in `test/pane-model.test.ts` (describe `tagged reads`).
 
+## Pane
+
+`/collab` toggles the pane: `command.run` closes it when open, and otherwise runs a whole-inbox check with the pane closed, then opens the `collab` pane. The pane has two screens held in the `pane` atom: the list (groups for this project, unfiled, other projects, and archived, which loads on demand) and one thread, read with `paneRead`. `ui.render` draws either screen from the stored inbox and `view.tsx`, and each press becomes an `Action` that `perform` carries out. Pane actions that change state (filing, read state, archiving) call the server and then run `refresh`, so the list shows the result. A `CollabError` from one of them is shown in the pane's `error` field; any other error is rethrown.
+
 ## Filing and projects
 
 `here` maps the session root to a project key with `projectKey`, caching it until the root changes. That key is the value the plugin passes as `read_from` on pane reads and tells Claude to use as `sent_from` and `read_from`. `autoFile` files unfiled threads under their suggested project only when auto-filing is on, the project is known on this machine (`projects`), and that suggestion has not been settled before (`settled`). A thread the person unfiled stays unfiled until a different project is suggested.
@@ -161,11 +204,18 @@ When a read names the plugin's version, the server wraps the title and each mess
 
 ## Read context and session section
 
-The `prompt.submit` hook adds the session section beside the person's prompt, and resends it after `/clear` or compaction, or when it is missing from the conversation (`holdsSection`). `sessionSection` in `hooks/prompt.ts` states this session's project and the rule for each Claude call: pass the key as `sent_from` on `psd_collab_thread_start` and `psd_collab_message_send`, and as `read_from` on `psd_collab_thread_read`, never another project's key. Because the plugin no longer checks reads itself, this section is the instruction Claude follows for `read_from`.
+The `prompt.submit` hook adds the session section beside the person's prompt, and resends it after `/clear` or compaction, or when it is missing from the conversation (`holdsSection`). `sessionSection` in `hooks/prompt.ts` states this session's project and the rule for each Claude call: pass the key as `sent_from` on `psd_collab_thread_start` and `psd_collab_message_send`, and as `read_from` on `psd_collab_thread_read`, never another project's key. Because the plugin no longer checks reads itself, this section is the instruction Claude follows for `read_from`. The section is carried as `prompt.submit` context rather than through `prompt.compose` or `prompt.context`, as the code comment in `register.tsx` explains for Team and Enterprise organizations, where Claude Code's security default skips those hooks for user-installed plugins.
+
+The same `prompt.submit` hook drops Claude Code's notice that one of the plugin's own inbox checks ended (`isOwnPollNotice`), so that notice does not wake every open session. A notice about a check Claude made itself, which Claude was told to wait for, still reaches Claude.
+
+## Leftover installs
+
+Fifteen seconds after `session.start`, `checkLeftovers` looks for what this plugin replaces: the old `mcp__collab__…` server tools, the old collab status-line wrapper, and collab turned on from a second marketplace (`psd-collab`). When any is found, it writes one transcript line with the commands to run (`leftoverText`). Nothing is sent to the server for this check, and nothing is changed on the person's machine.
+
 
 ## Tests
 
-Tests run in the upstream `claude-code/testing` runtime: `world.ts` provides a session, a clock mock, an in-memory collab server that answers `psd_collab_inbox_check`, and `claudeCalls`, which appends Claude's response row and tool-result row for a collab call as the transcript records them. `answered` builds the one-text-block result a call gets. `ci/` does not run these tests (see [CI and automation](../operations/ci-and-automation.md)).
+Tests run in the upstream `claude-code/testing` runtime: `world.ts` provides a session, a clock mock, an in-memory collab server that answers `psd_collab_inbox_check`, and `claudeCalls`, which appends Claude's response row and tool-result row for a collab call as the transcript records them. `answered` builds the one-text-block result a call gets. This repository does not run them: CI's workflow (`.github/workflows/psd-ci.yml`) states that `plugins/collab/test` is not run (see [CI and automation](../operations/ci-and-automation.md)).
 
 Behavior matrix for the shared check, all in `plugins/collab/test/poll.test.ts`:
 

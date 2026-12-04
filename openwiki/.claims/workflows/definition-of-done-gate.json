@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:02abbad4664141be7c30062438d3cbe7b9597f039ab3d85458d9696ff735ba3c",
+  "claims": [
+    {
+      "id": "claim_b66b8803ceb54ffabb350d569ddd4e81",
+      "statement": "When .psd/verify.json is absent, verify-gate.sh prints that the gate is inert, exits 0 and writes no result file; the Stop hook also exits 0 when the config is absent.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7b0013c64384d3d9f9dbb65cc34623a",
+      "statement": "If jq is missing, verify-gate.sh warns on stderr, exits 0 and writes no .psd/last-gate-result, so with a config and a finalizing sentinel present the Stop hook blocks with a 'No gate result on record' reason.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_4165f5b4f6514690a3a95b1777d79718",
+      "statement": "verify-gate.sh runs the build, lint, typecheck, test and e2e steps in that fixed order through run_step, which evaluates each configured command; an empty or absent command is reported as skipped and counts as success even when the step is required.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_58977cee050840a5b1b78507a3e61360",
+      "statement": "verify-gate.sh never short-circuits: it runs every configured step, collects failed required steps in FAILED_STEPS and names all of them in the RED summary, so the contract prose about exiting on the first hard failure does not match the script.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_1473f3d93e4a449ea46314b86fb07cb8",
+      "statement": "The e2e step is required (a failure makes the result RED) only when e2e_required is exactly true; when it is false, a configured e2e failure is recorded as a non-blocking warning and the summary can still be GREEN.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_bee67f57ed724139a47dd07d4ffcd8bc",
+      "statement": "strictness defaults to block; only the exact value warn makes verify-gate.sh exit 0 on a RED run, and any other value, including a typo, exits 1 on red.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_687ea7417d1945b8ac6381be45a75b7d",
+      "statement": "After every gate run that reaches its summary, write_result records STATUS (GREEN or RED), HEAD and DIRTY in .psd/last-gate-result; the write errors are suppressed, so a failed write leaves no usable cache.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e08bc2e99154700b02bfafd49b2262e",
+      "statement": "The Stop hook exits 0 without acting when .psd/finalizing or .psd/verify.json is missing, and when the sentinel is older than 30 minutes it deletes the sentinel and allows the stop regardless of the cached result.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        }
+      ]
+    },
+    {
+      "id": "claim_67e9afad38c8460a87dfe04b441869f4",
+      "statement": "When the sentinel is fresh, the Stop hook checks in order that the result file exists, STATUS is GREEN, HEAD equals the current git HEAD and the working tree is clean; any failure exits 2 with a reason, and only a full pass deletes the sentinel and exits 0.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        }
+      ]
+    },
+    {
+      "id": "claim_54dac5507ee84dfda6a07d482593a7ee",
+      "statement": "The Stop hook never re-runs the test suite and never reads strictness, so with strictness set to warn it still blocks finalize whenever the cached result is RED, even though verify-gate.sh exits 0 in that case.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ee16fb42d754da3a7592e7ed61d8bb6",
+      "statement": "The Stop hook recomputes the dirty state from live git status --porcelain output instead of using the cached DIRTY value, and it does not exclude .psd/ paths; the plugin's own .gitignore has no .psd entry, so consuming repositories must ignore the sentinel and cache files or they will be blocked as uncommitted changes.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:7b752d4dde5516524e315f0761c5ab5810d5eec6cbb886fd76344181f81fd947"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_9532e97982334b1cb23712c46c212f0a",
+      "statement": "/lfg Phase 9 refreshes the gate with its exit status ignored (|| true) and then unconditionally creates .psd/finalizing, so the sentinel is armed even when the refresh was RED and enforcement rests entirely on the Stop hook.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_99e925813adc4465952548592c9e6418",
+      "statement": "hooks/hooks.json registers verify-gate-stop-hook.sh as the only command of the Stop event, with no matcher, executed as bash with a 30 second timeout.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json",
+          "version": "repo-file-v1:sha256:1a3c244bb7495b60563a5936a06286165806727269d46bf08645eba1f17023a2"
+        }
+      ]
+    },
+    {
+      "id": "claim_a726df60a4e3405e8b2844499d77a036",
+      "statement": "PSD_VERIFY_CONFIG overrides the config path in both verify-gate.sh and the Stop hook, while the sentinel (.psd/finalizing) and result (.psd/last-gate-result) paths are fixed relative to the working directory and cannot be overridden.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_423821f577a246f8bece90cd4fc38310",
+      "statement": "baseline.allow_preexisting_failures is written by /setup and documented in the contract, but no script or skill in this repository reads it, so pre-existing failures count as red and the only escape hatches are strictness warn or /setup reset.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_e30f1ea748f74db2b7789d2b0548145d",
+      "statement": "Gate commands are read from the committed .psd/verify.json and executed with eval in the repository, so whoever can change that config controls arbitrary shell execution at gate time, and lint's zero-warning property depends entirely on the configured command.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_8007f8c52af9488f8238056d9195e813",
+      "statement": "Configuration keys have distinct readers: verify-gate.sh reads commands, strictness and e2e_required; the Stop hook reads only the config file's existence; /lfg reads auto_worktree, commit_learnings, screenshot_dir, reviewers and review_agents; runtime-verifier reads screenshot_dir, e2e_required and e2e_flows.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_76a7958f97d242ff92b5d61ce5908c1d",
+      "statement": "/setup writes .psd/verify.json from a JSON template after auto-detecting commands, supports show and reset arguments, and reset deletes the config so the gate becomes inert.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcec20bee5da41688e49473080dc8e61",
+      "statement": "runtime-verifier uses verify-gate.sh when it is found and the config exists; its direct-command fallback writes no result cache, so results from that path do not satisfy the Stop hook.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        }
+      ]
+    },
+    {
+      "id": "claim_de1fd38a8f52410d81ef10184b5213f3",
+      "statement": "The gate and Stop-hook logic have no automated behavioral tests; the only CI check is shellcheck --severity=error over all tracked .sh files in psd-ci.yml, so behavior changes must be verified manually in a scratch repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:d99519d17c1c17dd94473381df1f74f847ed75798cab5e558aa7ec7171589bf5"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:01:48.026Z"
+  }
+}

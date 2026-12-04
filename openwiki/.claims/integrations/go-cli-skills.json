@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:480c2f500dddd92a02ea272b64948989c1a2560178ffe2aab3dfacf5897ed707",
+  "claims": [
+    {
+      "id": "claim_810ecb9d36fd40bdaaec31b96954b6b4",
+      "statement": "Compiled CLI binaries for the parentsquare and class-intercom skills are not committed to the repository; each skill's scripts/ensure-binary.sh fetches a per-platform gzipped asset named <name>-pp-cli-OS-ARCH[.exe].gz from the GitHub Release tagged <name>-cli-vVERSION.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml",
+          "version": "repo-file-v1:sha256:356b5804f292d237c850d62f07bc009e4514ac73d50693b966bae9c34247bc3e"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:85e245fd56bbc1858a607a42f9ab38cd40db7e64d12b036bb006bf84d3dbbfc3"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:19665ddbc6d70f3685496b513db2c57bce5902f0358c7c28e20dfb5d453e9e94"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:fcb1c2ddb43d2d33aa110fd99aad8894ebc1eb73b7f822a4cd754cb525fbc86d"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdb9bfadad8a4f83bbd2ae4ef1db33b4",
+      "statement": "ensure-binary.sh resolves the binary in a fixed order: return a cached executable under ${XDG_CACHE_HOME:-$HOME/.cache}/<name>-pp-cli/<VERSION>/ without network access; otherwise download and gunzip the release asset; otherwise, if a go binary is on PATH, build from the vendored cli/ directory; otherwise exit 1. Only the binary path is written to stdout and diagnostics go to stderr.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:19665ddbc6d70f3685496b513db2c57bce5902f0358c7c28e20dfb5d453e9e94"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:fcb1c2ddb43d2d33aa110fd99aad8894ebc1eb73b7f822a4cd754cb525fbc86d"
+        }
+      ]
+    },
+    {
+      "id": "claim_0801129fd867483faceaf511c5b3456a",
+      "statement": "The VERSION pinned in each ensure-binary.sh (currently v1.0.2) determines both the release tag it downloads (<name>-cli-VERSION) and the cache directory, so bumping VERSION forces a re-fetch and must match an existing release tag of the same name.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml",
+          "version": "repo-file-v1:sha256:356b5804f292d237c850d62f07bc009e4514ac73d50693b966bae9c34247bc3e"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:85e245fd56bbc1858a607a42f9ab38cd40db7e64d12b036bb006bf84d3dbbfc3"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:19665ddbc6d70f3685496b513db2c57bce5902f0358c7c28e20dfb5d453e9e94"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:fcb1c2ddb43d2d33aa110fd99aad8894ebc1eb73b7f822a4cd754cb525fbc86d"
+        }
+      ]
+    },
+    {
+      "id": "claim_46546381d3454b9cbaa7bc1b789e4998",
+      "statement": "ensure-binary.sh maps every non-ARM architecture to amd64 and every unrecognized OS to linux, but the release workflows publish only darwin/arm64, linux/amd64 and windows/amd64; other platforms therefore request unpublished assets and fall back to a Go build or fail with exit 1.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml",
+          "version": "repo-file-v1:sha256:356b5804f292d237c850d62f07bc009e4514ac73d50693b966bae9c34247bc3e"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:85e245fd56bbc1858a607a42f9ab38cd40db7e64d12b036bb006bf84d3dbbfc3"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:fcb1c2ddb43d2d33aa110fd99aad8894ebc1eb73b7f822a4cd754cb525fbc86d"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c6e95d0f33948db91f0a3b31b73f61b",
+      "statement": "The binary downloaded by ensure-binary.sh is not checksum- or signature-verified; the only integrity check is that the curl download succeeds and gunzip succeeds, and any cached executable at the expected path is trusted.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:19665ddbc6d70f3685496b513db2c57bce5902f0358c7c28e20dfb5d453e9e94"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:fcb1c2ddb43d2d33aa110fd99aad8894ebc1eb73b7f822a4cd754cb525fbc86d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1efb93da89f4eeda418053d351912d2",
+      "statement": "The release workflows for each CLI run on pushed tags matching classintercom-cli-v* or parentsquare-cli-v* or on workflow_dispatch with a tag input; they cross-build with CGO_ENABLED=0 and -ldflags \"-s -w\" for darwin/arm64, linux/amd64 and windows/amd64, gzip the outputs, and publish them with gh release create under contents: write.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml",
+          "version": "repo-file-v1:sha256:356b5804f292d237c850d62f07bc009e4514ac73d50693b966bae9c34247bc3e"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:85e245fd56bbc1858a607a42f9ab38cd40db7e64d12b036bb006bf84d3dbbfc3"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd331fef411b46f192a6807ae0e5479b",
+      "statement": "The release workflows harden their builds: checkout uses persist-credentials false, setup-go disables the dependency cache, and the publish step authenticates only through GH_TOKEN; the release workflows do not run go test or go vet.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml",
+          "version": "repo-file-v1:sha256:356b5804f292d237c850d62f07bc009e4514ac73d50693b966bae9c34247bc3e"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:85e245fd56bbc1858a607a42f9ab38cd40db7e64d12b036bb006bf84d3dbbfc3"
+        }
+      ]
+    },
+    {
+      "id": "claim_56fdef2752b943879ff68e431f8594f7",
+      "statement": "In the ParentSquare create-draft command, the post is always created as a draft: publish_option is hard-forced to DRAFT, all include_parents/staff/students/guests fields are set to \"0\", and the request is POSTed to /api/v2/districts/{id}/feeds; there is no send, publish or schedule path.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go",
+          "version": "repo-file-v1:sha256:e1e5c79ea4ee918a23850b0d46833e8da890c3a99786ea257a847e956059eb26"
+        }
+      ]
+    },
+    {
+      "id": "claim_fff12a0858984baa9310bf113549065a",
+      "statement": "In the Class Intercom create-draft command, the post is always created with state forced to \"save_draft\" and is POSTed to /api/compose-v2/submit_new with a freshly generated v4 assignment_id; schedule fields are present but ignored in draft state, and there is no publish or schedule path.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go",
+          "version": "repo-file-v1:sha256:385fbebcdb646d5ee27d8516307e651955cd25f78a7d8d240d4fccb3ff99cdde"
+        }
+      ]
+    },
+    {
+      "id": "claim_c345880f81534f559b3ce8566c4e5964",
+      "statement": "Both create-draft commands are dry-run by default: unless --confirm is passed and the global dry-run flag is not set, they print a JSON preview of the request and return without any POST.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go",
+          "version": "repo-file-v1:sha256:385fbebcdb646d5ee27d8516307e651955cd25f78a7d8d240d4fccb3ff99cdde"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go",
+          "version": "repo-file-v1:sha256:e1e5c79ea4ee918a23850b0d46833e8da890c3a99786ea257a847e956059eb26"
+        }
+      ]
+    },
+    {
+      "id": "claim_c00ec987f33b4e8b9c9298269cd21aad",
+      "statement": "The ParentSquare create-draft fetches the CSRF token from the district page with an authenticated GET before its dry-run gate, so a dry-run preview still performs one network read; the Class Intercom create-draft creates its client and fetches the CSRF token only after the dry-run gate, so its dry-run makes no network request.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go",
+          "version": "repo-file-v1:sha256:385fbebcdb646d5ee27d8516307e651955cd25f78a7d8d240d4fccb3ff99cdde"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go",
+          "version": "repo-file-v1:sha256:e1e5c79ea4ee918a23850b0d46833e8da890c3a99786ea257a847e956059eb26"
+        }
+      ]
+    },
+    {
+      "id": "claim_80af1712727247c4b856074e5e5cf9c8",
+      "statement": "create-draft is annotated mcp:hidden in both CLIs, and the MCP command walker skips hidden commands, so the draft write is not exposed as an MCP tool.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go",
+          "version": "repo-file-v1:sha256:385fbebcdb646d5ee27d8516307e651955cd25f78a7d8d240d4fccb3ff99cdde"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/cobratree/walker.go",
+          "version": "repo-file-v1:sha256:af88b7619f4bc521d96b6a94d448609dcb626074818fe7e9b59827454b6c8184"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go",
+          "version": "repo-file-v1:sha256:e1e5c79ea4ee918a23850b0d46833e8da890c3a99786ea257a847e956059eb26"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/mcp/cobratree/walker.go",
+          "version": "repo-file-v1:sha256:af88b7619f4bc521d96b6a94d448609dcb626074818fe7e9b59827454b6c8184"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac7cf4fe009f48cb9835564331f13298",
+      "statement": "No test in either CLI asserts the forced draft fields (publish_option DRAFT or state save_draft); the draft-only guarantee is enforced by code inspection rather than by a test.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go",
+          "version": "repo-file-v1:sha256:385fbebcdb646d5ee27d8516307e651955cd25f78a7d8d240d4fccb3ff99cdde"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/tools_test.go",
+          "version": "repo-file-v1:sha256:bdddc942e5f04049fee10d59b8c6d01e2e9a111f9ec049fb26b4ebd738fd2b94"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go",
+          "version": "repo-file-v1:sha256:e1e5c79ea4ee918a23850b0d46833e8da890c3a99786ea257a847e956059eb26"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/root_test.go",
+          "version": "repo-file-v1:sha256:e814e53ff938a9a06c54ea4ebea3dc59d29693d8d5bac5da654ba4e1e1771fe0"
+        }
+      ]
+    },
+    {
+      "id": "claim_33a220d08cd14e4588e1119951559587",
+      "statement": "create-draft is the only command that writes to ParentSquare or Class Intercom; the feedback command POSTs to an operator-configured endpoint from PARENTSQUARE_FEEDBACK_ENDPOINT or CLASSINTERCOM_FEEDBACK_ENDPOINT, and the --deliver webhook sink POSTs output to any http(s) URL.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/feedback.go",
+          "version": "repo-file-v1:sha256:a0a69b4c17603ebfa86bf31dbbbc849708a42ace2e554d1d11e588db88d216eb"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/deliver.go",
+          "version": "repo-file-v1:sha256:787dbc8f47b2c6b992307482c4f12d8e4fc1887678a2629c0814dfe2b3a9063f"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/feedback.go",
+          "version": "repo-file-v1:sha256:44ca6e1bcbb0737bbf48e8055bb34343269c03ee88883d3e8ab16b28321a7ced"
+        }
+      ]
+    },
+    {
+      "id": "claim_855d451bc20d4cd8a6145d95e60849c1",
+      "statement": "Both CLIs authenticate by reading the user's Chrome session cookie through the pycookiecheat tool via auth login --chrome, rather than storing their own credentials.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/SKILL.md",
+          "version": "repo-file-v1:sha256:776ddb2bf7a92ccf989c94e73c0f47e6bdf2f6c961faadf4d8f70967638c28c5"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/auth.go",
+          "version": "repo-file-v1:sha256:b7e603d349c6f20cfd109e5412b18735d73cf06899ff26afe433f02984404999"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/SKILL.md",
+          "version": "repo-file-v1:sha256:66ad4ff99a594b6c53afb2a124c58ba91ac2b7e38c75a309351f7b22f399ae2d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/auth.go",
+          "version": "repo-file-v1:sha256:58b4b8c7fe15bcee838167bde8d313e24acde95271a83007588b69e437d12d53"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f8b9e5453234c4fbffdc798e3862d00",
+      "statement": "Both vendored CLIs carry local patches that a regeneration would overwrite: the single-array MCP envelope allocates its map with len(obj) capacity instead of +6 headroom, and both go.mod files pin github.com/klauspost/compress at v1.18.7.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/go.mod",
+          "version": "repo-file-v1:sha256:5abfd1b19216ca26d9b14d0d8c82b82db405c32e5e98b8dcf6b59b65c2d193c6"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/tools.go",
+          "version": "repo-file-v1:sha256:17f38e42f3f0c3fad36e60a8567b4fa3ac1807e26aa8dc7db23737821c7f2393"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/go.mod",
+          "version": "repo-file-v1:sha256:32f68b1167cdcbba2b6822c86bb7f9ce36635e59bd4c1833923b9fcc9fed15b9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/mcp/tools.go",
+          "version": "repo-file-v1:sha256:84a681e4a56098fa892a4dcae5e7a6b7532acaf413413b5a327e9034c3810c75"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ed84abf9f234e39afac44229c2ad714",
+      "statement": "CI on pull requests runs gofmt -l (must print nothing), go vet ./... and go test ./... in both CLI module directories; release workflows do not repeat these checks.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:d99519d17c1c17dd94473381df1f74f847ed75798cab5e558aa7ec7171589bf5"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e775a4eae1b4c088c9d3d1242b38d59",
+      "statement": "Both CLI module directories include internal/cli/root_test.go, sync hint and numeric-ID tests, and which_test.go; the parentsquare and class-intercom MCP tests cover read-only SQL query validation and bounded MCP response sizes, and the cobratree shellout tests cover flag blocking and stdout/stderr separation.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/root_test.go",
+          "version": "repo-file-v1:sha256:e814e53ff938a9a06c54ea4ebea3dc59d29693d8d5bac5da654ba4e1e1771fe0"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/tools_test.go",
+          "version": "repo-file-v1:sha256:bdddc942e5f04049fee10d59b8c6d01e2e9a111f9ec049fb26b4ebd738fd2b94"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/root_test.go",
+          "version": "repo-file-v1:sha256:e814e53ff938a9a06c54ea4ebea3dc59d29693d8d5bac5da654ba4e1e1771fe0"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/mcp/cobratree/shellout_test.go",
+          "version": "repo-file-v1:sha256:75368e07ec23953cd3ba5cc150fb141f41f22aa8a1150662c4ff4525d57fb51e"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/mcp/tools_test.go",
+          "version": "repo-file-v1:sha256:bdddc942e5f04049fee10d59b8c6d01e2e9a111f9ec049fb26b4ebd738fd2b94"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:01:48.026Z"
+  }
+}

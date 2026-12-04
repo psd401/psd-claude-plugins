@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/coding-system.md": {
+      "pageVersion": "sha256:e6ce6090e0c4a9eae508fc7877d6d996141b72713eee435becdd4384777a0cad",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/architecture/marketplace-structure.md": {
+      "pageVersion": "sha256:a9963f4d03dbc2c231d6bc704bdde07c283cb64767958fe3d2482d6db5919b88",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/architecture/productivity-plugin.md": {
+      "pageVersion": "sha256:466847e664fae3e1e69b620c5ff690c13b5790c893c04ec8968bc3dfea483268",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/integrations/collab-plugin.md": {
+      "pageVersion": "sha256:832d6a5aa005d725e258b20cdada6ba1111e4f3db8113286852489df6a11b274",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/integrations/go-cli-skills.md": {
+      "pageVersion": "sha256:480c2f500dddd92a02ea272b64948989c1a2560178ffe2aab3dfacf5897ed707",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/integrations/mcp-plugins.md": {
+      "pageVersion": "sha256:5c00756e8d48b611fa0dec51a992da4f54a9ef41590e1bc5255399ce42c6de44",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/operations/ci-and-automation.md": {
+      "pageVersion": "sha256:cfb4ba77a74b06665f1531b78a0cf1aaa962c048a2b69e90d9842969961e0851",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/operations/cloud-routines.md": {
+      "pageVersion": "sha256:e1487482a9254bff56315d3a83c9dddcf108d38874e67b638a7c869d537fd321",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    },
+    "/openwiki/workflows/definition-of-done-gate.md": {
+      "pageVersion": "sha256:02abbad4664141be7c30062438d3cbe7b9597f039ab3d85458d9696ff735ba3c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "27cab095-04c4-48c4-9b31-f50ecc84caeb",
+      "gitHead": "e2e44ee4b7a71b9e80b63726e985f7497ebd08b3",
+      "sourceFingerprint": "sha256:4a81335631d0fd893ed72b1e032637d2f13973d6a3f8abb8f8f2bb872c6dd411"
+    }
+  }
+}

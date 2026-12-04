@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a9963f4d03dbc2c231d6bc704bdde07c283cb64767958fe3d2482d6db5919b88",
+  "claims": [
+    {
+      "id": "claim_f8c149d2a618420590591fc3b63848f8",
+      "statement": "The marketplace manifest declares the marketplace psd-claude-plugins with metadata.pluginRoot ./plugins and lists exactly five plugins (psd-coding-system, psd-productivity, n8n, documenso, collab), each with a relative-path source under ./plugins/.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json#L1-L84",
+          "version": "repo-lines-v1:sha256:495555a4360df3270c8be0585ae6497544926ba3f6e56afba268e5d5dfee9475:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39ab8ae43ee14689b0b89e42083dc761",
+      "statement": "The marketplace manifest's plugins[] must match the real directories under plugins/, each source must point at an existing plugin directory, and each entry's version should match that plugin's own plugin.json; when plugin structure changes, marketplace.json is updated first.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json#L1-L84",
+          "version": "repo-lines-v1:sha256:495555a4360df3270c8be0585ae6497544926ba3f6e56afba268e5d5dfee9475:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        }
+      ]
+    },
+    {
+      "id": "claim_526259b6000341c29a80ef3f87b05284",
+      "statement": "Plugins cannot declare dependencies on each other, skills cannot invoke other skills (workflows chain through Task-tool delegation to agents), and each plugin ships its own agents.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff89004ebe614e9487819aa0768587b3",
+      "statement": "The n8n and documenso plugins are opt-in: each plugin.json sets defaultEnabled to false, runs its own proxy script as its MCP server, and has no skills; their /n8n-manager and /documenso-manager skills live in psd-productivity.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/.claude-plugin/plugin.json#L1-L29",
+          "version": "repo-lines-v1:sha256:82ca0d929feeabd47b44eaac29ee2085d3f8b8bbcd510a7e2c266559a65206ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/n8n/.claude-plugin/plugin.json#L1-L29",
+          "version": "repo-lines-v1:sha256:3ef5c3ceaab105b0856d44df8c4d34b7bf221b6246e3ea1a93618fbf810b26b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c3a5d1f745d43fea1293d40cf96b908",
+      "statement": "psd-coding-system's plugin.json declares a Context7 HTTP MCP server, and psd-productivity's plugin.json declares an n8n-docs stdio MCP server launched via bunx n8n-mcp@2.94.3; these are distinct from the opt-in n8n-instance server in the n8n plugin.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json#L1-L29",
+          "version": "repo-lines-v1:sha256:274ee5ab62baa90208fd49adde612f69dce521c61d2badee0e51ec29e9cb6f41:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json#L1-L39",
+          "version": "repo-lines-v1:sha256:c7bcf6e9326c6068ada708fd77ae042c247a1267d516fe3afb6342c5d1e83df1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56ee0d5b05ca4c2f8a7ccfaec4866bd3",
+      "statement": "The collab plugin is not developed in this repository: plugins/collab/.publish-source records psd401/psd-collab-mcp as its upstream, and the plugin must be fixed upstream and re-published rather than hand-edited.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/collab/.publish-source#L1-L1",
+          "version": "repo-lines-v1:sha256:6eba4282a0fbd3852868277c85df16c3345b26911629700f27000f27f63111e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmViYTQyODJhMGZiZDM4NTI4NjgyNzdjODVkZjE2YzMzNDViMjY5MTE2Mjk3MDBmMjcwMDBmMjdmNjMxMTFlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmViYTQyODJhMGZiZDM4NTI4NjgyNzdjODVkZjE2YzMzNDViMjY5MTE2Mjk3MDBmMjcwMDBmMjdmNjMxMTFlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_85c505d7b98942e5af2b506e79b312c7",
+      "statement": "The collab version (2.6.1) appears in both plugins/collab/.claude-plugin/plugin.json and its marketplace entry, but is set by the publish from upstream rather than being a bump track in this repo; /bump-version never edits or bumps collab.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json#L1-L15",
+          "version": "repo-lines-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L1-L40",
+          "version": "repo-lines-v1:sha256:9fec14dd575e63de6a442929c78f923f3988f23232fda77819c5344dd8aa6d37:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGVjYmI5ZGMwNTU4ZTg4ODAzNzAwNjIwMzcyYWNkYTBmZTg5M2FkN2MxY2QyMDI2NzU1MTYyMDQ0OWFkY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjY4ZmViNTY1YjdmNTFhYTg0MDQ3N2IyNzc0OWIwMjY1NzZiNWFlNjczZTg4YzIwMTUyNmM3ZDZjNjllNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a1b48f4554a420c9d08eef1a8f2d022",
+      "statement": "The collab plugin ships hooks and a hosted HTTP collab MCP server and has no skills or agents; CI does not run plugins/collab/test, which is owned upstream.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L37",
+          "version": "repo-lines-v1:sha256:d99519d17c1c17dd94473381df1f74f847ed75798cab5e558aa7ec7171589bf5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json#L1-L15",
+          "version": "repo-lines-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e4ba9c56db94359bc0e6a6d476b8d59",
+      "statement": "There are three independent bump tracks for PSD's own plugins (marketplace, psd-coding-system, psd-productivity), and each is bumped only when its own files change; the marketplace track bumps on every release, and each plugin track must never be mixed with the marketplace version.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L1-L40",
+          "version": "repo-lines-v1:sha256:9fec14dd575e63de6a442929c78f923f3988f23232fda77819c5344dd8aa6d37:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGVjYmI5ZGMwNTU4ZTg4ODAzNzAwNjIwMzcyYWNkYTBmZTg5M2FkN2MxY2QyMDI2NzU1MTYyMDQ0OWFkY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjY4ZmViNTY1YjdmNTFhYTg0MDQ3N2IyNzc0OWIwMjY1NzZiNWFlNjczZTg4YzIwMTUyNmM3ZDZjNjllNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd0b7a07e60d43ec8064e3b37e06fdb2",
+      "statement": "The n8n and documenso plugins each have their own version track, bumped in their plugin.json and marketplace entry only when that plugin's MCP server or proxy script changes.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/documenso/.claude-plugin/plugin.json#L1-L29",
+          "version": "repo-lines-v1:sha256:82ca0d929feeabd47b44eaac29ee2085d3f8b8bbcd510a7e2c266559a65206ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/n8n/.claude-plugin/plugin.json#L1-L29",
+          "version": "repo-lines-v1:sha256:3ef5c3ceaab105b0856d44df8c4d34b7bf221b6246e3ea1a93618fbf810b26b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_432770fc6ef34388827b1f5aa24807e0",
+      "statement": "Third-party catalog entries must be SHA-pinned: an object-typed source of type github, url or git-subdir must carry a sha matching a full 40-character lowercase hex commit SHA, while relative-path sources are exempt; the checker exits 1 and names each offending entry.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-marketplace-pins.js#L1-L40",
+          "version": "repo-lines-v1:sha256:fe1cf55c969e55c7d13a5690c36e589505ade1414a942a6065324463bdffc24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b40363bd81f449e8aa4d9f5b8719742",
+      "statement": "The pin checker validates only the sha field of object sources; it does not validate other source fields such as a ref or branch.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-marketplace-pins.js#L1-L40",
+          "version": "repo-lines-v1:sha256:fe1cf55c969e55c7d13a5690c36e589505ade1414a942a6065324463bdffc24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bde2be9a31384f23ad8e009e1fb8be6e",
+      "statement": "The SHA-pin check runs in CI: the psd-ci.yml test-command runs bun test ci/ and bun ci/check-marketplace-pins.js on pull_request events.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L37",
+          "version": "repo-lines-v1:sha256:d99519d17c1c17dd94473381df1f74f847ed75798cab5e558aa7ec7171589bf5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e934f5964b64df0bde72b965bd9d921",
+      "statement": "The pin checker's test file covers unpinned github entries failing and being named, pinned and relative-path entries passing, url and git-subdir sources being checked, short, uppercase, or ref-like sha values failing, every offending entry being reported, and this repo's marketplace.json passing.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-marketplace-pins.test.js#L1-L59",
+          "version": "repo-lines-v1:sha256:0d0405cd4b65f923525e4b0e75916170c50242a80f817c2e82019b1947957346:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NzFlYTkzMTc4YmU0NTUzYTljYzY5MzZiOWJmZTk5NmQwMzIwODJmZTZhZWJhNDk1MDIyZTkwNjg5YmMyMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ef62dd4979c4be4bcd1b381ef6fd9c6",
+      "statement": "The current marketplace catalog has only relative-path sources, so the SHA-pin check passes trivially today.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json#L1-L84",
+          "version": "repo-lines-v1:sha256:495555a4360df3270c8be0585ae6497544926ba3f6e56afba268e5d5dfee9475:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://ci/check-marketplace-pins.js#L1-L40",
+          "version": "repo-lines-v1:sha256:fe1cf55c969e55c7d13a5690c36e589505ade1414a942a6065324463bdffc24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b702c6b9130d4f1ab5b5c9e6fcc366d3",
+      "statement": "Release bumps run through the /bump-version skill: they start from an up-to-date main on a chore/bump-<timestamp> branch, verify changes before tagging, and land via a pull request, because main requires a PR with 0 approvals and direct pushes to main are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L1-L331",
+          "version": "repo-lines-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0N2MwNmM1NjFkNWMzMjczNDM2ODUyNjhhNDZiMzM5MWYzOTk4ZWVlODkwZDJiZTUxZjBkMjFjYzRhNTNhZTZkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_30582a705aa94f66924fd2d2dcc94a0e",
+      "statement": "Releases are tagged with plain git tag -a vX.Y.Z on the squash-merge commit on main after the PR is merged, and the dereferenced remote tag must equal that merge commit; a pushed tag is not force-retagged without asking.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L300-L331",
+          "version": "repo-lines-v1:sha256:4f7c87aeeccd5e577d8911a8ba70487b6ce10ab9c6c5ad29e9b7cc5648966261:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MzlhODNkODgxZDRlYWEwNTE5ZDg2YTY0OTRhN2U3YTA1ZmE3MTQ4MjFiY2Y3NzI2MTZiMmQzMzdkOWVjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NGNiMmI1NDMyNTAyYWM5Njg4NzVmMTE4ZWQ2MmI2MmIwMzk0YTZlMmRkNzA3ODI1MWIzZGEyZjFhZWM1OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e246ed4180544f89f9e367b5e5711a4",
+      "statement": "Releases must never use claude plugin tag, because it creates per-plugin {name}--v{version} tags that do not match the repository's marketplace-wide vX.Y.Z tag convention; claude plugin validate . must run before tagging.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L300-L331",
+          "version": "repo-lines-v1:sha256:4f7c87aeeccd5e577d8911a8ba70487b6ce10ab9c6c5ad29e9b7cc5648966261:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MzlhODNkODgxZDRlYWEwNTE5ZDg2YTY0OTRhN2U3YTA1ZmE3MTQ4MjFiY2Y3NzI2MTZiMmQzMzdkOWVjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NGNiMmI1NDMyNTAyYWM5Njg4NzVmMTE4ZWQ2MmI2MmIwMzk0YTZlMmRkNzA3ODI1MWIzZGEyZjFhZWM1OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b767d3d1b114cafae0f5130dff127eb",
+      "statement": "Skills that specify model: pin claude-opus-5-5 with effort high (xhigh for /evolve), /plan pins claude-fable-5-1 at xhigh, and /lfg pins claude-opus-5-5 at medium; agents default to claude-sonnet-5, and architect-specialist, meta-reviewer, runtime-verifier and plan-validator pin claude-opus-5-5. Bare aliases are used, never date-suffixed IDs.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/domain/architect-specialist.md#L1-L10",
+          "version": "repo-lines-v1:sha256:07832f7cf058be4bb3a3758e2304468f22fa64ada674f1d9d0f61f2e13a73e25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YTdjNTI5OTViNGY1YTcwYWYyNzUzYWJkZGZiMmEyYWM0M2NhMjQyMjY2NmExZmMyYzdiOWYwZDQwY2NiY2MifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/validation/plan-validator.md#L1-L10",
+          "version": "repo-lines-v1:sha256:9324b9af07178894a7a5d4eaf1f38eb95c74473e69ac897fdacd4cbf7df80364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NmNjNTU5M2MyN2NmODQ0YmJmNTY4NDlmYzA5YzZiNDBmMmE2NGMxN2ZkNGQ1N2VmMGI4ZDRlYWQ2OWYxMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZWE5ZjRmM2QzN2FiMDM2OTQyZjBhZTA4NjM0OGQ2MmU1NmFmM2QzMzhkNWMyNDFjYTY0MWNiZTAzMzc5YzUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L1-L10",
+          "version": "repo-lines-v1:sha256:6d061f54bb137d9a8e1c313786814b20fd3826c3e8e3c907d1fa0db14fbb32d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjgxMTVmOTU5YTQwMjI3MzdjZGU2NWIyYTI2NTUzMTBkYTI0MDRiZDYzMWM0ZDY1NTI0MTc4YTE5ODI4MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1YjlmNGMzODZhYmI2YTNjMDUwNzllOGIzNWVjZDg2NWZkNjlkM2IwYWQ4MTc0MTM0MTBjMTIwNTZiMTNlZDUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md#L1-L10",
+          "version": "repo-lines-v1:sha256:a8e18ce1d37fea507b7d37fb6e2f0ea5b7a017497c9c995e0c3e8733782f93c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjgxMTVmOTU5YTQwMjI3MzdjZGU2NWIyYTI2NTUzMTBkYTI0MDRiZDYzMWM0ZDY1NTI0MTc4YTE5ODI4MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1YjlmNGMzODZhYmI2YTNjMDUwNzllOGIzNWVjZDg2NWZkNjlkM2IwYWQ4MTc0MTM0MTBjMTIwNTZiMTNlZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0bd3c46aa2d04698a728ff645ec5b5c4",
+      "statement": "The psd-coding-system plugin contains 9 skills and 44 agents across 8 category directories, and psd-productivity contains 33 skills and 1 agent (enrollment-validator); these counts appear in several docs and must be recounted from the directories when they change.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L1-L40",
+          "version": "repo-lines-v1:sha256:9fec14dd575e63de6a442929c78f923f3988f23232fda77819c5344dd8aa6d37:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGVjYmI5ZGMwNTU4ZTg4ODAzNzAwNjIwMzcyYWNkYTBmZTg5M2FkN2MxY2QyMDI2NzU1MTYyMDQ0OWFkY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjY4ZmViNTY1YjdmNTFhYTg0MDQ3N2IyNzc0OWIwMjY1NzZiNWFlNjczZTg4YzIwMTUyNmM3ZDZjNjllNDYifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f63bc4f634e4e7e8c20eb76e2707e7b",
+      "statement": "The docs/META_LEARNING_GUIDE.md file still documents the /review_pr command that was removed in v3.0.0, so it is stale relative to the skill sources.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:01b9e9cd21ff6b3fa258b780a75f3389bf4f732f684b99b14f2e47b6b80af8d0"
+        },
+        {
+          "resource": "repo://docs/META_LEARNING_GUIDE.md#L37-L37",
+          "version": "repo-lines-v1:sha256:262b2edd5bf9dd7814d3677fe502eb11f31159079e1dba991dcc5ed1ea1037cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYyYjJlZGQ1YmY5ZGQ3ODE0ZDM2NzdmZTUwMmViMTFmMzExNTkwNzllMWRiYTk5MWRjYzVlZDFlYTEwMzdjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYyYjJlZGQ1YmY5ZGQ3ODE0ZDM2NzdmZTUwMmViMTFmMzExNTkwNzllMWRiYTk5MWRjYzVlZDFlYTEwMzdjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODBmOWY4NTZiMzYwOGUyNmY5ODY3MGMwZGI3NzM0MDZmZGM2Y2YzNDRlZTNhMzg2ODUzMjJmZmU0ZjI2OWNmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFmYWM3ZjU5ZGM1ZDI5Nzc3Mzg5ZjhmNzFlYzI0M2JmZGMwZjNmNDk5Y2Q1ZDI4OTQ2MDNlNWE5NmZjNzJlYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c7d2eca23ee41538a802c717a219962",
+      "statement": "The psd-coding-system agent-manifest.md lists several agents as orphans although /lfg Phase 6 and /setup's review-agent configuration now wire review agents in, so that list is stale; its note that the two external agents are ad hoc by design still holds.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/agent-manifest.md#L102-L102",
+          "version": "repo-lines-v1:sha256:9fde193c6dcd02b57f739701bb53d7fc09120c68b4b5ffc43e4cafdebeb0bb59:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZkZTE5M2M2ZGNkMDJiNTdmNzM5NzAxYmI1M2Q3ZmMwOTEyMGM2OGI0YjVmZmM0M2U0Y2FmZGViZWIwYmI1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZkZTE5M2M2ZGNkMDJiNTdmNzM5NzAxYmI1M2Q3ZmMwOTEyMGM2OGI0YjVmZmM0M2U0Y2FmZGViZWIwYmI1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDEwNWMxMGE0YjJjMzU1N2EwM2RhZWRmNWFmZDc0NzNlZDk4MzI2OWUwNGI2NWY5MTZkNDFiMzVlZmI5NjFjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L126-L126",
+          "version": "repo-lines-v1:sha256:5aaf8a3ff4430242e7dad66a8a440c407cb2640efdded6e952d27bb642ff8f5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFhZjhhM2ZmNDQzMDI0MmU3ZGFkNjZhOGE0NDBjNDA3Y2IyNjQwZWZkZGVkNmU5NTJkMjdiYjY0MmZmOGY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFhZjhhM2ZmNDQzMDI0MmU3ZGFkNjZhOGE0NDBjNDA3Y2IyNjQwZWZkZGVkNmU5NTJkMjdiYjY0MmZmOGY1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg1MTg3MWVmNDI1OGM4YjgxODMzMzYzM2VkZWIxNDNhNTdmYTI1ZmYyNmY1YjgxZjY0MTNlODhmNTg1ODBhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NmMWVhODAxZjQ1M2UzODE5MzM0ODc2MzM5ODQ2ZWNmMjQ2ZTMxOWYwY2ExZjkwNDM1MDg0MDdkMzcwZWE3NyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:01:48.026Z"
+  }
+}
