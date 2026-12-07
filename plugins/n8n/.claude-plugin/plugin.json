@@ -4,8 +4,7 @@
   "version": "1.0.0",
   "description": "MCP connection to PSD's n8n instance (the n8n-instance server). Opt-in: starts disabled, and needs N8N_HOST and N8N_MCP_TOKEN in the login Keychain or environment. The /n8n-manager skill lives in psd-productivity.",
   "author": {
-    "name": "Kris Hagel",
-    "email": "hagelk@psd401.net",
+    "name": "Peninsula School District Technology",
     "organization": "Peninsula School District"
   },
   "repository": "https://github.com/psd401/psd-claude-plugins",
