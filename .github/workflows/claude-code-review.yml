@@ -11,6 +11,6 @@ jobs:
       pull-requests: read
       issues: read
       id-token: write
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@bf041d7e251023502d143a5af3b19bdf449ac65c # v1.22.4
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@35a8234be2dc3e8908785380f1d0ddd45b9f848d # v1.24.0
     secrets:
       BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
