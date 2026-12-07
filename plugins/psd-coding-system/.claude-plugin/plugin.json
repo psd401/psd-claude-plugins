@@ -4,8 +4,7 @@
   "version": "3.8.11",
   "description": "AI-assisted development system for Peninsula School District - workflow automation, specialized agents, memory-based learning, and Context7 framework docs",
   "author": {
-    "name": "Kris Hagel",
-    "email": "hagelk@psd401.net",
+    "name": "Peninsula School District Technology",
     "organization": "Peninsula School District"
   },
   "repository": "https://github.com/psd401/psd-claude-plugins",

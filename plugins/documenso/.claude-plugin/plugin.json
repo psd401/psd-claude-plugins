@@ -4,8 +4,7 @@
   "version": "1.0.0",
   "description": "MCP connection to PSD's Documenso instance (the documenso server, official SDK). Opt-in: starts disabled, and needs DOCUMENSO_API_KEY (and DOCUMENSO_HOST for self-hosted) in the login Keychain or environment. The /documenso-manager skill lives in psd-productivity.",
   "author": {
-    "name": "Kris Hagel",
-    "email": "hagelk@psd401.net",
+    "name": "Peninsula School District Technology",
     "organization": "Peninsula School District"
   },
   "repository": "https://github.com/psd401/psd-claude-plugins",

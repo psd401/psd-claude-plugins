@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The marketplace owner and the `documenso`, `n8n`, `psd-coding-system` and `psd-productivity` plugin authors are the department, not a person (standard 04 rule 19). Metadata only, no version bump.
+
 ## [2.37.2] - 2026-12-01
 
 ### Changed
