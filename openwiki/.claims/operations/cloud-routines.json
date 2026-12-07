@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:867b874a9bebbe1a5628134fa88da29b4356a525d53f93a81bbd3d3915b1fa51",
+  "claims": [
+    {
+      "id": "claim_9887cfd95e2648febbfa90cd51e3fd3c",
+      "statement": "The three routines (triage, lfg, pr-fix) run as Claude Code cloud routines on claude.ai rather than on a developer machine, and the repo files are documentation and reviewable history; the live routine prompt and environment are pasted by hand into the web UI, because the cloud does not watch the repository.",
+      "evidence": [
+        {
+          "resource": "repo://routines/README.md",
+          "version": "repo-file-v1:sha256:0237e2070d4122e2b345b969c467c91fbe1bc58fe9a9e6fb226558e4d2505f71"
+        }
+      ]
+    },
+    {
+      "id": "claim_b126fb3ebb2440f982390ad9737b9d8e",
+      "statement": "Routine cadences are triage at 0 10 * * *, lfg at 41 */6 * * * and pr-fix at 30 */3 * * *; the staggered minutes keep lfg and pr-fix from starting in the same minute.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/README.md",
+          "version": "repo-file-v1:sha256:bb412273a95e17bea5c2195cee98f2013b36d90621e6e4f74bfb89dec45b1dac"
+        },
+        {
+          "resource": "repo://routines/pr-fix/README.md",
+          "version": "repo-file-v1:sha256:5cb6bd298f1a948f12fc530fc3441a6f6dfe0ffdf9892e8e9149ed6915ffa00b"
+        },
+        {
+          "resource": "repo://routines/triage/README.md",
+          "version": "repo-file-v1:sha256:a5d523be360082facf883e7e15090e395b991648d84d630e613dccbd901328cd"
+        }
+      ]
+    },
+    {
+      "id": "claim_af38e614bab14d9b899a8823b3178fbf",
+      "statement": "The shared psd-automation setup script installs gh if missing, clones psd-claude-plugins from main with --depth 1 into /tmp/psd-plugins on every fire, and copies psd-coding-system agents and psd-coding-system and psd-productivity skills into ~/.claude/agents and ~/.claude/skills under both /root and /home/user, because the setup phase runs as root while the session may run as user.",
+      "evidence": [
+        {
+          "resource": "repo://routines/shared/env-setup.sh",
+          "version": "repo-file-v1:sha256:f867dbdb751a876ebc3d10541b0b5707b81325ce202f6184c058c12deb3d2640"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb961e2967c44ab69f36804b6871f883",
+      "statement": "A failed gh installation in the setup script is only a warning, and the routines then fall back to GitHub MCP tools.",
+      "evidence": [
+        {
+          "resource": "repo://routines/shared/env-setup.sh",
+          "version": "repo-file-v1:sha256:f867dbdb751a876ebc3d10541b0b5707b81325ce202f6184c058c12deb3d2640"
+        }
+      ]
+    },
+    {
+      "id": "claim_491782299d384c5f8d5822e643a1f485",
+      "statement": "The setup script does not validate the FreshService environment variables even though the routine README lists that as a setup step; the variables are session environment, and only the triage prompt's Step 1 checks that FRESHSERVICE_API_KEY, FRESHSERVICE_DOMAIN and FRESHSERVICE_WORKSPACE_ID are set, at session start.",
+      "evidence": [
+        {
+          "resource": "repo://routines/README.md",
+          "version": "repo-file-v1:sha256:0237e2070d4122e2b345b969c467c91fbe1bc58fe9a9e6fb226558e4d2505f71"
+        },
+        {
+          "resource": "repo://routines/shared/env-setup.sh",
+          "version": "repo-file-v1:sha256:f867dbdb751a876ebc3d10541b0b5707b81325ce202f6184c058c12deb3d2640"
+        },
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d36d4c2a1d04c1dba438f92b2dc029e",
+      "statement": "Routines do not load Claude Code plugins, so each prompt's Step 1 runs routines/shared/bootstrap.sh inside the session to copy plugin agents and skills into the session's own HOME; the bootstrap exits 1 if psd-claude-plugins cannot be located or if any of nine required agents (repo-research-analyst, git-history-analyzer, bug-reproduction-validator, work-researcher, test-specialist, work-validator, runtime-verifier, security-reviewer, learning-writer) is missing after materialization.",
+      "evidence": [
+        {
+          "resource": "repo://routines/README.md",
+          "version": "repo-file-v1:sha256:0237e2070d4122e2b345b969c467c91fbe1bc58fe9a9e6fb226558e4d2505f71"
+        },
+        {
+          "resource": "repo://routines/shared/bootstrap.sh",
+          "version": "repo-file-v1:sha256:0cba0f8ddacf1b506c563f5196dfa62ef2af777d14fc38dc2fbac7810a166ff2"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d63f377e61944d7bee8833647bbfc3a",
+      "statement": "Routines always pull psd-claude-plugins main on each fire, so an agent or skill change takes effect on the next fire and a broken agent commit breaks all routines until it is reverted.",
+      "evidence": [
+        {
+          "resource": "repo://routines/README.md",
+          "version": "repo-file-v1:sha256:0237e2070d4122e2b345b969c467c91fbe1bc58fe9a9e6fb226558e4d2505f71"
+        },
+        {
+          "resource": "repo://routines/shared/env-setup.sh",
+          "version": "repo-file-v1:sha256:f867dbdb751a876ebc3d10541b0b5707b81325ce202f6184c058c12deb3d2640"
+        }
+      ]
+    },
+    {
+      "id": "claim_cae1f3a9a4e44d1b987fe57df51a977b",
+      "statement": "Triage processes at most five untriaged FreshService tickets per fire, files one GitHub issue per ticket to one of three allowed repositories, and never modifies code or opens pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_9850e56d39cf4e4a8de8010c534bde10",
+      "statement": "Triage uses the FreshService private note containing the marker [claude-routine-triaged] as its idempotency record: tickets with the marker are skipped, and tickets that errored are not marked so they are retried on the next fire.",
+      "evidence": [
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_c93adc330b5840ae9dc1926a828fc4a1",
+      "statement": "Triage creates the GitHub issue before posting the marker note, so a failure between those steps leaves no marker and the next fire can file a duplicate issue; the prompt does not search for an existing issue before creating one.",
+      "evidence": [
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b37edbc05c94744817ce2af1d30cf51",
+      "statement": "Triage fetches tickets by workspace_id alone and filters to Open and Pending statuses client-side, because combining workspace_id with the new_and_my_open filter silently ignores the workspace; if spot-checked tickets do not look like software bugs, the run must stop without triaging.",
+      "evidence": [
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_8279b40e128047f39f9947e7f7d0c744",
+      "statement": "Triage's Step 5.5 scans the Diagnosis Brief text with a regex for protected paths; a match adds the lfg-skip label to the created issue and appends a routine note, so the lfg routine will not pick it up.",
+      "evidence": [
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_498f7122da4f4aacb12e07fbb37e8692",
+      "statement": "The lfg routine processes exactly one lfg-ready issue per fire, choosing the oldest across the three target repositories and skipping issues labelled lfg-skip, lfg-in-progress or lfg-blocked; lfg-pr-open is not in the skip filter.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md",
+          "version": "repo-file-v1:sha256:a0f69baccd4e7dcaf63416cc7c858fe1c6eebe55fc00d4d91584050a738d26c4"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a5c13fc65a84d9b835560f1d8f270d1",
+      "statement": "The lfg label lifecycle is: a human adds lfg-ready; the routine claims the issue by removing lfg-ready and adding lfg-in-progress; success swaps to lfg-pr-open; failure swaps to lfg-blocked with a reason comment; a human retries by removing lfg-blocked and re-adding lfg-ready.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/README.md",
+          "version": "repo-file-v1:sha256:bb412273a95e17bea5c2195cee98f2013b36d90621e6e4f74bfb89dec45b1dac"
+        },
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md",
+          "version": "repo-file-v1:sha256:a0f69baccd4e7dcaf63416cc7c858fe1c6eebe55fc00d4d91584050a738d26c4"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb987b560d384e7297ec2161ab2bb8d2",
+      "statement": "The lfg routine runs the /lfg skill phases 3 to 7 headlessly and explicitly does not run Phase 8 watch-until-clean, leaving review-driven iteration to the pr-fix routine so a fire does not block for hours.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md",
+          "version": "repo-file-v1:sha256:a0f69baccd4e7dcaf63416cc7c858fe1c6eebe55fc00d4d91584050a738d26c4"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c10b9820c7949048fff74b576c7b7db",
+      "statement": "The lfg prompt's numbered steps jump from 5 to 11 and then 12 to 14; the implementation work for steps 6 to 10 is delegated to the /lfg skill phases rather than written in the prompt.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md",
+          "version": "repo-file-v1:sha256:a0f69baccd4e7dcaf63416cc7c858fe1c6eebe55fc00d4d91584050a738d26c4"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec3431474eb24e3ca21e33acb8a83e5d",
+      "statement": "The pr-fix routine processes exactly one pull request per fire; a PR is eligible when it is not a draft, has none of the labels pr-fix-skip, pr-fix-stuck or pr-fix-done, and its rough filter flags CHANGES_REQUESTED, a failing check, or more issue comments than round markers.",
+      "evidence": [
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c0c478304fe4e30b64111b76aa6d64d",
+      "statement": "The pr-fix comment-count filter counts all issue comments, including bot comments, so it does not implement the prompt's stated exclusion of bot-authored review comments.",
+      "evidence": [
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_03ef4670a3794eba9757047cda0a68d8",
+      "statement": "pr-fix uses round-marker comments of the form <!-- review-pr:round:N:timestamp:T:sha:S --> to find the last handled round; later fires consider only feedback newer than that marker, allowing interactive /lfg and the routine to interleave on the same PR.",
+      "evidence": [
+        {
+          "resource": "repo://routines/pr-fix/README.md",
+          "version": "repo-file-v1:sha256:5cb6bd298f1a948f12fc530fc3441a6f6dfe0ffdf9892e8e9149ed6915ffa00b"
+        },
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e5cfb72d2ff49b1b74d181af3df701a",
+      "statement": "pr-fix adds pr-fix-done only when the review decision is no longer CHANGES_REQUESTED, no checks fail and every comment has a reply; it adds pr-fix-stuck only when no feedback is actionable and no checks fail; otherwise it leaves labels unchanged so the PR is picked up again on a later fire, with no retry cap besides the labels.",
+      "evidence": [
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e799cdfe611465298f54639017c6211",
+      "statement": "No code in this repository removes the pr-fix-done label; the pr-fix prompt assumes GitHub clears it when new commits or comments arrive, so re-queueing after pr-fix-done depends on that unverified platform behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_cab91f20fb504adfadd0bf6c07b9362d",
+      "statement": "pr-fix pushes to the existing head branch of a PR and requires the routine setting Allow unrestricted branch pushes to be YES, while lfg and triage keep it NO because lfg only creates claude/ branches and triage only files issues.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/README.md",
+          "version": "repo-file-v1:sha256:bb412273a95e17bea5c2195cee98f2013b36d90621e6e4f74bfb89dec45b1dac"
+        },
+        {
+          "resource": "repo://routines/pr-fix/README.md",
+          "version": "repo-file-v1:sha256:5cb6bd298f1a948f12fc530fc3441a6f6dfe0ffdf9892e8e9149ed6915ffa00b"
+        },
+        {
+          "resource": "repo://routines/triage/README.md",
+          "version": "repo-file-v1:sha256:a5d523be360082facf883e7e15090e395b991648d84d630e613dccbd901328cd"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2fe025bb7874aa1b452dafee7e1a4ad",
+      "statement": "The protected-path rule forbids autonomous routines from editing .claude settings, hooks, agents and skills, .mcp.json, .devcontainer, .github/workflows, claude*.json, .claude* and hooks.json; lfg blocks out, pr-fix marks pr-fix-stuck, and triage flags the issue when a fix needs these paths.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md",
+          "version": "repo-file-v1:sha256:a0f69baccd4e7dcaf63416cc7c858fe1c6eebe55fc00d4d91584050a738d26c4"
+        },
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        },
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_270ac1f2b90e4b989de95110f8f6f95b",
+      "statement": "Protected-path detection is text-based: lfg greps the issue title and body for path hints before implementation and relies on blocking at the first attempted protected write, and triage greps the Diagnosis Brief, so fixes that touch protected paths only indirectly may not be caught before work starts.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md",
+          "version": "repo-file-v1:sha256:a0f69baccd4e7dcaf63416cc7c858fe1c6eebe55fc00d4d91584050a738d26c4"
+        },
+        {
+          "resource": "repo://routines/triage/routine-prompt.md",
+          "version": "repo-file-v1:sha256:4f6ebb16381276e873f496ed4fc2305394ebe7571caf5282fd6af96974758f6b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b732ffc54b349689b4b14681fe2f870",
+      "statement": "The routines have no automated tests; validation is the first-run checklist in each routine README, and the only mechanical check named for these scripts is shellcheck on bootstrap.sh and env-setup.sh.",
+      "evidence": [
+        {
+          "resource": "repo://routines/README.md",
+          "version": "repo-file-v1:sha256:0237e2070d4122e2b345b969c467c91fbe1bc58fe9a9e6fb226558e4d2505f71"
+        },
+        {
+          "resource": "repo://routines/lfg/README.md",
+          "version": "repo-file-v1:sha256:bb412273a95e17bea5c2195cee98f2013b36d90621e6e4f74bfb89dec45b1dac"
+        },
+        {
+          "resource": "repo://routines/triage/README.md",
+          "version": "repo-file-v1:sha256:a5d523be360082facf883e7e15090e395b991648d84d630e613dccbd901328cd"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}

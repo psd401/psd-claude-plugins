@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f2d9eef5e8c8282fe19879c08d484347f5141857300c38c7bfbc22c75d634e5d",
+  "claims": [
+    {
+      "id": "claim_4b858a4648c646f2a958035590bd3f7e",
+      "statement": "The marketplace catalog at .claude-plugin/marketplace.json sets metadata.pluginRoot to ./plugins and lists five plugins (psd-coding-system, psd-productivity, n8n, documenso, collab), each with a relative-path source under ./plugins, so the catalog currently contains no third-party sources.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:9593397fb3724e018a2e448b62592fb3627675d57e2a7f1d1c9f3bea20038e47"
+        }
+      ]
+    },
+    {
+      "id": "claim_06f65c68a11d493e98a881c8caa0e7d3",
+      "statement": "Versions must agree across manifests: the marketplace is at metadata.version 2.37.2, and each in-repo plugin's marketplace entry version matches its plugins/<name>/.claude-plugin/plugin.json (psd-coding-system 3.8.11, psd-productivity 3.0.2, n8n 1.0.0, documenso 1.0.0, collab 2.6.1).",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:9593397fb3724e018a2e448b62592fb3627675d57e2a7f1d1c9f3bea20038e47"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68"
+        },
+        {
+          "resource": "repo://plugins/documenso/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:82ca0d929feeabd47b44eaac29ee2085d3f8b8bbcd510a7e2c266559a65206ab"
+        },
+        {
+          "resource": "repo://plugins/n8n/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:3ef5c3ceaab105b0856d44df8c4d34b7bf221b6246e3ea1a93618fbf810b26b1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:274ee5ab62baa90208fd49adde612f69dce521c61d2badee0e51ec29e9cb6f41"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:d9a4b4441a55a4ac46e5c9189a0457f87ddadd52e002c34c8ac7e0a7a0d1d601"
+        }
+      ]
+    },
+    {
+      "id": "claim_7534ba0e25554a60a791c0b273a225c5",
+      "statement": "Marketplace rules require that plugins[] match the real directory tree, that every entry's source point to an existing plugin directory, and that when plugin structure changes marketplace.json is updated first.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:9593397fb3724e018a2e448b62592fb3627675d57e2a7f1d1c9f3bea20038e47"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        }
+      ]
+    },
+    {
+      "id": "claim_89cee1c0a1fd4b91891afbcad5727154",
+      "statement": "Plugins are independent: they cannot declare dependencies on each other, skills cannot invoke other skills (workflows chain through Task delegation), and each plugin ships its own agents.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        }
+      ]
+    },
+    {
+      "id": "claim_590d2937a77a4ea6b36704c58d975206",
+      "statement": "The n8n and documenso plugins are opt-in MCP connections: each sets defaultEnabled false, runs a stdio proxy script via bash under CLAUDE_PLUGIN_ROOT, and contains no skills; their /n8n-manager and /documenso-manager skills live in psd-productivity and the pairing is by description only, not a declared dependency.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:82ca0d929feeabd47b44eaac29ee2085d3f8b8bbcd510a7e2c266559a65206ab"
+        },
+        {
+          "resource": "repo://plugins/n8n/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:3ef5c3ceaab105b0856d44df8c4d34b7bf221b6246e3ea1a93618fbf810b26b1"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/documenso-manager/SKILL.md",
+          "version": "repo-file-v1:sha256:f6a397d13562530c03f267a489d86144307cde724b9d6df45356d779aa9567dc"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/SKILL.md",
+          "version": "repo-file-v1:sha256:83ca98037a5fe75941a997e89ca270de91e626617e4da6f3531627be33325261"
+        }
+      ]
+    },
+    {
+      "id": "claim_462f69ee4b724cd98c677556b0bc5073",
+      "statement": "The collab plugin is published from psd401/psd-collab-mcp as recorded in plugins/collab/.publish-source; its version is stamped by the publish, must not be hand-edited in this repo, and /bump-version ignores it.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68"
+        },
+        {
+          "resource": "repo://plugins/collab/.publish-source",
+          "version": "repo-file-v1:sha256:6eba4282a0fbd3852868277c85df16c3345b26911629700f27000f27f63111e6"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
+          "version": "repo-file-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426"
+        }
+      ]
+    },
+    {
+      "id": "claim_f59f838112464994b9e56971ec6c4255",
+      "statement": "Third-party marketplace entries whose source is an object of type github, url or git-subdir must carry a full 40-character lowercase sha; relative-path sources are exempt. ci/check-marketplace-pins.js exits 1 and names each unpinned entry, and its test file asserts this rule and that the repo's own catalog passes.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-marketplace-pins.js#L1-L40",
+          "version": "repo-lines-v1:sha256:fe1cf55c969e55c7d13a5690c36e589505ade1414a942a6065324463bdffc24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://ci/check-marketplace-pins.test.js#L1-L59",
+          "version": "repo-lines-v1:sha256:0d0405cd4b65f923525e4b0e75916170c50242a80f817c2e82019b1947957346:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NzFlYTkzMTc4YmU0NTUzYTljYzY5MzZiOWJmZTk5NmQwMzIwODJmZTZhZWJhNDk1MDIyZTkwNjg5YmMyMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8dd2c691fec4e2086d992f1ce743af7",
+      "statement": "The psd-ci.yml workflow runs only on pull_request and its test command runs the bun ci/ tests, the marketplace pin check and the workflow SHA-pin check, so third-party pin violations fail PR CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L37",
+          "version": "repo-lines-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ef1640f4d274e20bed554b7a5d0179c",
+      "statement": "The repo has three independent version tracks: the marketplace version bumps on every release; psd-coding-system and psd-productivity bump only when their own skills or agents change; n8n and documenso bump only when their MCP server or proxy script changes. Versions are never mixed or copied between tracks.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
+          "version": "repo-file-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426"
+        }
+      ]
+    },
+    {
+      "id": "claim_03d297b2d26d4436ae21ffe3d74e4ecf",
+      "statement": "The release ritual runs through the /bump-version skill: it starts from an up-to-date main on a chore/bump-<timestamp> branch, updates the marketplace track and any changed plugin tracks, generates a CHANGELOG entry from commits since the last tag, verifies counts and version agreement and runs claude plugin validate before tagging, and lands via a PR.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L1-L331",
+          "version": "repo-lines-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0N2MwNmM1NjFkNWMzMjczNDM2ODUyNjhhNDZiMzM5MWYzOTk4ZWVlODkwZDJiZTUxZjBkMjFjYzRhNTNhZTZkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3f75c350d1b46e78c112fceb9c167bd",
+      "statement": "Releases are tagged with plain git tag -a vX.Y.Z on the squash-merge commit on main after the PR merges, and the tag is verified with git ls-remote; claude plugin tag must never be used because it creates per-plugin {name}--v{version} tags that do not match the marketplace-wide convention.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L300-L331",
+          "version": "repo-lines-v1:sha256:4f7c87aeeccd5e577d8911a8ba70487b6ce10ab9c6c5ad29e9b7cc5648966261:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MzlhODNkODgxZDRlYWEwNTE5ZDg2YTY0OTRhN2U3YTA1ZmE3MTQ4MjFiY2Y3NzI2MTZiMmQzMzdkOWVjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NGNiMmI1NDMyNTAyYWM5Njg4NzVmMTE4ZWQ2MmI2MmIwMzk0YTZlMmRkNzA3ODI1MWIzZGEyZjFhZWM1OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e1b8d9355944c6996f2aad3e63a1fc5",
+      "statement": "main requires a pull request (ruleset, 0 approvals), so changes including releases land through a PR; a direct push to main is rejected with GH013.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
+          "version": "repo-file-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426"
+        }
+      ]
+    },
+    {
+      "id": "claim_65667ceb8f404234931fa99c9fe08ee1",
+      "statement": "The repo has no release or tagging workflow under .github/workflows; CI does not run claude plugin validate or create tags, so claude plugin validate and tagging depend on the manual /bump-version run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
+          "version": "repo-file-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d8ce98bd6ed43369911412b77e65e12",
+      "statement": "Model and effort are pinned explicitly in frontmatter: skills use claude-opus-5-5 at effort high (xhigh for /evolve), /plan uses claude-fable-5-1 at xhigh, /lfg uses claude-opus-5-5 at medium; agents default to claude-sonnet-5 except architect-specialist, meta-reviewer, runtime-verifier and plan-validator which use claude-opus-5-5.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/domain/architect-specialist.md",
+          "version": "repo-file-v1:sha256:098f076fa6601034003867695170659eb3808047abe493660667034d9ce2ffa7"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/meta/meta-reviewer.md",
+          "version": "repo-file-v1:sha256:54b7ee52bf64c15297a91506b9c17a7daf4d5862ecb80af10d04acfaea3724ec"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/review/security-reviewer.md",
+          "version": "repo-file-v1:sha256:ea6d01add16cf660c974b3c9c3c82b3ee1486a8eb89ca0d7f6a9d228969db739"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/validation/plan-validator.md",
+          "version": "repo-file-v1:sha256:938de3dfaa7b4e5b92dad941fe3ba30e310331965b701cdc0e4ec54d51e29382"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L1-L10",
+          "version": "repo-lines-v1:sha256:c84175f7507c716140c94c7a9a5958a97175e62bdfd411875af8b8623a04532b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1Y2U5ODg3NTE1NmE4MmFhODkxMzI3Yzk5ZDVjNGM4MTRkZjAxMjZmMDg4M2VlZjcwOGU5ZjA1ZGE5NTg3NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkN2Y0NmMzMWU5MTQ5ODJmNDBjMTgyOWIwNDAzYzc0ZjMzYTg5NjAwZWE1NjY4ZTdmZmUzNWZlMGM1Y2M3ODMifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L1-L10",
+          "version": "repo-lines-v1:sha256:6d061f54bb137d9a8e1c313786814b20fd3826c3e8e3c907d1fa0db14fbb32d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjgxMTVmOTU5YTQwMjI3MzdjZGU2NWIyYTI2NTUzMTBkYTI0MDRiZDYzMWM0ZDY1NTI0MTc4YTE5ODI4MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1YjlmNGMzODZhYmI2YTNjMDUwNzllOGIzNWVjZDg2NWZkNjlkM2IwYWQ4MTc0MTM0MTBjMTIwNTZiMTNlZDUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md#L1-L10",
+          "version": "repo-lines-v1:sha256:a8e18ce1d37fea507b7d37fb6e2f0ea5b7a017497c9c995e0c3e8733782f93c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjgxMTVmOTU5YTQwMjI3MzdjZGU2NWIyYTI2NTUzMTBkYTI0MDRiZDYzMWM0ZDY1NTI0MTc4YTE5ODI4MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1YjlmNGMzODZhYmI2YTNjMDUwNzllOGIzNWVjZDg2NWZkNjlkM2IwYWQ4MTc0MTM0MTBjMTIwNTZiMTNlZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48850a93e3fa410db87bf83b2e6e75e7",
+      "statement": "psd-coding-system ships 9 skills (each a SKILL.md under skills/) and 44 agents across its agents/ category directories, and psd-productivity ships 33 skills and 1 agent (enrollment-validator).",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:7002734eb6da4fa7c3dfeab19b9ff5ee1ab1b4b4cc9acf32f750d240adf10c43"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f91d05980b24166940f0ba950d85057",
+      "statement": "Hook definitions in hooks.json must be wrapped in a \"hooks\" array inside each event entry.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}

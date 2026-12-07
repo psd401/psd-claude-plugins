@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d3fde84512364b22458477f3b8b870d8d00207055041d364f9deb46316b96922",
+  "claims": [
+    {
+      "id": "claim_5228524dff4742e6aeea0218b7c31a6e",
+      "statement": "The psd-coding-system plugin (version 3.8.11) contains 9 skills at skills/<name>/SKILL.md and 44 agents under agents/<category>/ across 8 category directories: review 15, domain 7, quality 4, research 6, workflow 4, external 2, meta 1, validation 5.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:274ee5ab62baa90208fd49adde612f69dce521c61d2badee0e51ec29e9cb6f41"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/review/security-reviewer.md",
+          "version": "repo-file-v1:sha256:ea6d01add16cf660c974b3c9c3c82b3ee1486a8eb89ca0d7f6a9d228969db739"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md",
+          "version": "repo-file-v1:sha256:41734836ddd8c6fc28846c1b9101c38252987ccee68c4f282b8d84c8efdb2c4a"
+        }
+      ]
+    },
+    {
+      "id": "claim_21664b71514549c8aff7ea6b5e6ac6a5",
+      "statement": "Skill model pinning: /plan is pinned to claude-fable-5-1, and the other eight skills (lfg, evolve, setup, worktree, bump-version, psd-sign, chad-review, hallmark) are pinned to claude-opus-5-5.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/chad-review/SKILL.md",
+          "version": "repo-file-v1:sha256:99e950e05a170e90588a5a3ec42ab84bf0553705454d82e4f6f1138300c6ed23"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L1-L5",
+          "version": "repo-lines-v1:sha256:9526af532a77dea4bae722d596aafb1b7d4b5fe551562d60d401377ccfcf64c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA1MDExOWNkZTQ2NjYzYjVkNDFjMGMxODlkODdiNjhmOThmOTczOTAxM2MyMzM5YTJkMWM1ZTFlYTRhODg4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYxNDc3MmM0ZmI2ZTZjZWJjZDRlMzA0MWUxMGE3MDFkM2RlY2NjNmUzNTVlYjExOTYwYzc3OTZkYjQ5OWU5YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L1-L6",
+          "version": "repo-lines-v1:sha256:b1b5fa2a41aa3974b16f470ad2e282b96eba5363ebf0761474745b1a3f99a31d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3NGMyMzlkMWIyMTA5N2NiY2M2MTdmOWY2M2VkMThmNTRiZmQ1ZTAxODNkYzYwZTNhYzYzNDA4ODcwYzczMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYxNDc3MmM0ZmI2ZTZjZWJjZDRlMzA0MWUxMGE3MDFkM2RlY2NjNmUzNTVlYjExOTYwYzc3OTZkYjQ5OWU5YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md#L1-L6",
+          "version": "repo-lines-v1:sha256:8967000e479c5a446f506502dd649ed098715fcb23b3074f1272908e736ff948:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA1MDExOWNkZTQ2NjYzYjVkNDFjMGMxODlkODdiNjhmOThmOTczOTAxM2MyMzM5YTJkMWM1ZTFlYTRhODg4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYxNDc3MmM0ZmI2ZTZjZWJjZDRlMzA0MWUxMGE3MDFkM2RlY2NjNmUzNTVlYjExOTYwYzc3OTZkYjQ5OWU5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_479439e2289742c28afbda36ec4c4196",
+      "statement": "Skill effort pinning: /plan runs at xhigh, /lfg at medium, /evolve at xhigh, and the remaining skills (setup, worktree, bump-version, psd-sign, chad-review, hallmark) at high.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L1-L5",
+          "version": "repo-lines-v1:sha256:9526af532a77dea4bae722d596aafb1b7d4b5fe551562d60d401377ccfcf64c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA1MDExOWNkZTQ2NjYzYjVkNDFjMGMxODlkODdiNjhmOThmOTczOTAxM2MyMzM5YTJkMWM1ZTFlYTRhODg4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYxNDc3MmM0ZmI2ZTZjZWJjZDRlMzA0MWUxMGE3MDFkM2RlY2NjNmUzNTVlYjExOTYwYzc3OTZkYjQ5OWU5YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/hallmark/SKILL.md",
+          "version": "repo-file-v1:sha256:83286e0420a5e880f31e586cc662fc3234e061caa323d218ed9cb997f554558d"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L1-L6",
+          "version": "repo-lines-v1:sha256:b1b5fa2a41aa3974b16f470ad2e282b96eba5363ebf0761474745b1a3f99a31d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3NGMyMzlkMWIyMTA5N2NiY2M2MTdmOWY2M2VkMThmNTRiZmQ1ZTAxODNkYzYwZTNhYzYzNDA4ODcwYzczMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYxNDc3MmM0ZmI2ZTZjZWJjZDRlMzA0MWUxMGE3MDFkM2RlY2NjNmUzNTVlYjExOTYwYzc3OTZkYjQ5OWU5YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md#L1-L6",
+          "version": "repo-lines-v1:sha256:8967000e479c5a446f506502dd649ed098715fcb23b3074f1272908e736ff948:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA1MDExOWNkZTQ2NjYzYjVkNDFjMGMxODlkODdiNjhmOThmOTczOTAxM2MyMzM5YTJkMWM1ZTFlYTRhODg4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYxNDc3MmM0ZmI2ZTZjZWJjZDRlMzA0MWUxMGE3MDFkM2RlY2NjNmUzNTVlYjExOTYwYzc3OTZkYjQ5OWU5YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f09f385879f49dfa3a8f550955a3180",
+      "statement": "Agent model pinning: forty agents pin claude-sonnet-5, and four heavy agents pin claude-opus-5-5: architect-specialist, runtime-verifier, plan-validator and meta-reviewer.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/domain/architect-specialist.md",
+          "version": "repo-file-v1:sha256:098f076fa6601034003867695170659eb3808047abe493660667034d9ce2ffa7"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/meta/meta-reviewer.md",
+          "version": "repo-file-v1:sha256:54b7ee52bf64c15297a91506b9c17a7daf4d5862ecb80af10d04acfaea3724ec"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/review/security-reviewer.md",
+          "version": "repo-file-v1:sha256:ea6d01add16cf660c974b3c9c3c82b3ee1486a8eb89ca0d7f6a9d228969db739"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/validation/plan-validator.md",
+          "version": "repo-file-v1:sha256:938de3dfaa7b4e5b92dad941fe3ba30e310331965b701cdc0e4ec54d51e29382"
+        }
+      ]
+    },
+    {
+      "id": "claim_12a46e978dec4bb08f2b908b78aaf3b7",
+      "statement": "Only four agents declare an effort field: meta-reviewer at xhigh, and architect-specialist, runtime-verifier and plan-validator at high.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/domain/architect-specialist.md",
+          "version": "repo-file-v1:sha256:098f076fa6601034003867695170659eb3808047abe493660667034d9ce2ffa7"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/meta/meta-reviewer.md",
+          "version": "repo-file-v1:sha256:54b7ee52bf64c15297a91506b9c17a7daf4d5862ecb80af10d04acfaea3724ec"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/validation/plan-validator.md",
+          "version": "repo-file-v1:sha256:938de3dfaa7b4e5b92dad941fe3ba30e310331965b701cdc0e4ec54d51e29382"
+        }
+      ]
+    },
+    {
+      "id": "claim_1adccb5d35024dbca4eaff5f4765a08d",
+      "statement": "Six agents carry memory: project (runtime-verifier, test-specialist, learnings-researcher, work-researcher, learning-writer, meta-reviewer).",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/meta/meta-reviewer.md",
+          "version": "repo-file-v1:sha256:54b7ee52bf64c15297a91506b9c17a7daf4d5862ecb80af10d04acfaea3724ec"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/test-specialist.md",
+          "version": "repo-file-v1:sha256:83b0f6cd36b284f6345b1b7b6a8267c803783c59c4b57b1c6a1bd0fef2f149ab"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/research/learnings-researcher.md",
+          "version": "repo-file-v1:sha256:af234af44d20b0334a25597bc6fad4afa58efed12aab4eb238f42a5b8f7c886b"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/workflow/learning-writer.md",
+          "version": "repo-file-v1:sha256:45ecc53bc052ca6edbd72f63114a77fb1afe7583303c8cee94011fb75c48a547"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/workflow/work-researcher.md",
+          "version": "repo-file-v1:sha256:40b1509235eeb76f64ca54d7385a3140de1d13f748a53fd2f5afefccf467d18e"
+        }
+      ]
+    },
+    {
+      "id": "claim_294460abbc7d4123a32008b22083d0c3",
+      "statement": "The /lfg skill dispatches work-researcher in its research phase, runtime-verifier to run the gate and Playwright flows, the reviewers listed in .psd/verify.json review_agents in parallel for self-review, and learning-writer at finalize. It does not dispatch work-validator.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_2164ff2afa6241d7ace4c744cd24e798",
+      "statement": "work-validator is not dispatched by any current skill; its agent description names the removed /work orchestrator, so it is unwired.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/workflow/work-validator.md",
+          "version": "repo-file-v1:sha256:c47048096ae15cf8a36d2374da5efa41a6a6d199e071c578911c5ee5c56e1d6a"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa33835fa04c45c295985342add3ec9b",
+      "statement": "The orphan table in docs/agent-manifest.md is stale: the review_agents block written by /setup enables data-integrity-guardian, agent-native-reviewer, performance-optimizer, documentation-writer, configuration-validator, breaking-change-validator, document-validator, telemetry-data-specialist and bug-reproduction-validator as context-triggered reviewers, while gpt-5-codex and gemini-3-pro are referenced by no skill.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/agent-manifest.md",
+          "version": "repo-file-v1:sha256:7914d1f183bacd974e94280da0b8c9cc50c0c5446f30cb0bc8050fa3665e1e7c"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_871ec19bd1d74fd382138b5053622c0d",
+      "statement": "/evolve dispatches meta-reviewer (subagent psd-coding-system:meta:meta-reviewer) under Priority 1 when TOTAL_LEARNINGS minus learnings_at_last_analyze is at least 8; /evolve has six priorities and takes no arguments.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md",
+          "version": "repo-file-v1:sha256:7e9c2f076dda6cb9536c7ffb53d21e6b4c1a1b2f392a5d0ff096824bdf033a2d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5d3e95f713a4a159d84cdd5a23d9a63",
+      "statement": "/plan dispatches research agents in parallel (learnings-researcher, repo-research-analyst, best-practices-researcher, framework-docs-researcher, spec-flow-analyzer), dispatches architect-specialist only for large work, and may run plan-validator before emitting the plan.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md",
+          "version": "repo-file-v1:sha256:41734836ddd8c6fc28846c1b9101c38252987ccee68c4f282b8d84c8efdb2c4a"
+        }
+      ]
+    },
+    {
+      "id": "claim_84d9eb65f02a45ee88b8813ba91f0be6",
+      "statement": "hooks/hooks.json declares six events: PostToolUse Edit|Write with an if filter for .py and .json files (post-edit-validate.sh, continueOnBlock true, 10 s), PostToolUse Bash (redact-secrets.sh, outputReplace true, 5 s), Stop (verify-gate-stop-hook.sh, 30 s), PreCompact (pre-compact-context.sh, 10 s), and WorktreeCreate and WorktreeRemove with inline shell.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json",
+          "version": "repo-file-v1:sha256:1a3c244bb7495b60563a5936a06286165806727269d46bf08645eba1f17023a2"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7c21d91a6a844129540814c8b345a78",
+      "statement": "post-edit-validate.sh runs py_compile for .py and jq for .json only, with no TypeScript branch; on a syntax error it emits a block decision and exits 2, which feeds the reason back to the model in the same turn without undoing the edit, and malformed stdin exits 0.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/post-edit-validate.sh",
+          "version": "repo-file-v1:sha256:5b07a943d294adb682f1de00804a655528a79f10f8fb1d017ed219747540698d"
+        }
+      ]
+    },
+    {
+      "id": "claim_814cc98622ff444bb7d83a7cf8c8c81a",
+      "statement": "redact-secrets.sh perl-redacts known secret patterns (sk-, xoxb-/xoxp-, ghp_/ghu_/ghs_, AKIA, Bearer tokens, AIza, and password/secret/token/api_key-style assignments) and always echoes the output, because outputReplace replaces the tool output with stdout.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json",
+          "version": "repo-file-v1:sha256:1a3c244bb7495b60563a5936a06286165806727269d46bf08645eba1f17023a2"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/redact-secrets.sh",
+          "version": "repo-file-v1:sha256:2b900bacf05d4eb4680d81695c82a146bad758fcb2ee9b2a0ec441898e7ac468"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca4a67e8c75b496eacb2aed54e7f1098",
+      "statement": "verify-gate-stop-hook.sh allows the stop unless both the .psd/finalizing sentinel and .psd/verify.json exist; it removes a sentinel older than 30 minutes and otherwise blocks (exit 2) unless .psd/last-gate-result records STATUS=GREEN at the current HEAD with a clean tree. It never re-runs the test suite.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b0f0c39f97a480baf806b73b08abc11",
+      "statement": "The .psd/finalizing sentinel is created only by /lfg Phase 9, so the Stop gate does not fire during mid-implementation turns or PR watch polling.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbefc45de74a4c7b81672213b8adc3ce",
+      "statement": "verify-gate.sh is inert without .psd/verify.json; when configured it runs build, lint, typecheck, test and e2e in order (e2e required only if e2e_required is true), writes STATUS, HEAD and DIRTY to .psd/last-gate-result, and exits 1 on red only when strictness is block.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4f1fb3dac8645d69d638bb1248c4ae6",
+      "statement": "The Stop gate ignores strictness: a warn-mode gate that is red still records RED, so verify-gate-stop-hook.sh still blocks finishing until the gate is green, contrary to the README wording that the Stop hook applies only when strictness is block.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/README.md",
+          "version": "repo-file-v1:sha256:e29f7129c7c2d5c2ed4ee07ae9bd13c6f0aca1be910bb48204cb61b1d86cf90e"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6a8bf6c43ac495280a89b7a92b1464a",
+      "statement": "pre-compact-context.sh prints the branch, uncommitted-file count and first 15 entries, up to 10 commits ahead of the default branch, and the issue number when the branch matches feature/NNN; outside a git worktree it prints a skip message and exits 0.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/pre-compact-context.sh",
+          "version": "repo-file-v1:sha256:4e85fb02c0b528869c2f3816472513a96d436a2a74ec60057e50ed7ae77fa993"
+        }
+      ]
+    },
+    {
+      "id": "claim_f98b662b40864926bd0f0cd79ca754b2",
+      "statement": "CI runs shellcheck --severity=error on every tracked *.sh file, but no CI step runs claude plugin validate, and the plugin has no unit tests beyond the single meta-compound fixture.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/tests/fixtures/meta-compound-analyze-fixture.json",
+          "version": "repo-file-v1:sha256:27f4d8fcede16724b7f98e6790cd69bfd03b663cb843ef3d5348b2226564f193"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1d612d0b6094129b53b67c755921e9a",
+      "statement": "security-detector.sh is invoked by work-researcher for the security context, while language-detector.sh is only a documented manual helper and is not called by hooks or skills.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/README.md",
+          "version": "repo-file-v1:sha256:e29f7129c7c2d5c2ed4ee07ae9bd13c6f0aca1be910bb48204cb61b1d86cf90e"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/workflow/work-researcher.md",
+          "version": "repo-file-v1:sha256:40b1509235eeb76f64ca54d7385a3140de1d13f748a53fd2f5afefccf467d18e"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/language-detector.sh",
+          "version": "repo-file-v1:sha256:07b46a40b8bd1a582645e1a267dfcdc1a2d25e59cccd0460a4f915f22744d2f8"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}

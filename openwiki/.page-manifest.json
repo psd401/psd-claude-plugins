@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/coding-system.md": {
+      "pageVersion": "sha256:d3fde84512364b22458477f3b8b870d8d00207055041d364f9deb46316b96922",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/architecture/marketplace-structure.md": {
+      "pageVersion": "sha256:f2d9eef5e8c8282fe19879c08d484347f5141857300c38c7bfbc22c75d634e5d",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/architecture/productivity-plugin.md": {
+      "pageVersion": "sha256:4c616bd6ca1d034eafeb6b0f4d93b93e805ef92bb1ae2a395f1bb37187c45391",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/integrations/collab-plugin.md": {
+      "pageVersion": "sha256:9590954e52db0a77cac7120b7c5469c83b6536a078580091fc50d244c34cf953",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/integrations/go-cli-skills.md": {
+      "pageVersion": "sha256:90e8fcdb62adda53757a64d9b7a79b52fb034b8e4dce5060fc923834e0ebd1f1",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/integrations/mcp-plugins.md": {
+      "pageVersion": "sha256:c8db4d45ff9ab81bdb359cda30fb75dda8a1e64b4237a541cdcfa37a54798555",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/operations/cloud-routines.md": {
+      "pageVersion": "sha256:867b874a9bebbe1a5628134fa88da29b4356a525d53f93a81bbd3d3915b1fa51",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:fd966c8d381c56f4ca41949e69210fae7d7c13fbdca2fd29848932ed10eb8b39",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "e6597098-d6d3-4969-b7e5-c79aa5f1f706",
+      "gitHead": "d6e07a511308045a15bd7a71b348359c6c9d4670",
+      "sourceFingerprint": "sha256:02ee031012e90338e9a0db0d48e41ecbaf125db13f74ca6fd03aba9bbd5d0089"
+    }
+  }
+}

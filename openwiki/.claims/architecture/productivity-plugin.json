@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4c616bd6ca1d034eafeb6b0f4d93b93e805ef92bb1ae2a395f1bb37187c45391",
+  "claims": [
+    {
+      "id": "claim_c171311f95cc46afaed5aae2e829849e",
+      "statement": "The psd-productivity plugin is at version 3.0.2 and ships 33 skills plus one agent, enrollment-validator, with no dependency on psd-coding-system.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:d9a4b4441a55a4ac46e5c9189a0457f87ddadd52e002c34c8ac7e0a7a0d1d601"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/README.md",
+          "version": "repo-file-v1:sha256:e60ec6952de155e3c5a80db5531ef108e270d6f38194102a00965b75399c7d09"
+        }
+      ]
+    },
+    {
+      "id": "claim_d450ca61b0db406186cfa15e0514f953",
+      "statement": "The 3.0.0 breaking release removed the docx, pdf, pptx, xlsx, and skill-creator skills because Claude ships built-in equivalents, reducing the skill count from 38 to 33.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md",
+          "version": "repo-file-v1:sha256:58a956e50a1e19ba7b9a461de3e3c905b2da6b2f49eb0251c92c27b74fe8e4a2"
+        }
+      ]
+    },
+    {
+      "id": "claim_40fa1a1c756b48818f29e5e068629fd3",
+      "statement": "The plugin manifest registers a single plugin-level MCP server, n8n-docs, which starts via bunx n8n-mcp@2.94.3, so bun must be on PATH.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:d9a4b4441a55a4ac46e5c9189a0457f87ddadd52e002c34c8ac7e0a7a0d1d601"
+        }
+      ]
+    },
+    {
+      "id": "claim_87653fd4a2d74eceb68c4618a65a4e93",
+      "statement": "secrets.js resolves a secret by checking the environment variable first, then the macOS login Keychain (service equals the variable name, account equals USER, darwin only), then the legacy Geoffrey .env file, and it does not consult 1Password.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        }
+      ]
+    },
+    {
+      "id": "claim_836c56545b914a2aa42f3ad1bb592549",
+      "statement": "secrets.py uses the same environment, Keychain, and legacy Geoffrey .env order, and adds a fourth fallback that reads the mapped reference from 1Password through the op CLI when op is installed and authenticated.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
+          "version": "repo-file-v1:sha256:e8f5b9c7335b95ec3fe9d720ed0d62392d047f7742d15e7f859afe55b7488b85"
+        }
+      ]
+    },
+    {
+      "id": "claim_de0178753055455daf5d67fca0342ca7",
+      "statement": "The n8n and Documenso MCP proxy shell scripts apply the environment, Keychain, and legacy Geoffrey .env order, but not 1Password, so the Python loader is the only one with a 1Password fallback.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh",
+          "version": "repo-file-v1:sha256:616ec65ff2e3372d5aba814902cee3e0f381bf70bc190356bbf3776a78e885c2"
+        },
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh",
+          "version": "repo-file-v1:sha256:2fa3dd33e3f73dad904cd4f7fc67ce5028b24dec4ed6ae18e6dbd0e7ac576d88"
+        }
+      ]
+    },
+    {
+      "id": "claim_1eb6121f22414644be21a98df6da6dea",
+      "statement": "Both secrets loaders read only the Geoffrey iCloud .env path, so the ~/.config/psd-productivity/.env location described in SECRETS-SETUP.md is not read by either loader; the documentation is inconsistent with the code.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/SECRETS-SETUP.md",
+          "version": "repo-file-v1:sha256:b14e2c2a4215954d12e49ba69eb8caad45477b5715796aba9ffa3186308c16ef"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
+          "version": "repo-file-v1:sha256:e8f5b9c7335b95ec3fe9d720ed0d62392d047f7742d15e7f859afe55b7488b85"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d816c377f414d5f890d26786bb7716e",
+      "statement": "secrets.py --get prints only that a named secret is set and never any part of its value; on a missing secret it writes the resolution error to stderr and exits 1, because CLI output lands in terminals and agent transcripts.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
+          "version": "repo-file-v1:sha256:e8f5b9c7335b95ec3fe9d720ed0d62392d047f7742d15e7f859afe55b7488b85"
+        }
+      ]
+    },
+    {
+      "id": "claim_8beaf4aff5154a5c84961adbdd78f216",
+      "statement": "In the bun loader, ATRIUM_HOST falls back to aistudio.psd401.ai when unset, while ATRIUM_API_KEY is required and any missing required secret raises an error with setup instructions.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
+          "version": "repo-file-v1:sha256:0a953962a702f9f4278d97938cafaa727bb502228eab8f61ec571f899e186b8d"
+        }
+      ]
+    },
+    {
+      "id": "claim_08fc30536bbe483f9d31798db2c845ff",
+      "statement": "BaseApiClient builds its config from the SECRETS entry for its serviceName, sends authenticated JSON requests, converts error responses into an error and status object rather than throwing, and offers page, cursor, and offset pagination plus an optional token-bucket RateLimiter.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/api_client.js",
+          "version": "repo-file-v1:sha256:aa4ee4a100c75551869734313305a886e45fa79a1cf473a2dec1d5cd03a33f66"
+        }
+      ]
+    },
+    {
+      "id": "claim_740705a58ea14e199acbc640e2641517",
+      "statement": "Current service clients are DocumensoClient, N8nClient, and AtriumClient, each extending BaseApiClient; the offset-based pagination strategy has no current caller.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/api_client.js",
+          "version": "repo-file-v1:sha256:aa4ee4a100c75551869734313305a886e45fa79a1cf473a2dec1d5cd03a33f66"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/documenso-manager/scripts/documenso_client.js",
+          "version": "repo-file-v1:sha256:bb3db4fa84c36046a57c1680170e86c05410d5e3c8b63ef82d4f0a22939579bc"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_client.js",
+          "version": "repo-file-v1:sha256:bf0109d57481adc40e035fbffef65769be8bd021f0851b0740665edbe22ea05e"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/atrium_client.js",
+          "version": "repo-file-v1:sha256:3cb96b394a87591ace5cfb0787788aa6a6bb8f58205ab5f6a20ddae8ccf815de"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c92ca4ed82449ac88821e56d47f8896",
+      "statement": "runHealthCheck standardizes health check output as JSON and exits non-zero when the check reports status error or throws, and it is used by the documenso-manager and n8n-manager health_check.js scripts.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/health_check_base.js",
+          "version": "repo-file-v1:sha256:a76aaf3ba0a158b375fb2c09dbea2c5c34b7bda70dd24dd63ca490a7ceec6f91"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/documenso-manager/scripts/health_check.js",
+          "version": "repo-file-v1:sha256:a94a23668a7ea8ec519bb31d3b3b8ab56ea29f2d15f7d4638e3a4ba612f910b2"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/health_check.js",
+          "version": "repo-file-v1:sha256:ee0f89c53c9c2275b7eadb86228dc16045649aea3c6a8e61498963dcdbc0aaac"
+        }
+      ]
+    },
+    {
+      "id": "claim_6faa24e166aa45a8a39e1fa2722ecb41",
+      "statement": "The ensure-binary.sh scripts for parentsquare and class-intercom resolve a CLI binary in three tiers: a cached executable in a per-version cache directory, then a prebuilt GitHub Release asset download, then a CGO-disabled Go build from the vendored cli directory if go is on PATH, and otherwise exit 1; stdout carries only the binary path and diagnostics go to stderr.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:1b5d4dbc88ee705be94a17f66ae920338e982bd4dbd78ab3c77fc1cc19da049f"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:56f3c55d086ef92fb22cd1f45a202a9045fbba360072622dfac8eeef865dccba"
+        }
+      ]
+    },
+    {
+      "id": "claim_2464999e768c4adfb693541308b56f5c",
+      "statement": "The CLI release workflows publish only darwin/arm64, linux/amd64, and windows/amd64 assets, so on Intel macOS or Linux arm64 the ensure-binary download requests an unpublished asset and falls back to a Go source build.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:4bc3a24be125cd91eaec749d4a7348670d33eb63ad35455b36f959769b3a543c"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:56f3c55d086ef92fb22cd1f45a202a9045fbba360072622dfac8eeef865dccba"
+        }
+      ]
+    },
+    {
+      "id": "claim_2645375ec434460cb3021ad4016a74ec",
+      "statement": "The enrollment-validator agent runs on claude-sonnet-5 with Read, Bash, Glob, Grep, Write, and Edit tools, runs nine validation checks on P223 data the enrollment skill has already collected, and writes a markdown report that flags discrepancies for human review.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ff78dc15a0d486383b42bed0d3ff919",
+      "statement": "The enrollment-validator agent cites its reference documents by repo-relative paths under plugins/psd-productivity/skills/enrollment/references, which the enrollment skill's own rules forbid for skills because installed plugins live under ~/.claude/plugins/marketplaces, not in a checkout.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:7002734eb6da4fa7c3dfeab19b9ff5ee1ab1b4b4cc9acf32f750d240adf10c43"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa85fe906758449a9ceefd7aee8d833e",
+      "statement": "batch_format.py decides whether a URL is processable by parsing it with urlparse and comparing the exact hostname to docs.google.com or drive.google.com, not by substring match.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/board-policy-formatter/scripts/batch_format.py",
+          "version": "repo-file-v1:sha256:7bdb26e6feaf3c5350807608f4834cabf619e49928866b3fc1eb779ca8fa83ed"
+        }
+      ]
+    },
+    {
+      "id": "claim_88cd7e1adc7544098f798ca96fe9eb42",
+      "statement": "writer/scripts/extract-blog-samples.js matches hosts by exact name or dot-subdomain (hostIs), so a host such as medium.com.evil.example does not match medium.com.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/writer/scripts/extract-blog-samples.js",
+          "version": "repo-file-v1:sha256:60ce58de0e47175dffb28b2e2cb48f85079f7cb003ad5c3994d56ddac5bdeddb"
+        }
+      ]
+    },
+    {
+      "id": "claim_9192f4c35b72445ba2ba948b4644952d",
+      "statement": "deploy_workflow.js runs the workflow validator through execFileSync with an argv array, so workflow JSON is never interpreted as shell syntax.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/deploy_workflow.js",
+          "version": "repo-file-v1:sha256:9bb813651b09f53b9b1f9e8c2505dc7033676fe03302b0754cbd9102a1c948ea"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e8a4fccf4e94357b6b679a32861b9a8",
+      "statement": "test_pipeline.js writes its n8n validation file into a private mkdtempSync directory and removes that directory in a finally block rather than using a predictable path in shared tmp.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/test_pipeline.js",
+          "version": "repo-file-v1:sha256:5008580ca1f8360ff8f20d41be4028a9fddbcc816914583e1ba41ed18af4ab3f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3d8c9f3d41844b89c5edb04607a76f7",
+      "statement": "writer/scripts/extract-email-samples.js strips HTML with Bun's HTMLRewriter tokenizer rather than regular expressions, dropping script, style, and head elements with their content.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/writer/scripts/extract-email-samples.js",
+          "version": "repo-file-v1:sha256:9db7922fa9afca26a866d014af9669b47e8aae4175a0ad7a8f506aec77f7b95b"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa19614a26294021a9391e455e752577",
+      "statement": "legislative-tracker/scripts/get_committees.js decodes HTML entities with &amp; last, so a doubly encoded entity such as &amp;lt; decodes to &lt; rather than to a literal angle bracket.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/legislative-tracker/scripts/get_committees.js",
+          "version": "repo-file-v1:sha256:f49c5e92f161cbe1025d711320cbcb91827fd56e0ba39bcfef1925f963380184"
+        }
+      ]
+    },
+    {
+      "id": "claim_a849ce14228447de9efe7ea273be0a14",
+      "statement": "The html-artifact chart snippets route every data-derived string, including SVG aria-label values, through an esc() function that escapes ampersands, angle brackets, quotes, and apostrophes before insertion into innerHTML.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/html-artifact/assets/chart-snippets.html",
+          "version": "repo-file-v1:sha256:c575cd09ebd8fbdf023bdef4b2cefa91a7065724c2016da33470ecbb6b37f287"
+        }
+      ]
+    },
+    {
+      "id": "claim_774a22ac12f145a5a51e046ad54e7067",
+      "statement": "The CI test command runs only the Go suites of the parentsquare and class-intercom CLIs, the bun tests of psd-atrium, and the psd-brand-guidelines pytest suite; no CI suite covers the input-handling scripts, and shellcheck lints the shell scripts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c80cf345014405997254cf90285559e",
+      "statement": "psd-atrium's common.test.js unit-tests pure transforms (WAF-safe base64 body encoding, base64url sha256, content-type detection, presigned headers, argument and grant parsers, idempotency key) because silent mistakes there produce confusing server rejections.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js",
+          "version": "repo-file-v1:sha256:c6a4dcd49f9941d33308e5e3c6fbb6fcf20d239c564b28c89ea9c75cd16b166e"
+        }
+      ]
+    },
+    {
+      "id": "claim_8817c104d05a4507840802a6a019b5cd",
+      "statement": "psd-atrium exits 0 on success including approval-required results, 1 for usage or configuration errors, 11 for unauthorized or missing scope, 12 for upstream errors, and 14 for rate limiting.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.js",
+          "version": "repo-file-v1:sha256:50201728a16c4c431951f65e8fcc1882ad2fedcb981ca5acae124e52a09f362f"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/run.js",
+          "version": "repo-file-v1:sha256:ad4b7330717d7003a4749420e58fc72502b87422433617035adc041e8c9e3c16"
+        }
+      ]
+    },
+    {
+      "id": "claim_f05ee1b7bfac4112b6a94e4d3c847e05",
+      "statement": "Public Atrium publishing is deliberately withheld from default scopes, so a public publish returns a queued-for-approval result that an admin must approve rather than failing.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/SECRETS-SETUP.md",
+          "version": "repo-file-v1:sha256:b14e2c2a4215954d12e49ba69eb8caad45477b5715796aba9ffa3186308c16ef"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/atrium_client.js",
+          "version": "repo-file-v1:sha256:3cb96b394a87591ace5cfb0787788aa6a6bb8f58205ab5f6a20ddae8ccf815de"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}
