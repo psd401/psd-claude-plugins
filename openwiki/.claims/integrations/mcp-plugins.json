@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c8db4d45ff9ab81bdb359cda30fb75dda8a1e64b4237a541cdcfa37a54798555",
+  "claims": [
+    {
+      "id": "claim_b08129b039ba49318e795f0cbe2769f2",
+      "statement": "The marketplace registers five plugins, and n8n and documenso are separate plugins from psd-productivity, each providing its own MCP connection with a companion skill kept in psd-productivity.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json#L1-L84",
+          "version": "repo-lines-v1:sha256:9593397fb3724e018a2e448b62592fb3627675d57e2a7f1d1c9f3bea20038e47:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02394e9e0fc94ca98e266d2f02d35090",
+      "statement": "The n8n and documenso plugins each declare \"defaultEnabled\": false and a single stdio mcpServer that runs bash on their proxy script via ${CLAUDE_PLUGIN_ROOT}/scripts, so they start disabled until a user enables them from the Installed tab.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/.claude-plugin/plugin.json#L19-L28",
+          "version": "repo-lines-v1:sha256:d21fe568c7f2d788b81f8aecdbd55a89b6e44ca4c41be7df5ddeb396f06a318c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDllNzcyZTIzNGZlNjhhMmFjNzZlYzQ5ZmI3Y2Q5ZmIwM2YwZTZkNjA0ODQ4MDcxMDk5ODAxMmJkYTkwMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NGMwZTE0MDg2NWQzNjU1YTM2ZDAzM2JhYTU1OTM0N2ZiYWNmNzc2MWU0YjYyZjQ2ZWM3NzYwMjA2NDc0ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://plugins/n8n/.claude-plugin/plugin.json#L19-L28",
+          "version": "repo-lines-v1:sha256:26eeafa85ae4ca917f4d7ee0b84c52fd4852f84bbed2a7f8c0081fe5afbaf3a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDllNzcyZTIzNGZlNjhhMmFjNzZlYzQ5ZmI3Y2Q5ZmIwM2YwZTZkNjA0ODQ4MDcxMDk5ODAxMmJkYTkwMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NGMwZTE0MDg2NWQzNjU1YTM2ZDAzM2JhYTU1OTM0N2ZiYWNmNzc2MWU0YjYyZjQ2ZWM3NzYwMjA2NDc0ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c26eb8c1ccb147d0b733497ba933710c",
+      "statement": "The context7 MCP server is configured in the psd-coding-system plugin.json as an http server at https://mcp.context7.com/mcp with no env, headers, or API key, so it needs no credential; its tools are permitted by the wildcard mcp__plugin_psd-coding-system_context7__* in psd-coding-system settings.json.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json#L23-L28",
+          "version": "repo-lines-v1:sha256:f16978b55164658f8bdf3766158ac2d34614f084d4683fe512a46158ea50d4be:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E5YjljYTI3NTNhMmNmZDBmODZiNTA0NDc1MDdjMDZhOGViZjI3NTllNTExYmI5MGJmN2EyMTI3OWUzZjNmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcwM2QwODU5YTg1ZGI2ZDE2YTk1ZjlkZmU3M2JmYWUzOTQwN2JkNmU5MDRmOTQxMmJjNGZiYmM3MmNiZGE5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/.claude-plugin/settings.json#L1-L21",
+          "version": "repo-lines-v1:sha256:3346a3a4ee53185a35164e0983ffaab99bd72dbf1f21016705d9060ebaa0d9be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_602713ee1b4548a89ce16cc1929dcbcf",
+      "statement": "The n8n-docs MCP server is declared in the psd-productivity plugin.json as a stdio server running bunx n8n-mcp@2.94.3, has no defaultEnabled false flag, and therefore is enabled with that plugin and needs no credentials.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json#L26-L39",
+          "version": "repo-lines-v1:sha256:4fef4fc73b5ce8ea799dce03b4afa31e082af60efa426b61437c3eebd7e4e778:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ODM0YWJkOWVlNzFiMGRlOGY1ODY4ZDE3NmEwOTJlNzM3ZTE4NTIyZDU0MDQ0MDE5NjljYjc4ZTFmZWI2YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NzFmYTdiZDllYTg3Y2E1ZGJmZWE3ODI3YmEwNTk2NjFmYjEzNmM1NzExZDBlNDNlYjljMTY3MTA2NWFlYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_045a9a1c832c46abab474faad569206e",
+      "statement": "The n8n proxy requires N8N_HOST and N8N_MCP_TOKEN, resolving each unset variable first from the environment, then from the macOS login Keychain, then from the legacy Geoffrey .env file; if either value is still missing it prints a JSON error to stderr and exits 1.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L1-L46",
+          "version": "repo-lines-v1:sha256:99c7b014be4f5d6df7831b40969897d5ac193186cdc64341fc1011abcca94ffe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZGM2ODUyOWVjNzdiN2I4MGViNTQ5YmFmNWJjYTlkOTczMjkzZGQ1NWMwNjEwNWIwYjE3NjA3OWFhM2M1ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NWU5MmQwZGVkMmYyZDliMzUyMjgzZDYzYzU1ZDlhZWM5NTM0NmMxYjJmMDI0YjhlMmU1ZThjNWIwODljY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d53ed5f2f7fc4971b7af81fb4d17e8dd",
+      "statement": "The documenso proxy requires DOCUMENSO_API_KEY and resolves it, and the optional DOCUMENSO_HOST, through the same environment, Keychain, and legacy .env chain; it exits 1 with a JSON error only when the API key is missing.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh#L1-L32",
+          "version": "repo-lines-v1:sha256:406d462f48abef92b2e11b82da6391b1bfd5d2e4159b2cb84520221ba5486a2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZmM5MGZmOGE0NDE0YzU0NDFkMGY2NzdjNWNiZmRhMzhiNDc0ZTUxYmZkNTU5YTU1NTlkZTBmODc3MDU1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiODI5MzRkYzEwMDQ0NTdmYWQ0MjE3MTAxM2FjZTIwZGYxZWQzNTFkNjA3MzMwNDI0OGQyNDBjYWY0MzMxZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24c4e25b1a894ae495642e4b35902547",
+      "statement": "The n8n proxy builds the instance MCP URL as https://<N8N_HOST>/mcp-server/http, adding https:// to a bare host and using a host that already starts with http as written, so the bearer token is not sent over plain http to a remote host.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L49-L55",
+          "version": "repo-lines-v1:sha256:eaebb9fd296400500876256e735704d488ca4e3edb42b24b2d1eb27e172fa5de:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMwYmFlOGNiMjVhNDRkMGVlMDdhOGNhOTIxZTQ3ZjMzMmYxMjkwYzAyNmUzMDE3M2FlNTJkY2QzMWM2NjgwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFjZTFhYTExNjk1ZDliNTE1NzBkYTE1ZjIzOWQ3MGQyZjVjYWQ1OGE3ODUwZDJhOGRhOWNlZDU4NjFkNDgzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RmZDU1YmRhODQxMGIwNWE0MzVmMDYxOTE0ZjFiYzY4NjM3YzEzNTM0ZDg2MmZiMTZiM2RlNzE1YjkwNjVhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_05a31018712e43f8866764ac1d429513",
+      "statement": "The n8n proxy passes the bearer token to mcp-remote as the literal placeholder Authorization: Bearer ${N8N_MCP_TOKEN} after exporting the variable, so mcp-remote substitutes the value from its environment and the token does not appear in the process argument list.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L56-L62",
+          "version": "repo-lines-v1:sha256:661628c810c5e78d5117ce5fc6803f14136f0c515737980849e7004a3f34502a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkNTIzOTdiYzJiYjA1NGJmMmI3MzcxYjEyMDAzY2VmMTRkNzVmM2Y4MWZjOTIxMjllMWQ2NzU3Yzg2ZGQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGViMDZhMThhNDZlNmE2ODZlMTA2OTc3OThmZmI2ZmNjMjU2NjBhZGVkMWZmYzk5ZTAwOGQxNWE2NjEyZDIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c4981fc755c4b93a6c8c5f7469bf165",
+      "statement": "The n8n proxy pins mcp-remote to 0.15.1, and the script comment states that this pin is load-bearing because the ${VAR} header substitution must be re-verified before any version bump.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L58-L62",
+          "version": "repo-lines-v1:sha256:1ed4049222bd3f90ae3f5513813c2ae7a6039c6ac09090105736ca9d8707f365:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmYWZhNzVkMGI2NGFkODVlZmQ1MTJhNGUxY2ZjZTNjMzEyYTgyOTgxN2Q4MmZkMDQ1YTE4ZDY0OWE1ODI2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkNTIzOTdiYzJiYjA1NGJmMmI3MzcxYjEyMDAzY2VmMTRkNzVmM2Y4MWZjOTIxMjllMWQ2NzU3Yzg2ZGQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTIwZjY3MTI0OTFhZGM4MDM3MmNjN2YxODUyNmVlNGIyZTAzOTNkMjZmMGNmNzY1NjNmOGYyZjFlZWFjYTM4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ae1c4b28478447aa7745cb7284cff2e",
+      "statement": "The documenso proxy launches the Documenso SDK MCP server pinned to @documenso/sdk-typescript@0.9.1 and passes the API key as the --api-key command-line argument, so the key is visible in the process list; the script comment explains that the SDK's empty api-key default prevents environment fallback.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh#L44-L54",
+          "version": "repo-lines-v1:sha256:3ae125347fc1bad11930a5500aea244e496ac05669ec0b4e84d81a8208e41829:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmVjMjcyZTc2ZjI0OGE5M2NkZTcxNzc2ZjM5MzIxMDY4ZWFmYzMyODczNzVmN2E2YTgyNGRlOTg3NzgwZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MTEyNjBkOTljNjlhMGJmYTUzNzAzMWI5MWQwOThmNjljZTZlNTkxYmMxODgxZTAxMGU0ODRjNDJiZDU4MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NmM3Y2RiNjA0YjI5Y2FiYzZkMTE4YWU0MGNkNDE5ZTVhOGY5ODk4ODJmZmM5NTU5MjM5YTQwNjRjNTY3NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e89bf4e68813474ea01b9ca0b6f57c86",
+      "statement": "When DOCUMENSO_HOST is set, the documenso proxy passes --server-url with the normalized base URL and /api/v2 appended, prefixing https:// to a bare host.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh#L24-L54",
+          "version": "repo-lines-v1:sha256:caf25068846646db3c35d42f2cf18ff65287fe28a9d1662ea0369141d46a352b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOTE1YTIxZjE0ODkzYTM5MTU1ZGNhNWZjNjVmNTIwZWViZDdhMTVhNDJiZGY5ZDBlNDQ1MmVmMDIyZWIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MTEyNjBkOTljNjlhMGJmYTUzNzAzMWI5MWQwOThmNjljZTZlNTkxYmMxODgxZTAxMGU0ODRjNDJiZDU4MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNzZiZTYyNjZmN2IxMmM2ZjUxN2U0YzI5MzU3ODhhOGY5MDY4MGM5ZjllYjRkNzJiZjc2ZGZhYmY5MmUzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af0ba9d66a5245d389d964dd7d15a482",
+      "statement": "The n8n and documenso proxies pin the packages they fetch (mcp-remote@0.15.1 and @documenso/sdk-typescript@0.9.1) rather than resolving the latest version at launch, which prevents silent drift but does not verify the pinned artifact.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L96-L96",
+          "version": "repo-lines-v1:sha256:42386d42fd0db055e78bc88d31b3b533fac05c0af38ba5b88723ef1c12f617ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIzODZkNDJmZDBkYjA1NWU3OGJjODhkMzFiM2I1MzNmYWMwNWMwYWYzOGJhNWI4ODcyM2VmMWMxMmY2MTdlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIzODZkNDJmZDBkYjA1NWU3OGJjODhkMzFiM2I1MzNmYWMwNWMwYWYzOGJhNWI4ODcyM2VmMWMxMmY2MTdlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZmNmI4OTQ1ODI0MDRiY2U4M2E3OTI3N2QwNGNiYjg4ZDdjMDFkMTM5MmE2ZWE2ZWJjMzYzZjUwNmMzNmZkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjlkNWYwZmI4YjA2YWNiNGZlOGM4YzYyYmExY2U2ZDc3ODlhZTc2ZTI1MzI5NWE2NjAxOTY2OWFiYWM5ZDBiMSJ9"
+        },
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh#L54-L54",
+          "version": "repo-lines-v1:sha256:2711260d99c69a0bfa537031b91d098f69ce6e591bc1881e010e484c42bd5833:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMTI2MGQ5OWM2OWEwYmZhNTM3MDMxYjkxZDA5OGY2OWNlNmU1OTFiYzE4ODFlMDEwZTQ4NGM0MmJkNTgzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMTI2MGQ5OWM2OWEwYmZhNTM3MDMxYjkxZDA5OGY2OWNlNmU1OTFiYzE4ODFlMDEwZTQ4NGM0MmJkNTgzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg2MjA2NzJjYzY2NGIyN2EyMzA4NzYxMmQ5YmVjYzgyZjAzZDdlMTcwZDFjZmUwNWIwNTk0ZGQxMzA3NmMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L62-L62",
+          "version": "repo-lines-v1:sha256:aed52397bc2bb054bf2b7371b12003cef14d75f3f81fc92129e1d6757c86dd50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkNTIzOTdiYzJiYjA1NGJmMmI3MzcxYjEyMDAzY2VmMTRkNzVmM2Y4MWZjOTIxMjllMWQ2NzU3Yzg2ZGQ1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkNTIzOTdiYzJiYjA1NGJmMmI3MzcxYjEyMDAzY2VmMTRkNzVmM2Y4MWZjOTIxMjllMWQ2NzU3Yzg2ZGQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk5MTZiNDI4NTkxNmM4NTc2NWJhOTkwZWU2NmZjYTZmYjEzNTZiYmI0MTc2ZWIyMmNjNGM5YjEzN2E0ZTcyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e12465fc0fae4ae4aff453174c6f856b",
+      "statement": "The proxy credential lookup order (environment, then macOS Keychain with service equal to the variable name and account equal to $USER, then the legacy Geoffrey .env) matches the secrets.js loader, and each fallback fills only variables that are still empty.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh#L10-L31",
+          "version": "repo-lines-v1:sha256:0638c346683b2c5e61e5d0d09f661a18fb29deff87b8aba4647f69055a290279:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMGE1N2NjOGYyNTljZTllNzIyMjkyNTdlY2E3ODY4MWNhNTdhYjk5N2U5YzE4MDIwZjMzZDgwY2Y4OTRmNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNDQ4YTE0NzAzMGFkYTZjMmU1MDAyYzdhYTVlNjIzYTBjZmRlMmQyNTBjY2MzNGQzOWEwOTVkMmU5OWI5NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZmU5NThiNmQ0N2VkMTUxODlmZmNmNTNlMTY2ZmM3ZjY2NTI1NzlkMzhmMTI0ZTYwMmRlMWZiN2Y5MjA5MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYjNlOTJkNzFlNzIyMTE2MDg0NWI3ZTExMGQ4YTY0NTQ2YTlkYWZhNWU3ZmJkMDc1ZWQ4NThlMTU0ZDViYjMifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/secrets.js#L1-L20",
+          "version": "repo-lines-v1:sha256:11bc4cab7cdccb69754ebd0772d278d02da9b6b7f2d9e0f15cd414ac603a15aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MzQ1MjQ5YjFhNGEyODhjNjhlYjI0N2FiNzYxMDg0NGQ4Mzc5OGJmMDk1Zjc1M2UxZGY5YWM0N2JjZDY2ZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddc006110aa044b8a337a8767a0287de",
+      "statement": "The /n8n-manager and /documenso-manager REST clients extend BaseApiClient, while n8n_mcp_client.js calls the instance MCP endpoint directly with a bearer token from N8N_MCP_TOKEN, so the skills do not depend on the opt-in MCP plugin being enabled.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/documenso-manager/scripts/documenso_client.js#L1-L15",
+          "version": "repo-lines-v1:sha256:ef282104add9eeb1136f6851de9910867f6b6deffcbb5c213c7eefa4ff48cc1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTU4MjFiYmE2MDI1MTdjMzIzZDg3NWQxYmRlZTQxZmZhMzRjNDAyNDczZDYxNTU2ZmViZWI2NTk0YmQ0NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMDEyMTA5NjU3NTQwNjI3M2NlM2FiOWJmYmFjMzE1NjA4MTllZGM4NGNkZWMzMjhlOWQ5ZmFjM2FiODIxNGIifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_client.js#L1-L15",
+          "version": "repo-lines-v1:sha256:3a5f232d544bbac6939349fdbb327e0c66ef29625d70a074b47623428a0514fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1YjU0M2RlYWQ4NTI4NDE4N2IyOTU1Y2ZhNjU5NjRlNGYxZDNiM2E0OGQxNDZkNzcwOWMyNmNhOTcxOWJiNWUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_mcp_client.js#L1-L30",
+          "version": "repo-lines-v1:sha256:466a5da0caac0affc3dcf89d00b152e2a52515161eebbf6c06b523911d537ed1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMTBiNjJlNmE2NTQ0MDhhZGY2NDA5MWM2ZDI0NzQzNmY4MWZiYTEzODAwMWYxODFiMDlmZjI2NWM0MzViMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZTJkN2FiZmM1M2VhM2ViZGNkMGZjYWU3MjRjMmE5YmQzMjVmNWE2NWJjYmNiNGZmMWQyZjg2NWI0YTMxMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a66f440c1ac94444ad9703f278c980d2",
+      "statement": "The redact-secrets.sh hook is registered as a PostToolUse hook for output replacement and only scans Bash tool output, so it does not redact output from other tools.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L15-L30",
+          "version": "repo-lines-v1:sha256:9b25dad1160440818828b50a55bc7e84ea1a3ef5e701e1e9a03601f0a4972ab7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjQ3ZmI4Yjg3YWM0OWM2ODllMDRmODRmOTExMWU2N2Y2ZWUwZjg0NTY5MDc0NzY2OTdjYzNhYTNkM2NhNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YjQwMjM5ODBlNzY3NjBiOGFiYWU3YmNhYzdkZjY3ODM3NjQ2MDliYmU5Y2ZmOTA3OGNkYTlhMjczYmFlMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NjBjOWFlNTBjMDhmYzlmOWYxZmMxYjU2OTZlZGYzMjE2ODA4OGVmNmMzYmVjNDBmZjk5MDc2NDFlMDExNTgifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/redact-secrets.sh#L1-L25",
+          "version": "repo-lines-v1:sha256:6a43b082748012d4e64df6fba2c199bb110fdb34fc53216daecf0fa4b1257e96:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZTRhZGRlN2NmNGEyYzFhOWJmYzM1YWQ1MzMxNTNiYTE4YWYzZDkyNWZiNDdhOGQ3YTVmZGY1MzY1MWZiNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYzFjNjE5Mzg1YjI3NDM0YmRkNzRkZjk5M2RlYzE3MjhlYTcxMWIzN2MzNWUxYzA3NDg3YWU5Y2QwYmE1NGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ca1ce1ae63d4fad8fd614ec10384b1f",
+      "statement": "CI runs shellcheck --severity=error over every tracked .sh file, which covers both MCP proxy scripts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L26",
+          "version": "repo-lines-v1:sha256:a05e64d1b038c6ac19fbd31b669b9ad9adcc5a97c85711773e157b47664b4434:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIwN2RlZWY5Nzk1YjNhOGRhZTY2YzUzMmRjMWI0YzlhZTZlOWZlNTcxYmQzYjc5MjA5NjJlZTI5ZGY3MjlkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzliNjcwMDAzYjI1N2VmMjgwOTY0Yzk5NzU4ZWMxMWNkMjdmYjI5MmFhOGMzYzY5YWUyOTBhM2MyOTczZDI5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU4Y2Q4OGM5MThkZmEyNmVjNGJhNDJhMzRhZTg3ZTIxMGFmYTY2NWM3OGViZjllOWY1NzFiOTBmNDkzZTllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZjMTIyZjhmYzA3Y2YzYTQ3MDIxYTUxMDI1NGNlYjE0MzhjNmQ1NzExMDk2NDBmN2Q0YjNlYWU2MGMxMGZiZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}

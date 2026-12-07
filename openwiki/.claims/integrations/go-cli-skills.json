@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:90e8fcdb62adda53757a64d9b7a79b52fb034b8e4dce5060fc923834e0ebd1f1",
+  "claims": [
+    {
+      "id": "claim_0caa699215194145b967889581291b39",
+      "statement": "Both vendored CLIs are Go modules named parentsquare-pp-cli and classintercom-pp-cli that declare go 1.27 with toolchain go1.27.4 in go.mod; the CI runner's Go fetches that toolchain automatically.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L10-L16",
+          "version": "repo-lines-v1:sha256:bcc2a30c2717ffa7e88b79c063616b51c7c020cba64d79e3da6117d0314be677:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYzYzA1NDYxZmQxYzUzMjRiMmY3OTA3YzRlYTk5NGQ1ODBiOWRiMjlkNzIxN2M4MjMwNGI1ZmE4ZTg2YmYzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ1YTA3NDIxYjQ5ODA3M2MzYzVjYmIzNmI3MGIzMWVkZjQ3Mzk4NjY3MWYxOTVjMmY2ODc5NzU5MDNlZWE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ5YTMxM2Y4NjMzYmY0YTk4MGRjYjhjMTFiYTAwYzQ0OWMxMmEyMjE3YjVmY2UyOTQ3YmEwODczZWQxYzI1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU4Y2Q4OGM5MThkZmEyNmVjNGJhNDJhMzRhZTg3ZTIxMGFmYTY2NWM3OGViZjllOWY1NzFiOTBmNDkzZTllNSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/go.mod#L1-L4",
+          "version": "repo-lines-v1:sha256:bdf766cc8a972b57b99871d2da5da16f22deb5bfe4c4fc14352e58aef5901084:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzZDJiMDdhYTI5MDA3NjBkNWQyOWIwNjAxYWQxOTdkZGRmNjM2NTgyMjBlYTVjNmM5ZjU2ZTIwY2IwYjg3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEwZmVkN2NmNmZhY2MyNWFjMGExNWE4ZmQ2Mjc2NGQ2M2JiNDM1NDg0MWRlY2I5ZmZiZWYxYjgwMThhZTA0NyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/go.mod#L1-L4",
+          "version": "repo-lines-v1:sha256:3942695f46e46a970aa364fcc16bfb051a832018acc370de987c43806cfa8cef:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRhOGEzMmYxOWE5YTNiYzI2M2JhMzEzM2JmODlkMWExYjg3MDRmNmEyMDc5NTRkNTdlYTFiOGJjOGUzZmU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEwZmVkN2NmNmZhY2MyNWFjMGExNWE4ZmQ2Mjc2NGQ2M2JiNDM1NDg0MWRlY2I5ZmZiZWYxYjgwMThhZTA0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b67bfe38fff4761a81cad01831cfc83",
+      "statement": "Compiled CLI binaries are not committed to the repository; each skill's ensure-binary.sh resolves the binary at runtime by using a cached copy, downloading the prebuilt asset for the current OS and architecture from the GitHub Release tag, or building from the vendored cli/ source when the download fails and Go is installed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml#L1-L8",
+          "version": "repo-lines-v1:sha256:118e6e1e3844b80fa3c8729b6d568d79e6b940565124acee968df1f9b3ffff8e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmViMzQxNjhjYjM5MGIxM2I2NGYyMGY1MmRlOGRkOGIxYTcyMmEzN2VjY2Q4YjJjNTU5Y2E0ZjIxZDMyYmNjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgxYTA0YjA1NTIwNzM5NDcwYTg3NmZjMjNkOWZiMzUxMmE3YjA3N2EzYmQwODE0NzhiNGRhNDVkNWU2Y2Q4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDMzNjJjMTlmYWVkZDcwNDMxNWY1ODg4MzBlNGE1ZDA4MTllNjlkODkyMDc2MDJkYzY1N2FjZWFkNDNhNTIxYSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh#L1-L57",
+          "version": "repo-lines-v1:sha256:1b5d4dbc88ee705be94a17f66ae920338e982bd4dbd78ab3c77fc1cc19da049f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjg2OGMyYzQ0ZjA1MzYxOWNlZjFjYzM4M2UxZDUzMDc0M2I1NzRjYTE5MmFjZTkxNjhhOWNjZjQ2YTg2ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh#L1-L57",
+          "version": "repo-lines-v1:sha256:56f3c55d086ef92fb22cd1f45a202a9045fbba360072622dfac8eeef865dccba:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjg2OGMyYzQ0ZjA1MzYxOWNlZjFjYzM4M2UxZDUzMDc0M2I1NzRjYTE5MmFjZTkxNjhhOWNjZjQ2YTg2ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e56737fb3582461fa8235a20c69da6f2",
+      "statement": "ensure-binary.sh prints only the resolved binary path on stdout and sends all diagnostics to stderr, so callers can capture it with BIN=$(ensure-binary.sh); when neither a download nor Go is available it exits with status 1.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh#L1-L57",
+          "version": "repo-lines-v1:sha256:1b5d4dbc88ee705be94a17f66ae920338e982bd4dbd78ab3c77fc1cc19da049f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjg2OGMyYzQ0ZjA1MzYxOWNlZjFjYzM4M2UxZDUzMDc0M2I1NzRjYTE5MmFjZTkxNjhhOWNjZjQ2YTg2ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh#L44-L57",
+          "version": "repo-lines-v1:sha256:9163b2c6d91fbdb15fbb8748b63d1957ec3d295fd2e61daa2936e4efc265fbd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjg2OGMyYzQ0ZjA1MzYxOWNlZjFjYzM4M2UxZDUzMDc0M2I1NzRjYTE5MmFjZTkxNjhhOWNjZjQ2YTg2ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MzY0OTk0NDgxMmY5MDhiZTYwZTY5YTA5Mzg0NWQyYWQ0MzU3ZGNhYzFjMzRjOWJiMjMzMjkxYzRlZDMyMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22bfa3dc96e141739a84088f847cb4a0",
+      "statement": "Each ensure-binary.sh pins VERSION to v1.0.3 and derives TAG as <name>-cli-VERSION, caches the binary under the XDG cache directory keyed by VERSION, and maps the platform to darwin, linux or windows and arm64 or amd64 assets named <name>-pp-cli-OS-ARCH[.exe].gz.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh#L6-L33",
+          "version": "repo-lines-v1:sha256:88337fca222b553ee314ac7a8119ab3ca8550d791f28d7e500b12b74a476938b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNTYzNTIyZDI5NGI4MjQxOTNiOTJjMzRlZDQwODk4NTVmNzhjMGEzOTI2ZjNkZWYyYTZiNmQ1OTRjYmE0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMTY3NTE2OTk3YzRmOTllZmVkNmNkYTliY2E1NjBiYTVjMjdjMDVkZWQzOGQ5Y2UxYTQ1YjE4ODc4YWY2YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNDRkMjM0YjUzOTRhMmUyOTJlYzhhYTI1NDNmZDY5NTYwMjQ2M2ViNDk3OWUxZTgyMDM2MmY4YjhlNjg4MTAifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh#L6-L33",
+          "version": "repo-lines-v1:sha256:954b11717f466d89b89f449c48515c8fe48611f2f0ae504215645507855a45c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNTYzNTIyZDI5NGI4MjQxOTNiOTJjMzRlZDQwODk4NTVmNzhjMGEzOTI2ZjNkZWYyYTZiNmQ1OTRjYmE0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMTY3NTE2OTk3YzRmOTllZmVkNmNkYTliY2E1NjBiYTVjMjdjMDVkZWQzOGQ5Y2UxYTQ1YjE4ODc4YWY2YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MmIxMDkyYjJjNzA2NWFmM2Y5NTRiNzRlMjIyZDVjNWFkNWRkYmJmYmRlYWRiMzMwMTc2NGM3NTA1YjJiODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6bffe258b4e4dcfbafd75d54dd1df7a",
+      "statement": "The release workflows run only on a push of a tag matching classintercom-cli-v* or parentsquare-cli-v* or on manual dispatch with a tag input; they cross-build darwin/arm64, linux/amd64 and windows/amd64 with CGO_ENABLED=0 and -ldflags '-s -w', gzip the binaries and publish them with gh release create using the workflow token.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml#L1-L65",
+          "version": "repo-lines-v1:sha256:d23e3e959a2247bb64153ecba2a88bb1481877dfec208e2193483e79f80cacf4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOWJlYmJkZGIzM2I2OGIyYzFiZDE4NTkxZGRiN2I4NmZkZDQ2ODY2OWQ5ZWI5N2FmNWQxOTZkMTdjYWQ2ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMjBhN2FjOTIzZDRmMzZlNzJiNmUzMjU2YWUzNzUwZGMzMzg1MTE4MmJhN2RmMTRlMjI1ZTc0MGE1NWJiNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml#L1-L65",
+          "version": "repo-lines-v1:sha256:4bc3a24be125cd91eaec749d4a7348670d33eb63ad35455b36f959769b3a543c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYjM0MTY4Y2IzOTBiMTNiNjRmMjBmNTJkZThkZDhiMWE3MjJhMzdlY2NkOGIyYzU1OWNhNGYyMWQzMmJjYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OWJiZWUwZDQ4ZjFkYTM4OWY5NTJlNjE2YjI1ZDc5YjRiZDRlM2UyOWJhMzE4NWJiNzkzMjYzNDczYTc4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f8185d440c747e29fe233a703fead95",
+      "statement": "Release builds use Go 1.27.x with dependency caching disabled to avoid cache poisoning of published binaries, and the release workflows do not run gofmt, go vet or go test.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml#L30-L40",
+          "version": "repo-lines-v1:sha256:23d75b63d9037c21d9ac154ee76d91f770903e0822eaef68c889a10d36844845:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDRmZGEzNDc1NDk2ODZkYTEwODkzOTc4YzczNTk2ZjI2YzZmM2QzMjQ2NjIyZGRkNDcwMTY1MzIyYjUzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTE3NTI2NjA0NWRmNTVmMGQxZTFjOWIwNjg5NDc0NWM4NDAzYzRlZTJiNjEzYzJkYjA5N2QzNWEwY2I5MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkOTdmZDg1ZTUxZjFkMDJhOWUzMzE0YjVkY2JkZmU5ODM5MTkwZGQ4YzA4MjZmNDZiM2VjYTI5ZjhlMWI3NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMWZiZjRhYzYzMTQ1YmIwY2NkMmZjNGNmMjBiZTBlYmE3ZDk0M2JmZmE2ZGQyZmY0Zjg0ODNhOWI5MGMxYjgifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml#L30-L40",
+          "version": "repo-lines-v1:sha256:23d75b63d9037c21d9ac154ee76d91f770903e0822eaef68c889a10d36844845:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDRmZGEzNDc1NDk2ODZkYTEwODkzOTc4YzczNTk2ZjI2YzZmM2QzMjQ2NjIyZGRkNDcwMTY1MzIyYjUzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTE3NTI2NjA0NWRmNTVmMGQxZTFjOWIwNjg5NDc0NWM4NDAzYzRlZTJiNjEzYzJkYjA5N2QzNWEwY2I5MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MGY0NjA4NmVjOGIwY2NiYWMzYThjMmFmMzU3N2JmMmI0ZTAyNWRlM2RkNjYyZjY4ODMyMmE1NWM3MDdkYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMWZiZjRhYzYzMTQ1YmIwY2NkMmZjNGNmMjBiZTBlYmE3ZDk0M2JmZmE2ZGQyZmY0Zjg0ODNhOWI5MGMxYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27f113631a3344f2aacd124c13ee0a74",
+      "statement": "Tagging a CLI release and bumping VERSION in the matching ensure-binary.sh is a manual two-step process; if VERSION is bumped before the GitHub Release exists, the download fails and users fall back to a source build that requires Go.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml#L3-L9",
+          "version": "repo-lines-v1:sha256:f830fbf8f28395eb0144028ef0150b8dadd1ecbbfa95beed189e9ec1def8bfb7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU4MTI3MjEzM2NkODczZDUzZjdlZjNiZjhiY2ZkYTc4NDY1MTExMGU3YTA4MjYxZmZhMzU3Yzc3MTJmM2JiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBiZmU4YzRjMjUzNWQ1Mzc2YjhlODExYjMwMTE0ZjU0NTRhMTc4ZTQ5OTIyZDU1MWUxYWMyYmFiZDAzY2RhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIwMWIzY2UxZTFhNDY0MzZmODMyZTMyNjA5YjczODU5NGNmMzlhY2VhOTA3MDFmZGIwMmYwZjljNGExYTE4NSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh#L38-L50",
+          "version": "repo-lines-v1:sha256:65f2fe2f2a1e3383436a48773eecb97990cf16aad317e735725893e02bf17a13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Zjc4YmM2NWU4Mjc2OGRlZTI4NWI0ZTRhMzRjZGYzNGYyMjkwMjc5YTAwMzU0YmU0NWYzZjc0NjM3ZjgzN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMmFiZTNkYWFkZGM1NDBiNzY4OTk5NmQwYWRjYTc3ZDRlMWMzOTY4NjU5MjExY2QzZDE5ZjVjMTI3ZTg4YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NGIwMzBmYTYzZDA0MDNlODg2ZDRjZjM3MDRjNTM1Njk5MmNkZjE3ZjZkODIzZThlM2IwNTQ4OGI3NzE0NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNDUwZmE2YzYzYThjMzQwOWNkN2QyODk5NTQxZjZiZjFmYjA0NjcwYWM0OTM4N2E4Zjc3YWJlYTc0NDgxZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_290681d04acf4e73a40922d6be549b52",
+      "statement": "The .goreleaser.yaml files in each cli/ directory describe an MCP binary and extra arm64 targets, but no workflow runs GoReleaser, so the published GitHub Release assets contain only the three -pp-cli binaries.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml#L36-L50",
+          "version": "repo-lines-v1:sha256:d1980631cf200238e6136df909687fbdbe58a9f6204fd680ef7d947969d9ee9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMDRjOTgxNjJlYjM5MWE1NzkxNGQzMGY2MWI1MjJkNjMwYmJkZmM5NzJjMmIzOTE1ZWZkMTZiYjVlMmQxN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMDNkZjk0NzFiOWYxNzRmYjc3OWRiMjAwYWM3NGJlMWQ3ZTU3NGE4NDdlOTVjZDQ4ZmRmN2I1NjEzM2EwNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZDBlMzE1YTdiMWYyMzFhNWVlNDlmOGFlMzA2ODg3MWI0MzYxYmRkZjAyNmIzNDJlNWMzNDcwYTRlY2ZiMDAifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/.goreleaser.yaml#L1-L51",
+          "version": "repo-lines-v1:sha256:3d293f9d265cc7494b0ed6cc37aa508e312b84e20b3ac45ee1b3880fa6348df7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZTBkMWFmZDZlOTYwMzZiNzc2YWIyMDY4NGRhMzVmMDc1YzUwZDZmM2MwZmQ1OTlkZGM4MjE4ZWJiZGZiNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZTE0MjY1MjI2NmQ0N2NmOWFiNjU3OTM4YzMyODlmYTMyMjgxMzBlMTY1MWY1ZDQ2MDQzNGI4NWU3YjUzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_805ff45e86614792a41b15314b09ea33",
+      "statement": "Pull-request CI runs, for both CLI directories, a gofmt -l check that fails on any output followed by go vet ./..., and runs go test ./... for both CLIs in the test job; psd-ci.yml triggers only on pull_request.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:eba296a32908a075b8b7c124b6a710f5e862c329028977f469b09073ac012a2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMTUzMmE1NWI2NzY3ZTQzOGRjYzk2OWU4YjE4YTNhM2Y4ZjlmZDUzYjhiYTE5M2Y2Yzc5ZmY2NTM3MDliZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjM2NjZmJkYTU1NzA2OGQ5MDZkYmE1N2QwMWRlYmQ1NDg2OGRkMTYyZWY5NWRkMjZiYmE4MTQ1OGQ1NTcyYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bca0c271d6f41b29171c734c8194576",
+      "statement": "The Makefile in each cli/ directory defines a lint target that runs golangci-lint, which is not part of the CI workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L14-L30",
+          "version": "repo-lines-v1:sha256:9a1da6773c07613d8d78b946a8fa479581b1e1aa1984f288b371271eca4ff39f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYWY0MmI3ZDg5ZTdkNjVjYWM5YTk2ZWZhYzc3MTA5MzM4MWFiZDdkZGRjN2IyNjJkM2QzMTA4ODkzNmUyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMTUzMmE1NWI2NzY3ZTQzOGRjYzk2OWU4YjE4YTNhM2Y4ZjlmZDUzYjhiYTE5M2Y2Yzc5ZmY2NTM3MDliZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNzk1OTlmYTdmOGM5Mzk1NzMzZjMzOGIwODA0YWY3YTFmNWVmYzM1N2UzOTM3YTJlOTkzYWE1MDM5NTJiYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjM2NjZmJkYTU1NzA2OGQ5MDZkYmE1N2QwMWRlYmQ1NDg2OGRkMTYyZWY5NWRkMjZiYmE4MTQ1OGQ1NTcyYTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/Makefile#L1-L24",
+          "version": "repo-lines-v1:sha256:d9747ccc7669d86aeee57e7ff6e136e829038cc0f4cd404ae10f78c52002299b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMWFiMjQ0NDA0MjQyNWU0NzU0ZmY2MDllNjYzYzM0YjI5MTk1MGFjYWJhMjg1M2JjZDNmYmJmMWRlNWIwNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MDE3ZTA5ODEyMmQzMmQ5NzM3ODZkZTFkYWQ4MzFlMzVjNTc3MTRkNzI5ZWZhZjBiNjlkNDQyZWJmOTAwMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c796f37f8c6945b685979823e881fea8",
+      "statement": "Class Intercom create-draft always sets the post state to save_draft (marked as forced) and posts it to /api/compose-v2/submit_new; it never sets publish or schedule, and it performs the write only when --confirm is passed, otherwise printing a dry-run preview.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go#L1-L8",
+          "version": "repo-lines-v1:sha256:8eede0d241dd3011724e0a71caadbc3e376faba9eff737855f813dbf0eab8942:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdkZjQ5ODYxZDU2YjZjMDU0YzU4YmQyNmJjNWEzNGRkMTMwZmUxZTQzNDExMjkxMTNjMmEzZjZhZmM0MTcxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFlNzUyYmM3ZDk0ZTcyZGIyNGQ0OWY3MjdmMmFmZWNkNTdkN2UyOGQxZmI1ODBmMWMxNWY3NjgxNjdhNzQ2ZCJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go#L101-L131",
+          "version": "repo-lines-v1:sha256:d57214d51cb2077e26f102c7977f8a04bf30ae29c3268744f294b3d2b7bce86b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZjg5ZDIyZjVjMGQ1M2RjZTE2ZTAzMDE2MDNkYmQyYTdjYjg3MjIyYzExOTYwN2JmNjUyNmRjZDBkOWNlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ZmU3NjNhNTQxZjM4NGI2YzcyZDI4YWM0ODE2MjYwZTlhN2FiYzhmOTVjZjE0YWRhNjNiZjE2ZTNmNWQ4ZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjY2UyOGMwYTJiM2NjOTIxZTJmOTcwMTJjYTExNzFlYWQwMDFkNmUyOTJiZTI2ZDU1NGQ3NTBjZGMyOTY1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMTM0ZWU2YmNmOWM0YmM2OGY4OTc5MmEyYWJjMTNiNjYyYWViZTRkNDFkMDJmNTk2ZTcyOWZhYWYxNDQ2ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61fecf224e6649a2b2467f00322d6fa3",
+      "statement": "ParentSquare create-draft hard-forces publish_option to DRAFT and sets every recipient include (parents, staff, students, guests) to 0, then posts the feed to /api/v2/districts/{id}/feeds; it only writes when --confirm is passed and is otherwise a dry run.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go#L1-L9",
+          "version": "repo-lines-v1:sha256:0f46f09ea3e6e542241d6d3c22507b79ab49f27f0a661c5d50a317b0a4589d6b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdkZjQ5ODYxZDU2YjZjMDU0YzU4YmQyNmJjNWEzNGRkMTMwZmUxZTQzNDExMjkxMTNjMmEzZjZhZmM0MTcxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVmZWI4ZGE4ZDc0ZWFkNjFhZGNmMDVkZmJjOTBkNGVjNzE3ZTk1MTBlOGYxNGUwZTg5YmYxZTgzOGQzYmQyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjU1ODBlOTE2ZTI5NzZmOWQxYWEzZDg3NTFmZWJkMzlkMGQ3MDkwYmRjOWJmOTExN2ZkYzQxNDExNzRjYmFhNyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go#L55-L90",
+          "version": "repo-lines-v1:sha256:65067d3d157afe99ca1b64be58c51690043a0c2805ce38433e6eef3ff172f7b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTBjZjhjODY4Nzk1MzNmY2UxMGVkMjBlYzMxMTY4MDA2NGIwZjk3N2EwMmU5MTE2Mjk2MjJiNzU2OThhN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ZjQ0NTZjM2NkNjE2NTJlZGQ3Yzg4MDUyNDYxZDNiZmQ4ZjQ4MWE1NjkwZDc3NjI4NjFiZWYxZmMwNTMyNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMWIwZmEwNDc0MTA4NDdjMDUyNTk2ZThlOGFiZjIyMzY5ZWUwZDdhNGNhYTRkZmI2NTk3OGQyYTBkNzQyNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd245ff9ba0841a9aec7543c714c0583",
+      "statement": "Both create-draft commands carry the mcp:hidden annotation, and the MCP walker skips hidden commands, so draft creation is not exposed as an MCP tool.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go#L83-L83",
+          "version": "repo-lines-v1:sha256:6a325777e89b731ce1c9ffc50962d682018c0851e6854a5fbd3e40d421c81c8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzMjU3NzdlODliNzMxY2UxYzlmZmM1MDk2MmQ2ODIwMThjMDg1MWU2ODU0YTVmYmQzZTQwZDQyMWM4MWM4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzMjU3NzdlODliNzMxY2UxYzlmZmM1MDk2MmQ2ODIwMThjMDg1MWU2ODU0YTVmYmQzZTQwZDQyMWM4MWM4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhhMzFkNGMwYTY4MGFlN2I3MTgxYTAwZjQxNTA3NTVmMTQzYTE5NDQ3NjgwOTg0ZWM2YTYzNzlkYmI1MzI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U2MzhhNTUyYTdlNWNmZjNiNDJhYTQ4NzU0YWEzMmE1YmUxMjA0Mjk5ZmIzOGM4YmJjZjJiZjY3NzhmYjUzMyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/cobratree/walker.go#L10-L30",
+          "version": "repo-lines-v1:sha256:5b1378191eab9cab5fc478ca0950c1f931d97c8ca2c71e83a9f9452183cffdff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MDQ2MzFlNzBlZWE5YmZmZTc1YTA4OTAxYzdlYTYyOGI2ZDZhNzM1NjNmZTdmYjJjNzM4NTQ1Y2E1NDJiZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMjQ0YWI4ZmZjZGRmYTM5MTY2YmM4YmI4ZjAxMmM0MWNmNjcxZjFkYWM4NjEyMDM1ZmM3NTdmYzY4OGM3NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZGUwOTY0ODY1ODRiNDNlMzY1NmJlMDkzZjExMzExZWQ3YzQ1NWVmZjYxNDgzMjc0ODJmZTJjY2U2MTRkYWIifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go#L40-L40",
+          "version": "repo-lines-v1:sha256:6a325777e89b731ce1c9ffc50962d682018c0851e6854a5fbd3e40d421c81c8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzMjU3NzdlODliNzMxY2UxYzlmZmM1MDk2MmQ2ODIwMThjMDg1MWU2ODU0YTVmYmQzZTQwZDQyMWM4MWM4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzMjU3NzdlODliNzMxY2UxYzlmZmM1MDk2MmQ2ODIwMThjMDg1MWU2ODU0YTVmYmQzZTQwZDQyMWM4MWM4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIzMDYyODRlN2Y3M2I3ZGI0MDkwNmQ4NTBjYjhlOGZlODE3ZDA5YzQ3MTUwMzkzMjQ1NjYxMzJjZWQ4MWU5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEyNmViMjZlY2VkMmViZmQwMmI0ZGI5ZTg5OTlkYWU5OTJiMzE4ZTlkYWMzOTY5MTI1Mjk2MjAyYzMyMzgwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_99f3992824064bb496dfe37bb1014bde",
+      "statement": "The generic import <resource> command in both CLIs POSTs every JSONL record with a caller-supplied body to the path /<resource> without forcing any draft state, sends real requests unless --dry-run is set, and is not hidden from MCP, so it is registered as a shell-out MCP tool; it is a write path outside the draft-only rule.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/import.go#L17-L80",
+          "version": "repo-lines-v1:sha256:000bac679a6a2248a04d04a3add1c861d253716bd2f34febd133f12558e64f00:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlM2Q0ZDQzNWE5ZDQ0MGEwY2YzY2ZkOGZjMzUyMTU0MjdjZGUxNGJjNDcyYzAxOWU3MjBlMDg1ZTQzNzA4YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYWY0OTEwNGYzM2RhMjNhYWRmMDhjZTM1YjIyNTdiOTIzY2UzNDY5Y2FjZjA0MjQyMGQ1MGRkYTY1NDhjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0NDg0ZGIwNzE2OTc4OGNlM2UwNzVjMGVhOGM5ZDVmMDI0OTdlMzQxN2Y0OWFmMWI0NmU1MjNkYWE3MzA1MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MzZhNThiMzlhMjY1OWEyYzk3NWQxMDg0NDJiOTk5NTBjYjBjZTAxZjQ5MGQxMjVjYzNhNDI5Nzc1MTliMmUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/cobratree/walker.go#L24-L30",
+          "version": "repo-lines-v1:sha256:13c44894b432a947b1c971e58047f8a3577bdb57dae2bf286661c1f761f7f7ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQwNDYzMWU3MGVlYTliZmZlNzVhMDg5MDFjN2VhNjI4YjZkNmE3MzU2M2ZlN2ZiMmM3Mzg1NDVjYTU0MmJkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNhMjExZGEzZmEwZjc0MTBlZDU2MDNkNjNhODg3ODhkMGUxODQ3ZWZkZWQwN2VjMTcyNzBlZDU1Mjc3NDBhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTZkZTA5NjQ4NjU4NGI0M2UzNjU2YmUwOTNmMTEzMTFlZDdjNDU1ZWZmNjE0ODMyNzQ4MmZlMmNjZTYxNGRhYiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/import.go#L17-L80",
+          "version": "repo-lines-v1:sha256:a9872e85a50c5ac9e9fd4574c530b3655644454f77155bfba83de64fd7941e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlM2Q0ZDQzNWE5ZDQ0MGEwY2YzY2ZkOGZjMzUyMTU0MjdjZGUxNGJjNDcyYzAxOWU3MjBlMDg1ZTQzNzA4YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYWY0OTEwNGYzM2RhMjNhYWRmMDhjZTM1YjIyNTdiOTIzY2UzNDY5Y2FjZjA0MjQyMGQ1MGRkYTY1NDhjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0NDg0ZGIwNzE2OTc4OGNlM2UwNzVjMGVhOGM5ZDVmMDI0OTdlMzQxN2Y0OWFmMWI0NmU1MjNkYWE3MzA1MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MzZhNThiMzlhMjY1OWEyYzk3NWQxMDg0NDJiOTk5NTBjYjBjZTAxZjQ5MGQxMjVjYzNhNDI5Nzc1MTliMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5354db22f6354f7babe44805d0a7a042",
+      "statement": "No Go test in either CLI exercises create-draft or the save_draft and DRAFT values, so the draft-only rule is currently verified only by source inspection.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/root_test.go#L1-L30",
+          "version": "repo-lines-v1:sha256:f2bb4afa2361e46b98f264f43f921645ee0575a995fb59cf656378a051c880c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZGY0OTg2MWQ1NmI2YzA1NGM1OGJkMjZiYzVhMzRkZDEzMGZlMWU0MzQxMTI5MTEzYzJhM2Y2YWZjNDE3MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDY5MjU4YWNjZDA0ZDQ2MDExZmI5ZmM1ODIzMTkzNjRlNWExZmFmZGU2YzM4NTMzZmUyMjk2ZDMxMzBiNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMmE5OWNmYTMzYjZmZTQ4NjQxNjY3ODI3ZjZjZTYxMWQwY2EzZGZiMmQ5OGYxYzI5ZDdiYzlmMThhNmQ4MDMifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/root_test.go#L1-L30",
+          "version": "repo-lines-v1:sha256:f2bb4afa2361e46b98f264f43f921645ee0575a995fb59cf656378a051c880c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZGY0OTg2MWQ1NmI2YzA1NGM1OGJkMjZiYzVhMzRkZDEzMGZlMWU0MzQxMTI5MTEzYzJhM2Y2YWZjNDE3MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDY5MjU4YWNjZDA0ZDQ2MDExZmI5ZmM1ODIzMTkzNjRlNWExZmFmZGU2YzM4NTMzZmUyMjk2ZDMxMzBiNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMmE5OWNmYTMzYjZmZTQ4NjQxNjY3ODI3ZjZjZTYxMWQwY2EzZGZiMmQ5OGYxYzI5ZDdiYzlmMThhNmQ4MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b4c43aac1834ace8803d3daae0c3e9e",
+      "statement": "Before submitting a draft, create-draft fetches a CSRF token from an authenticated app page (/app/dashboard for Class Intercom, /districts/{id} for ParentSquare) using the same browser-derived session and sends it with the write request.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go#L31-L47",
+          "version": "repo-lines-v1:sha256:8d27a6d104168713e35ecbf0f7e677a47e321c52a2f9c8f75c3003f79a267717:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMGMzY2IwODJmZmMyMTZiMDAzNGNlZGM5MDQ3OTFiNjFiOGNhZTE1MGE5YjExYmQ0OTdjZDk3ZGNhNmIwNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMDQ5Nzk1N2VjYWQzMjlmNGQxODU2MDU0NDhjYTNmMTllYTBhMWYzNjJhMDRlZDYzZmM1NDJlODQ1Y2RlZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwZDMzYzlhMDRiZTk3YzFhNDU0MmM4N2RmYzdhOTc1OTU2NTI5OTUzMzQ5ZTJiZDBjZjZhMmQ3YzE4ZmExYWUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go#L57-L70",
+          "version": "repo-lines-v1:sha256:a2ecf9e45c697360c6ec84d2fd3ff902f4c99bcc56c9543c87fdd894a9c26bd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZTIzODRiOWI0ZDZiMWY2NDNmMTFlZTFhMGMyMzRjOTllMjQ5N2QxMDBiMTZjYjc3OTkzNjg5ZGFkNzEzOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZDZlZWI3MGEyNjM4ZDc3MWQ4YzBhYjkyYjVmZDBjNDA0ZmY1MmQzOGU3MzQ1NjBmOWFkNzVhZDA1YzU1NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1YTcyNjU1MzhlM2NhOTVhMzQwZDIyZWUyZTQ3MGNhNmEwMGJlNjY5YjNlYjc5M2U0YzJiZTFiMzNiYzA2NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMzE0MDVkMDU3ODlmYmQxOGYyMDUyOWY0NDQ4NTgzNDY3OTZjNjY2MDdlMmVjMWViZWY0YjJmMWJlODJjOWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04a348ae53a04d3d8a277538d97a13a3",
+      "statement": "The MCP server exposes typed list and read endpoint tools for Class Intercom and registers remaining user-facing commands as shell-out tools, while framework commands such as auth, doctor, which and sql are excluded from the walker.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/cobratree/classify.go#L40-L75",
+          "version": "repo-lines-v1:sha256:d24fd662e9c2e0940241a9c5b8a803d3b6e53c63406423014d648489480aae6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMWRiMzUyN2Q1OGQ5ZTY1NzRhMDQyZDRmOGMxMzE2NDliNmU2N2Q3MjNhN2Y0OTU4NDFjNzVhNGUyZWRhOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MDJmOTQ3YmI5ZTZjMmUyMjYxMTM0NTQ5MDMzNmUzYjdjZWQwYmVlMzc2YmFlZGM4MDJkZDlmMzI3N2JjMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhOTUzZTk5MDQxNGMwNjE5ZDM1MThlYjgyNmZhNjRmMzdlNzllM2RlNmY4OWNhZGJmMjFkODZhMTU2YTU3MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkZTk1ZmNiZjhiMDIxOTRkMGRjMjg4NWFhNzJhMzQ2Zjg2YzgyYjZiOTkzYTIzZjkyMzEwMDk0YmZjMWVkNWQifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/mcp/tools.go#L38-L60",
+          "version": "repo-lines-v1:sha256:7dbfc9bc185a4e7a3670f820ad11bcfe01d8420c2086ee7440013b8c6b9a5bb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MDE0ZDRhZjFlMDYwNWFiODA2MjhkZmYwYTFhM2MzYjllNzcxZDc4M2MzMjQxNWZjZmRmN2E5NmMxNjFlNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZDVmNWM1ZGI4Y2Q2MmFiY2RlZWE5YWQ4NWM1YTVjZDE2ZWJhNjUzMGM4OWEzYmVlNGFjMmMyNTVlYTNkZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MjNkYTljOWY0YjEwYWU3ZDNmMzA4ZmFiMzhkNGZhNDQzZmUyNjk1ZjE0YzM4NWJiMjA2MDMwZGQyYzQyMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDE0MDgyNjg4MDFjYTgzYzMzN2RkZWRmOGIwOGQ2MWEwZWYxNDU1Yjk1ZDU5MDBiNDJkMzc0OTJlNGU0MjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}

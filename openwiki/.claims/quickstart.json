@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fd966c8d381c56f4ca41949e69210fae7d7c13fbdca2fd29848932ed10eb8b39",
+  "claims": [
+    {
+      "id": "claim_fe85db19bea4419896983b311326731e",
+      "statement": "The marketplace metadata version is 2.37.2, and CLAUDE.md states the same marketplace version.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json#L1-L8",
+          "version": "repo-lines-v1:sha256:7305cb09d112ac0ac71c6c04b087f8d172694c1bb0d34af0a893d6b8b11a88f9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk0NDA3OWUzMGE2ZjA4YjVmNGU1ZGM1MDE0MGFmMzQ4NmNkYzllMTJjODJjZjZiOTA0YWRmZDA1YWRkOGJlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVmYzEwMGY4YzgxYmVhNDhhOGE3YTMyODhjYTRmOTRiNzQ1MzZhNzA1MzRlMTA4ODBlZTA1ZDYzNzBhMzE1ZCJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6f40fcd6db14f509943927004b48fdf",
+      "statement": "The psd-productivity plugin is at version 3.0.2 in its plugin manifest and in the marketplace entry, and psd-coding-system (3.8.11) and collab (2.6.1) match their manifests.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:9593397fb3724e018a2e448b62592fb3627675d57e2a7f1d1c9f3bea20038e47"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json#L1-L6",
+          "version": "repo-lines-v1:sha256:39d2598fe0ae022fe3beec5fd150e62fc28ac0ce48a4a83df432d79cdf506069:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNiNjJlN2VmN2UyMzM2NzNmMTkyYjg3OTc3ZWMyY2FmZjQ1NjQ5MDEzODlkMTRmYWI0MjAzZTEzYjM5Y2FkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQxZmM4MTk5N2M1MGM1MDkyZDc2OTg4ZGJlYjJmMWIwYTExMmI0Y2I2OWRjNGUyNDg4NDZhZjE1MTVjMTJiMiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json#L1-L6",
+          "version": "repo-lines-v1:sha256:bc1c4baccab8c70b33f47a743afb2010aee0543ec3df74dd3adf57a23728dfa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZTk1NTMyMDAyN2FjMDJlOTNhODNlYTZlZGRjZGQxYjBhZDM0YzcxODQ3NjcwZDI4YTYxNTJlYjM0OWM3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRlNjJlZjlkNjY5Y2FhMzM0NzRjMjY3NDM1MzMwNzM3MzVkYjAxYmFkOGM4MjZlMWQxNzI4ODc5YWVhNDNkYiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json#L1-L6",
+          "version": "repo-lines-v1:sha256:656e4a29e7bf26ad26192a162bc46acee1116b1b487969ab6187906d8320a14a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZTk1NTMyMDAyN2FjMDJlOTNhODNlYTZlZGRjZGQxYjBhZDM0YzcxODQ3NjcwZDI4YTYxNTJlYjM0OWM3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRlNjJlZjlkNjY5Y2FhMzM0NzRjMjY3NDM1MzMwNzM3MzVkYjAxYmFkOGM4MjZlMWQxNzI4ODc5YWVhNDNkYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dc212e6b8324485917c22ad1293a11a",
+      "statement": "AGENTS.md carries the OpenWiki retrieval guidance (retrieve just-in-time, treat source and tests as authoritative), and CLAUDE.md imports AGENTS.md via an @AGENTS.md line.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        }
+      ]
+    },
+    {
+      "id": "claim_195583d6446f4c21b7afa6c253c15111",
+      "statement": "CI runs a fixed set of runnable suites through the psd-ci reusable workflow's test-command: the parentsquare and class-intercom Go test suites, the psd-atrium bun tests, the ci/ bun tests, the marketplace and workflow pin checks, and the psd-brand-guidelines pytest; plugins/collab/test is deliberately not run in CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L18-L37",
+          "version": "repo-lines-v1:sha256:139166289b2893b143ea42c1d8afe16c2e4cb8825023ec5f3b3b1f24125b4a4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYTUzN2Q1N2QxZmM5N2Y5MTVhMTMzMGM5YzZkYzIxMDAxYzRmZmQ2NDZmNTJiZjE2ODI5NWI1YTFjNDQ1OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2MTgyZTcxNTU1ZWUzZWVlY2M2N2FkNTQ1OWYzMzViMTMxY2JlODJlYTBiOGVjYTgxMTJhYmFkZjIxYWE3OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}

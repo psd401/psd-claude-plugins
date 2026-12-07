@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9590954e52db0a77cac7120b7c5469c83b6536a078580091fc50d244c34cf953",
+  "claims": [
+    {
+      "id": "claim_c2980d7e075843f89a231f7c619685b2",
+      "statement": "collab is not developed in this repository: plugins/collab/.publish-source records psd401/psd-collab-mcp as the upstream source of its hooks and server, and the local copy is published and must not be hand-edited; behavior and server changes are made upstream and re-published.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/collab/.publish-source",
+          "version": "repo-file-v1:sha256:6eba4282a0fbd3852868277c85df16c3345b26911629700f27000f27f63111e6"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcd4cec78c1f42d2bdcc62b8c70c7841",
+      "statement": "The collab plugin's version 2.6.1 is stamped by the publish into plugins/collab/.claude-plugin/plugin.json and the marketplace entry; upstream plugin.json has no version field, and /bump-version has no action for collab.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+        },
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a1f4ad5dd4b4eea8ed40df7b9ebab0d",
+      "statement": "The plugin is hooks-only: hooks.json loads a single module, register.tsx, and the threads live on the hosted collab MCP server that plugin.json declares as an http server by URL, with no headers.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:86a336d5639c5ac9d9865af73e1cf612aa52ddee827c8e1183ed2ccd8fc28b68"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/hooks.json",
+          "version": "repo-file-v1:sha256:d842d789476d67282d0f04b7e5fdc68a3d981ccec65dd79cfa2d11eed13fb828"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bbefde7ade34fac966af9a50889da4d",
+      "statement": "Each session polls the inbox from its own timer every 30 seconds; after 30 minutes without a prompt, with nothing listened to and no pane open, the session rests and asks the server only every 5 minutes, and a prompt, a listened thread, or an open pane returns it to normal polling.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4bff8b220ef456698873729f65bfb1e",
+      "statement": "After a check that asked the server, the plugin saves { at, threads, names } under the machine store key 'checked', where at is when the request began; a failed check saves nothing, leaving the last good record for other sessions.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff748027fc0e42b598bb0713e95a036b",
+      "statement": "A session uses a shared check saved by another session on the same machine instead of calling the server when the record is at least 0 and under 25 seconds old, or under 5 minutes old while resting; malformed records are rejected by sharedCheckOf and the session asks the server.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts",
+          "version": "repo-file-v1:sha256:01c2eb31b465654a84be71b556cabd508aa318c63f7a47b37d28b887b4abaac5"
+        }
+      ]
+    },
+    {
+      "id": "claim_d696919d914949b2baa8d051f637dea3",
+      "statement": "Full-inbox checks never use the shared record and fetch every page: they are requested after the person views, changes or archives a thread, when the pane opens, and while the pane is open.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_af29403636dd4ae6a7f16d875f896c21",
+      "statement": "With the pane closed, fetchInbox stops paging at the first page that holds a thread not waiting on the person, because waiting threads are listed first; only the pane shows the rest of the inbox.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts",
+          "version": "repo-file-v1:sha256:01c2eb31b465654a84be71b556cabd508aa318c63f7a47b37d28b887b4abaac5"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd972cdc95fd412ebbadd8dec33f6b79",
+      "statement": "Arrivals are threads whose unread_to_you count rose since the previous check; each raises a toast, the first check raises none, and one native notification per machine is claimed through the store's notified record so a message is not notified twice; notifications never carry thread titles.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/notify.test.ts",
+          "version": "repo-file-v1:sha256:30021561aa0a34498bc1522943a962e84bfd4274372fa977bff010968d524387"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b417082ad6c4ac6aba3f6436b87ef6c",
+      "statement": "The status entry (statusText) counts waiting threads, here when filed under this session's project, unfiled when filed nowhere, and names up to two other projects busiest first, counting the rest as elsewhere; a failed check is appended as a failure.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts",
+          "version": "repo-file-v1:sha256:01c2eb31b465654a84be71b556cabd508aa318c63f7a47b37d28b887b4abaac5"
+        }
+      ]
+    },
+    {
+      "id": "claim_d62a086624b64dc4ae970f74db34d20d",
+      "statement": "Every psd_collab_inbox_check page and every pane psd_collab_thread_read call carries plugin_version read from the plugin's own plugin.json once per load; if that file or its version string cannot be read, the argument is omitted.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts",
+          "version": "repo-file-v1:sha256:01c2eb31b465654a84be71b556cabd508aa318c63f7a47b37d28b887b4abaac5"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf8bf3a10b864d21a40b0c5a5405ef6f",
+      "statement": "The plugin registers no tool.call hook for Claude's collab calls and cannot hook Code Mode's refused events; a test fails if register hooks one, and the plugin instead observes Claude's sends and inbox checks through session.append response and tool-result rows.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/hooks.test.ts",
+          "version": "repo-file-v1:sha256:5e278cb6c366ac219cb1bdb3a768265e3ab122dade5cbb03e7a381b73260ba7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_0dfca0378d1349bc8f20b8b923b31a1a",
+      "statement": "noteAsked remembers each Claude tool_use that is a collab send or inbox check by id, and answersIn pairs a later tool_result with that id and forgets it; each call is answered once.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab4f053c5fac477da23a12cbe3a00de7",
+      "statement": "The transcript observers never fail a row: errors go to the debug log and the row passes on unchanged, and a send whose result row is an error is not remembered as the last send and toasts nothing.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/listen.test.ts",
+          "version": "repo-file-v1:sha256:8c4a803b8a0a8f76722250f7287cb5cddd293164690add07dab99d7996ec6cb1"
+        }
+      ]
+    },
+    {
+      "id": "claim_fda6b84a0e854e6ab3932a7359ad5017",
+      "statement": "noteSend takes the sent thread from the result JSON's thread_id, or when the result text is empty from the send's thread_id argument or, for a thread start, the newest thread with the same title; the id must have UUID form, and a toast says how to listen unless the session already listens to that thread.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/listen.test.ts",
+          "version": "repo-file-v1:sha256:8c4a803b8a0a8f76722250f7287cb5cddd293164690add07dab99d7996ec6cb1"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e1b0f8ee2384dfeb2bd17119eb05225",
+      "statement": "A bare /collab listen listens to lastSent, the thread Claude last sent to or started from this session; /collab listen with words matches threads by title, exact first, and refuses to listen to a thread filed only under another project.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/listen.test.ts",
+          "version": "repo-file-v1:sha256:8c4a803b8a0a8f76722250f7287cb5cddd293164690add07dab99d7996ec6cb1"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7c41a3478424d088cc753adfca70095",
+      "statement": "Replies in listened threads are handed to Claude by thread id only (listenPrompt), and a reply in a thread filed only under other projects is not handed over until it is filed here again.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts",
+          "version": "repo-file-v1:sha256:01c2eb31b465654a84be71b556cabd508aa318c63f7a47b37d28b887b4abaac5"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a6a06afc0244fc2ad126986a53772bd",
+      "statement": "Pane reads send format json, the session's read_from project key, and plugin_version; when the read names the version the server wraps the title and bodies in an untrusted tag named in untrusted_tag, and untagged removes exactly that wrapper and drops the field.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/pane.ts",
+          "version": "repo-file-v1:sha256:312e309a609e79c69242f455d408e9ad4b384216a4ca32ae72d963a8275eb542"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/pane-model.test.ts",
+          "version": "repo-file-v1:sha256:05f2f23491cf2078fb0221227e1c2f9fa842a80c4a5d3c76f320a29fb35e3bbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c80690435044b84bf0759e9d6b32952",
+      "statement": "The session section tells Claude to pass the session's project key as sent_from on thread start and message send and as read_from on thread read, and is re-sent when it changes, after /clear or compaction, or when the conversation no longer holds it; the plugin no longer checks sends or reads itself.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/prompt.ts",
+          "version": "repo-file-v1:sha256:01d3534d4f9c8bcab74d70a24e544c90ca4504d8de56c274ef1960381a306fd3"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/prompt.test.ts",
+          "version": "repo-file-v1:sha256:9b1027accf79e1626219ed0cb53fba5a581786be4a56b81348e77c1b3d81111f"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc98acc7227047fb80e05c2369d1be35",
+      "statement": "On prompt submit the plugin drops Claude Code's task-notice for one of its own inbox checks unless Claude itself moved that check to the background, so an unrequested check does not wake sessions; Claude's own check notices pass through.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/inbox.ts",
+          "version": "repo-file-v1:sha256:1065607e892f91169784ebdb5290ba6ca1309029b685361a81663f0d4e3bc93b"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/notice.test.ts",
+          "version": "repo-file-v1:sha256:6cd3e728fc012c93b4667e870d240abc9a025980115a0556e79f88b6fe3fd3f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_115096419a554e3a8b91e007e69c1809",
+      "statement": "Project keys come from the normalized git origin remote (git:host/path) or else the main working tree (dir: path), cached per session root; a clone inside the session root is not the session's project.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/projects.ts",
+          "version": "repo-file-v1:sha256:826a89f7227bcd793c16adbfb5d742d1163c9329a25c5f9e14210ae2925af006"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/projects.test.ts",
+          "version": "repo-file-v1:sha256:88bb9e2c3128a612bf392d907584f47a2dfb4cffc422f9cfba6b13b74a98578f"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9ce16e483b444c6b2226848ab11842e",
+      "statement": "Auto-filing files unfiled threads under a suggested project only when auto-filing is on and that project is opened on this machine, and each suggestion is settled once in the store so a thread the person unfiled is not refiled.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        },
+        {
+          "resource": "repo://plugins/collab/test/pane.test.ts",
+          "version": "repo-file-v1:sha256:0f05aa177bca41dab25056faa4a5412bd25c6255b377fb031af60281627fd1fa"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a3c59aff98044cb95c61f4315478f71",
+      "statement": "The plugin's tests import the upstream claude-code/testing runtime, there is no package.json under plugins/collab, and CI's test-command explicitly does not run plugins/collab/test, which is owned upstream.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+        },
+        {
+          "resource": "repo://plugins/collab/test/hooks.test.ts",
+          "version": "repo-file-v1:sha256:5e278cb6c366ac219cb1bdb3a768265e3ab122dade5cbb03e7a381b73260ba7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6e2216509594d719392d7e6b4c7aa73",
+      "statement": "Fifteen seconds after start, the plugin checks for leftovers of earlier collab setups (the old mcp__collab__ server tools, the old ~/.config/collab/statusline.sh status line, or collab enabled from both psd-collab and psd-claude-plugins) and logs the commands to remove them without removing anything itself.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/collab/hooks/leftovers.ts",
+          "version": "repo-file-v1:sha256:28be5ac087d5a12cbace19f3d8757eb7917d37cd8843487da61c76ab3b5e6968"
+        },
+        {
+          "resource": "repo://plugins/collab/hooks/register.tsx",
+          "version": "repo-file-v1:sha256:75365995d1697bf73610d0ca02ff0a8dcfea6203b1ce28703b3b48d73cf188c2"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:01:48.114Z"
+  }
+}
