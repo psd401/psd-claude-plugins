@@ -18,7 +18,7 @@ jobs:
       contents: write # caller must grant; org default token is read-only
       pull-requests: write
     # SHA-pinned: every `uses:` ref must be a full commit SHA (ci/check-workflow-pins.js).
-    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@fee7c33b6f3f1d4cb522d9a1241862da643d3874 # v1.23.0
+    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@35a8234be2dc3e8908785380f1d0ddd45b9f848d # v1.24.0
     with:
       base_branch: main
     secrets:
