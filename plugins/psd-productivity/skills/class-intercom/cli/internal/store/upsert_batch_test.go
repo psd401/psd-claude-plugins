@@ -330,7 +330,7 @@ func TestSearchQuotesFTSQuerySyntax(t *testing.T) {
 		json.RawMessage(`{"id": "cidr", "value": "198.51.100.0/24"}`),
 		json.RawMessage(`{"id": "host", "value": "host.example.com"}`),
 		json.RawMessage(`{"id": "email", "value": "user@example.com"}`),
-		json.RawMessage(`{"id": "mac", "value": "aa:bb:cc:dd:ee:ff"}`),
+		json.RawMessage(`{"id": "mac", "value": "00:00:5e:00:53:ff"}`),
 		json.RawMessage(`{"id": "hyphen", "value": "some-name"}`),
 		json.RawMessage(`{"id": "multi", "value": "error with extra words before timeout"}`),
 	}
@@ -345,7 +345,7 @@ func TestSearchQuotesFTSQuerySyntax(t *testing.T) {
 		"198.51.100.0/24",
 		"host.example.com",
 		"user@example.com",
-		"aa:bb:cc:dd:ee:ff",
+		"00:00:5e:00:53:ff",
 		"some-name",
 		"error timeout",
 	} {
