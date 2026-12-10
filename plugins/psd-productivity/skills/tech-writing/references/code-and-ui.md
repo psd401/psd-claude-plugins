@@ -262,7 +262,7 @@ Distilled from the Google developer documentation style guide (https://developer
   code-font string.
 - HTTP verbs: "you can use a `POST` request."
 - IAM role names: "the `roles/cloudfunctions.invoker` IAM role."
-- IP addresses: "IP address `10.10.10.10`."
+- IP addresses: "IP address `192.0.2.10`."
 - Language keywords: "after the `FROM` keyword."
 - Method and function names: "The `ST_GEOPOINT` function"; "call the `get_job_status` method."
 - Namespace aliases: "the `default` namespace."
