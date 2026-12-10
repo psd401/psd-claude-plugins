@@ -12,6 +12,9 @@ own subfolder so a single school folder can be shared with that building.
 
 Usage:
   uv run drive_layout.py --month "September 2026" --run-date 2026-09-09 [--label "Run"] [--share] [--share-role fileOrganizer]
+  uv run drive_layout.py --month "October 2026" --run-date 2026-12-10 --test
+--test builds the same folders under  AUTOMATION BACKUP (P223) / Test Runs (not counts of record) / <Month YYYY> - Test <date>
+and never shares anything, whatever else is passed: a test run must not appear in a building's Drive.
 --share grants each building's contact (tracking sheet, `Buildings` tab: School, Contact, Email) commenter
 access to that school's folder for this run, without a Drive notification email (the follow-up email carries
 the link). Sharing must run as a Content Manager of the shared drive (a person's gws login), not serv_automation.
@@ -21,6 +24,7 @@ import argparse, json, subprocess
 ROOT = "1p_i0btMW4Wvq32mhsBXiABP8eTwWrdHm"
 SHEET = "1t10gPECTUd2s9kMrm2jsOIvMHKnRpTcbhJGq-hO7Yg0"
 SCHOOLS = ["AES","DES","EES","HHES","MCES","PIE","PES","SWES","VES","VOY","GMS","HRMS","KPMS","Kopa","GHHS","PHS","HBHS","District"]
+TEST_ROOT = "Test Runs (not counts of record)"
 
 def gws(*args):
     r = subprocess.run(["gws", *args], capture_output=True, text=True)
@@ -61,10 +65,15 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--month", required=True); ap.add_argument("--run-date", required=True); ap.add_argument("--label", default="Run")
     ap.add_argument("--share", action="store_true")
     ap.add_argument("--share-role", default="fileOrganizer", choices=["reader", "commenter", "writer", "fileOrganizer"], help="Drive role for the building contact (default fileOrganizer = Content manager)")
+    ap.add_argument("--test", action="store_true", help="test run: folders under 'Test Runs (not counts of record)', never shared")
     a = ap.parse_args()
-    month = ensure(ROOT, a.month); run = ensure(month, f"{a.label} {a.run_date}")
+    if a.test:
+        month = ensure(ROOT, TEST_ROOT); run = ensure(month, f"{a.month} - Test {a.run_date}")
+    else:
+        month = ensure(ROOT, a.month); run = ensure(month, f"{a.label} {a.run_date}")
     ids = {"month": month, "run": run, "folders": {s: ensure(run, s) for s in SCHOOLS}}
-    if a.share:
+    if a.test: ids["test"] = True
+    if a.share and not a.test:
         ros = roster(); ids["shared"] = {}
         for s, f in ids["folders"].items():
             if s in ros: ids["shared"][s] = {"email": ros[s]["email"], "role": a.share_role, "result": share(f, ros[s]["email"], a.share_role)}

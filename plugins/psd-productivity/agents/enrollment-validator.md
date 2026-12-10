@@ -37,8 +37,8 @@ Read these before running any validation:
 - Flag any FTE override that doesn't match calculated value
 
 ### 3. Consecutive Absence Exclusion
-- Students with 20+ consecutive absences must be excluded from P223
-- Cross-check Consecutive Absence Report against P223 exclusion flags
+- A student who has missed the 20 school days up to the count day must be excluded from the P223 until attendance resumes (WAC 392-121-108). It is an absence from school, not from one class, and an absence that ended before the count day no longer counts
+- Use `_district/consec_abs.json` (written by the skill's `scripts/consec_abs.py`): cross-check its listed students against the P223 exclusion flags; do not rebuild the list from the raw Consecutive Absence report
 - Flag students who should be excluded but aren't
 
 ### 4. Entry/Exit Balancing

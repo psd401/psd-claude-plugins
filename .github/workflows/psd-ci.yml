@@ -35,3 +35,4 @@ jobs:
         # Every workflow `uses:` ref must be a full commit SHA.
         bun ci/check-workflow-pins.js
         (cd plugins/psd-productivity/skills/psd-brand-guidelines && uv run --with pytest pytest -q test_brand.py)
+        (cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/)

@@ -154,8 +154,11 @@ Adjustment = 1.0 - 0.70 = **0.30**
 - FTE per Choice Transfer agreement
 
 ### 20 Consecutive Absences
-- Student backed out full 1.0 FTE from current month
-- Exception: signed Planned Absence Request allows claiming for 2 monthly count dates if student returns by EOY
+- A student who has missed the 20 school days up to the count day is backed out for that count: full 1.0 FTE (or the part-time FTE) and headcount (WAC 392-121-108(1))
+- It is a look-back from the count day. Once attendance resumes the student is claimed again; an absence that ended earlier in the year has no effect
+- It is an absence from school: a student who attends any class that day is not absent. Late arrival, early leave or one missed period for 20 days is an attendance matter, not this rule
+- Exception: signed Planned Absence Request (written agreement with the parent) allows claiming for 2 monthly count dates if the student returns by EOY
+- Exception: home/hospital instruction; the student stays counted
 
 ### Preschool
 - NOT reported by buildings
