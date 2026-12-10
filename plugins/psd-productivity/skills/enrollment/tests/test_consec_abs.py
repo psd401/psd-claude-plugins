@@ -245,6 +245,13 @@ def test_command_line_writes_the_file_and_no_names(tmp_path):
     assert data["meta"]["listed"] == 1 and data["schools"]["AES"][0]["id"] == "1000070"
 
 
+def test_every_line_labels_the_student_number():
+    listed = {"id": "1000081", "grade": "8", "status": "current_all", "first": "2026-10-29", "days": 20, "note": "absent from all 6 scheduled classes"}
+    carried = {"id": "1000082", "grade": "9", "status": "term_carry", "note": "absent 24 class days through 11/06/2026"}
+    assert ca.line(listed).startswith("Student ID: 1000081 (gr 8) — absent since 10/29/2026")
+    assert ca.line(carried).startswith("Student ID: 1000082 (gr 9) — ")
+
+
 def test_files_written_by_hand_before_the_script_still_load(tmp_path):
     (tmp_path / "consec_abs.json").write_text(json.dumps(
         {"AES": [{"id": "1000080", "grade": "2", "first": "09/02/2026", "last": "10/01/2026", "days": 21}]}))

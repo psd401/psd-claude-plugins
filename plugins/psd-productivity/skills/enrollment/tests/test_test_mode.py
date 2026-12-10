@@ -54,6 +54,8 @@ def test_real_run_writes_the_followups_file_with_only_listed_students(tmp_path):
     assert "test" not in data and not (d / "building_followups.TEST.json").exists()
     text = json.dumps(data)
     assert "1000091" in text and "1000092" not in text      # the returned student is not sent to the building
+    twenty = [i for s in data["schools"] for i in s["items"] if "20+" in i["title"]][0]
+    assert all(line.startswith("Student ID: ") for line in twenty["lines"])   # labeled: standard 04 rule 24, enrollment exception
     doc = (d / "December2026_Findings.md").read_text()
     assert "TEST" not in doc.splitlines()[0]
     assert "1 student(s) had a 20-day absence earlier in the year" in doc and "**Check (AES):**" in doc

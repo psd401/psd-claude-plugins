@@ -17,6 +17,7 @@ import argparse, json, datetime
 from pathlib import Path
 import markdown
 import consec_abs
+from consec_abs import sid  # every student number the run writes is labeled (standard 04 rule 24, enrollment exception)
 
 NAME = {"AES":"Artondale ES","DES":"Discovery ES","EES":"Evergreen ES","HHES":"Harbor Heights ES","MCES":"Minter Creek ES",
  "PIE":"Pioneer ES","PES":"Purdy ES","SWES":"Swift Water ES","VES":"Vaughn ES","VOY":"Voyager ES","GMS":"Goodman MS",
@@ -86,13 +87,13 @@ def main():
         A("")
     A("## 5. Warnings and lists for the buildings"); A("")
     A("### 5.1 Students outside the P223 headcount, by school"); A("")
-    A("These make up the gap between the Enrollment Summary and the P223 headcount. Send each school its own list. TK and pre-K are expected; \"not in P223 audit\" and \"excluded\" rows need a look."); A("")
+    A("These make up the gap between the Enrollment Summary and the P223 headcount. Send each school its own list. TK and pre-K are expected; \"not in P223 audit\" and \"excluded\" rows need a look. Students appear in this document by student ID number only, never by name."); A("")
     ks = sum(len(v.get("known_skipped", [])) for v in detail.values())
     if ks: A(""); A(f"{ks} known test account(s) listed in the skill's `references/known-exclusions.csv` were skipped and appear in no building's list.")
     for c in S:
         gl = detail.get(c, {}).get("gap", [])
         if not gl: continue
-        A(f"**{NAME[c]} ({len(gl)}):** " + "; ".join(f"{g['id']} (gr {g['grade']}, {g['reason']})" for g in gl)); A("")
+        A(f"**{NAME[c]} ({len(gl)}):** " + "; ".join(f"{sid(g['id'])} (gr {g['grade']}, {g['reason']})" for g in gl)); A("")
     A("### 5.2 Other warnings"); A("")
     for c in warns:
         if c["name"].startswith("Enrollment Summary vs P223"): continue
@@ -113,8 +114,8 @@ def main():
     partial, recent, ended = by_status("partial"), by_status("ended_recent"), by_status("ended")
     if partial or recent or ended:
         A(""); A("Not on the list, for the record:"); A("")
-        if partial: A("- **Absent from some classes but attending others** (late arrival, early leave or a skipped period for 20+ days; an attendance matter, not an enrollment exclusion): " + "; ".join(f"{NAME.get(c, c)} " + ", ".join(f"{x['id']} ({len(x['classes_open'])} of {len(x['classes_scheduled'] or [])} classes)" for x in v) for c, v in partial.items()))
-        if recent: A("- **Returned in the week before the count day**: " + "; ".join(f"{NAME.get(c, c)} " + ", ".join(f"{x['id']} (last absent {consec_abs.show_date(x['last'])})" for x in v) for c, v in recent.items()))
+        if partial: A("- **Absent from some classes but attending others** (late arrival, early leave or a skipped period for 20+ days; an attendance matter, not an enrollment exclusion): " + "; ".join(f"{NAME.get(c, c)} " + ", ".join(f"{sid(x['id'])} ({len(x['classes_open'])} of {len(x['classes_scheduled'] or [])} classes)" for x in v) for c, v in partial.items()))
+        if recent: A("- **Returned in the week before the count day**: " + "; ".join(f"{NAME.get(c, c)} " + ", ".join(f"{sid(x['id'])} (last absent {consec_abs.show_date(x['last'])})" for x in v) for c, v in recent.items()))
         if ended: A(f"- **{sum(len(v) for v in ended.values())} student(s) had a 20-day absence earlier in the year that ended before the count day** (returned or withdrawn). They are claimable again once attendance resumed and are not listed.")
     grouped = {}  # the same problem at several schools is one line
     for w in consec_meta.get("warnings", []):
@@ -155,7 +156,7 @@ def main():
         zero = chk.get("Zero-FTE students included in headcount", {}).get("details", [])
         tk0 = chk.get("TK students without FTE", {}).get("details", [])
         items = []
-        if gl: items.append({"title": "Students on your Enrollment Summary but outside the P223 headcount", "lines": [f"{g['id']} (gr {g['grade']}) — {g['reason']}" for g in gl], "ask": "TK and pre-K are expected. Students marked 'excluded' are Running Start (college-only) or Open Doors students that PowerSchool leaves out of the building headcount on purpose; for them, only confirm the Student Type is right. For any other student, confirm the enrollment and schedule are correct in PowerSchool."})
+        if gl: items.append({"title": "Students on your Enrollment Summary but outside the P223 headcount", "lines": [f"{sid(g['id'])} (gr {g['grade']}) — {g['reason']}" for g in gl], "ask": "TK and pre-K are expected. Students marked 'excluded' are Running Start (college-only) or Open Doors students that PowerSchool leaves out of the building headcount on purpose; for them, only confirm the Student Type is right. For any other student, confirm the enrollment and schedule are correct in PowerSchool."})
         if zero: items.append({"title": "Students in headcount with 0.00 FTE", "lines": zero, "ask": "Each of these has no section generating minutes on the count date. Add the schedule or confirm the student should not be enrolled."})
         if tk0: items.append({"title": "TK students with 0.00 FTE", "lines": tk0, "ask": "No TK section generated minutes on the count date."})
         if consec.get(c): items.append({"title": "Students absent from school for 20+ consecutive school days through the count day", "lines": [consec_abs.line(x) for x in consec[c]], "ask": "These students were still absent on the count day. For each one: if a written agreement with the parent is on file, tell the enrollment officer (the student can be claimed for up to two count dates). If not, the student cannot be claimed until attendance resumes (WAC 392-121-108): mark Exclude from P223, or enter the exit date if the student has withdrawn. If the student was in fact at school, correct the attendance."})

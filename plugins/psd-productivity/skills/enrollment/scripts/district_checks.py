@@ -19,6 +19,7 @@ the high school share <= 1.00; expected-ALE schools must show ALE HC == K-12 HC.
 """
 import argparse, csv, json, re
 import consec_abs
+from consec_abs import sid  # every student number the run writes is labeled (standard 04 rule 24, enrollment exception)
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -98,24 +99,24 @@ def main():
         add("Enrollment Summary vs P223 headcount", "PASS" if delta in (0, None) else "WARN",
             (f"Enrollment Summary {shc} vs P223 {hc} (gap {delta}); {len(gap)} students identified below{sk}"
              if delta is not None else f"no Enrollment Summary count recorded; {len(gap)} students outside the P223 headcount{sk}"),
-            [f"{g['id']} (gr {g['grade']}) — {g['reason']}" for g in gap])
+            [f"{sid(g['id'])} (gr {g['grade']}) — {g['reason']}" for g in gap])
         # 3 Running Start rules
         rs = [r for r in rd if f(r["Non-Vocational Running Start FTE"]) + f(r["Vocational Running Start FTE"]) > 0]
         if month_name == "September":
             add("Running Start not reported in September", "PASS" if not rs else "FAIL",
                 ("No Running Start FTE" if not rs else
                  f"{len(rs)} students carry Running Start FTE, but colleges report RS for October-June only (Handbook 6.F); September RS must be zero"),
-                [f"{r['Student Number']} gr {r['Grade']}: RS {f(r['Non-Vocational Running Start FTE'])+f(r['Vocational Running Start FTE']):.2f}" for r in rs[:40]])
+                [f"{sid(r['Student Number'])} gr {r['Grade']}: RS {f(r['Non-Vocational Running Start FTE'])+f(r['Vocational Running Start FTE']):.2f}" for r in rs[:40]])
         else:
             over = [(r["Student Number"], r["Grade"], round(f(r["Total FTE"]) + f(r["Non-Vocational Running Start FTE"]) + f(r["Vocational Running Start FTE"]), 2))
                     for r in inc if f(r["Total FTE"]) + f(r["Non-Vocational Running Start FTE"]) + f(r["Vocational Running Start FTE"]) > a.rs_cap + 0.0001]
             soft = month_name in ("December", "January")
             add(f"Running Start combined FTE cap ({a.rs_cap:.2f})", "PASS" if not over else ("WARN" if soft else "FAIL"),
                 (f"{len(over)} student(s) exceed {a.rs_cap:.2f} combined" + (" — allowed this month only when terms overlap (SQEAF)" if soft else "")) if over else "all at or under the cap",
-                [f"{n} gr {g}: combined {v}" for n, g, v in over])
+                [f"{sid(n)} gr {g}: combined {v}" for n, g, v in over])
             hs_over = [(r["Student Number"], r["Grade"], round(f(r["Total FTE"]), 2)) for r in rs if f(r["Total FTE"]) > 1.0001]
             add("High school share of a Running Start student <= 1.00", "PASS" if not hs_over else "FAIL",
-                f"{len(hs_over)} RS student(s) carry more than 1.00 district FTE" if hs_over else "ok", [f"{n} gr {g}: district FTE {v}" for n, g, v in hs_over])
+                f"{len(hs_over)} RS student(s) carry more than 1.00 district FTE" if hs_over else "ok", [f"{sid(n)} gr {g}: district FTE {v}" for n, g, v in hs_over])
         # 4 zero-FTE non-RS in headcount
         # 3b Running Start data quality (October-June): every RS student needs the college's FTE; RS FTE belongs only on RS students
         if month_name != "September":
@@ -124,16 +125,16 @@ def main():
             if rs_type:
                 add("Running Start students without RS FTE", "PASS" if not no_fte else "FAIL",
                     (f"{len(no_fte)} of {len(rs_type)} Running Start students (by Student Type) have no RS FTE override; the college-reported FTE must be entered before EDS (Handbook 6.F)" if no_fte else f"all {len(rs_type)} Running Start students carry RS FTE"),
-                    [f"{r['Student Number']} gr {r['Grade']} — {r.get('Student Type','')}" for r in no_fte])
+                    [f"{sid(r['Student Number'])} gr {r['Grade']} — {r.get('Student Type','')}" for r in no_fte])
             stray = [r for r in rs if "RunningStart" not in (r.get("Student Type") or "")]
             if stray:
                 add("RS FTE on students who are not Running Start", "WARN",
                     f"{len(stray)} student(s) carry Running Start FTE but their Student Type is not Running Start; PowerSchool's state file leaves them out of the RS fields",
-                    [f"{r['Student Number']} gr {r['Grade']} — {r.get('Student Type','') or 'no type'}" for r in stray])
+                    [f"{sid(r['Student Number'])} gr {r['Grade']} — {r.get('Student Type','') or 'no type'}" for r in stray])
         zero = [r for r in inc if f(r["Total FTE"]) == 0 and f(r["Non-Vocational Running Start FTE"]) + f(r["Vocational Running Start FTE"]) == 0]
         add("Zero-FTE students included in headcount", "PASS" if not zero else "WARN",
             f"{len(zero)} student(s) in headcount with 0.00 FTE and no Running Start FTE (usually no schedule on the count date)" if zero else "none",
-            [f"{r['Student Number']} gr {r['Grade']}" for r in zero])
+            [f"{sid(r['Student Number'])} gr {r['Grade']}" for r in zero])
         # 4b students absent 20+ consecutive school days through the count date but still counted
         # Only students still absent from school on the count day (consec_abs.py): a student who has returned, or who
         # misses some classes but attends others, does not meet the rule.
@@ -155,7 +156,7 @@ def main():
         if tk:
             add("TK students without FTE", "PASS" if not tk0 else "WARN",
                 f"{len(tk0)} of {len(tk)} TK students have 0.00 FTE (no section generating minutes on the count date)" if tk0 else f"all {len(tk)} TK students carry FTE",
-                [r["Student Number"] for r in tk0])
+                [sid(r["Student Number"]) for r in tk0])
         # school record for validation_report + findings
         voc78 = round(sum(f(r["Voc FTE"]) for r in inc if (r["Grade"] or "").strip() in ("7", "8")), 2)
         voc912 = round(sum(f(r["Voc FTE"]) for r in inc if (r["Grade"] or "").strip() in ("9", "10", "11", "12")), 2)

@@ -311,6 +311,13 @@ def listed(entries) -> list:
     return [x for x in entries if x.get("listed", True) and x.get("in_headcount") is not False]
 
 
+def sid(number) -> str:
+    """A student number as every list, email and document in the run writes it. Security standard 04 rule 24
+    lets the enrollment run carry student ID numbers to building contacts and the business office only when
+    labeled as what they are, and never with a name (enrollment exception, CIO ruling 2026-12-10)."""
+    return f"Student ID: {number}"
+
+
 def show_date(s: str) -> str:
     """2026-10-29 -> 10/29/2026 (dates in files written before this script are already m/d/y)."""
     try:
@@ -322,9 +329,9 @@ def show_date(s: str) -> str:
 def line(x: dict) -> str:
     """One student as a line for the checks, the findings doc and the building follow-up. No names."""
     if x.get("status") == "term_carry":
-        return f"{x['id']} (gr {x['grade']}) — {x['note']}"
+        return f"{sid(x['id'])} (gr {x['grade']}) — {x['note']}"
     note = f"; {x['note']}" if x.get("note") else ""
-    return f"{x['id']} (gr {x['grade']}) — absent since {show_date(x['first'])}, {x['days']} class days through the count day{note}"
+    return f"{sid(x['id'])} (gr {x['grade']}) — absent since {show_date(x['first'])}, {x['days']} class days through the count day{note}"
 
 
 def run(folder: Path, date: str, term_start=None, recent_days=7) -> dict:
@@ -418,7 +425,7 @@ def main():
     print(f"consec_abs.json: {m['listed']} student(s) listed for the 20-day rule; by status {json.dumps(m['counts'], sort_keys=True)}")
     for abbr, entries in out["schools"].items():
         if entries:
-            print(f"  {abbr}: " + "; ".join(f"{e['id']} {e['status']}" for e in entries))
+            print(f"  {abbr}: " + "; ".join(f"{sid(e['id'])} {e['status']}" for e in entries))
     for w in m["warnings"]:
         print("  WARNING", w)
     if len(m["missing"]) == len(LEVEL):
