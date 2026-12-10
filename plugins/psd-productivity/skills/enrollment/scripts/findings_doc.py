@@ -7,13 +7,15 @@
 Usage:
   uv run findings_doc.py --folder ~/Enrollment/P223-September-2026 --date 20260908 --month "September 2026" \
       --due-date 2026-09-22 --run-date 2026-09-09 --run-folder-url <drive url> --tracking-url <sheet url> \
-      [--correction correction.md] [--deltas deltas.md --original-run-date 2026-09-09] [--title "..."]
+      [--correction correction.md] [--deltas deltas.md --original-run-date 2026-09-09] [--title "..."] [--test]
+--test marks the document and the follow-up file as a test run: nothing in it was emailed, shared or tracked.
 Reads _district/{validation.json, schools.json, p223_totals.json, eds_txt_changes.md, section_audit.json,
 collection_gaps.json, summary_hc.json}. Writes _district/<Month><Year>_Findings.md and .html.
 """
 import argparse, json, datetime
 from pathlib import Path
 import markdown
+import consec_abs
 
 NAME = {"AES":"Artondale ES","DES":"Discovery ES","EES":"Evergreen ES","HHES":"Harbor Heights ES","MCES":"Minter Creek ES",
  "PIE":"Pioneer ES","PES":"Purdy ES","SWES":"Swift Water ES","VES":"Vaughn ES","VOY":"Voyager ES","GMS":"Goodman MS",
@@ -27,19 +29,24 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("--folder","--date","--month","--due-date","--run-date","--run-folder-url","--tracking-url"): ap.add_argument(k, required=True)
     ap.add_argument("--correction"); ap.add_argument("--deltas"); ap.add_argument("--original-run-date"); ap.add_argument("--title")
+    ap.add_argument("--test", action="store_true", help="test run: banner in the doc, follow-up file marked, nothing to send")
     a = ap.parse_args(); F = Path(a.folder).expanduser(); D = F / "_district"
     V = json.load(open(D / "validation.json")); S = {s["code"]: s for s in json.load(open(D / "schools.json"))["schools"]}
     rows = {r["school"]: r for r in V["rows"]}; detail = V.get("detail", {})
     sec = json.load(open(D / "section_audit.json")) if (D / "section_audit.json").exists() else {}
     gaps = json.load(open(D / "collection_gaps.json")) if (D / "collection_gaps.json").exists() else []
-    consec = json.load(open(D / "consec_abs.json")) if (D / "consec_abs.json").exists() else {}
+    consec_all, consec_meta = consec_abs.load(D)
+    consec = {c: consec_abs.listed(v) for c, v in consec_all.items() if consec_abs.listed(v)}  # still absent on the count day
+    a.test = a.test or (D / "TEST_RUN").exists()
     eds_changes = (D / "eds_txt_changes.md").read_text() if (D / "eds_txt_changes.md").exists() else ""
     checks = [c for s in S.values() for c in s["validation_results"]]
     fails = [c for c in checks if c["status"] == "FAIL"]; warns = [c for c in checks if c["status"] == "WARN"]
     cd = V["countDate"]; month = a.month; mon = month.split()[0]; yr = month.split()[1]
     T = lambda k: sum(S[c][k] for c in S)
     L = []; A = L.append
-    A(f"# {a.title or f'P223 {month} — Findings and Review'}")
+    A(f"# {a.title or ('TEST — ' if a.test else '') + f'P223 {month} — Findings and Review'}")
+    if a.test:
+        A(""); A('<div class="corr">'); A("**TEST RUN — not a count of record.** No email was sent, no folder was shared with a building and the tracking sheet was not updated. Do not upload anything from this run to EDS."); A("</div>")
     A(""); A(f"**Count date:** {cd}  **Collected:** {a.run_date}  **State due date:** {a.due_date}  **Prepared:** {datetime.datetime.now():%Y-%m-%d %H:%M} Pacific  ")
     A(f"**Status:** {len(fails)} finding(s) block EDS submission; {len(warns)} warning(s). Nothing has been sent to EDS.")
     if a.correction:
@@ -91,21 +98,35 @@ def main():
         A(f"- **{NAME[c['school']]} — {c['name']}.** {c['message']}" + (" Students: " + ", ".join(c["details"]) if c["details"] else ""))
     A(""); A("### 5.3 Section Enrollment Audit findings"); A("")
     for c in S: A(f"- **{NAME[c]}:** {sec.get(c, 'no conflicts identified')}")
-    A(""); A("### 5.4 Students absent 20+ consecutive school days through the count date"); A("")
+    A(""); A("### 5.4 Students absent from school for 20+ consecutive school days through the count day"); A("")
+    A("The rule (WAC 392-121-108; Enrollment Reporting Handbook, Enrollment Exclusions) looks back from the count day: a student who has missed the last 20 school days cannot be claimed until attendance resumes. "
+      "A student who has returned is claimable again, and a student who attends any class on a day was at school that day. So this list holds only students whose absence is still running on the count day and, at secondary, covers their scheduled classes. "
+      "Two exceptions the reports cannot show: a written agreement with the parent (the student may be claimed for two count dates) and home/hospital instruction.")
+    A("")
     if consec:
-        A("From each school's Consecutive Absence report (20-day scan, first day of school through count day, every attendance code except the partial-day codes TDY, TDX, LU, LVE, LBR, OTH and the present code P, so a student who was in the building for part of a day is not listed). A student absent 20 consecutive school days is excluded from enrollment under the 20-consecutive-day rule (WAC 392-121-108). Each building confirms the student's status; if the student was withdrawn, the exit date must fall before the count day for the P223 to be right.")
-        A("")
         for c in [c for c in rows if c in consec] + [c for c in consec if c not in rows]:
-            A(f"- **{NAME.get(c, c)}**: " + "; ".join(f"{x['id']} (gr {x['grade']}, {x['first']} to {x['last']}, {x['days']} days)" for x in consec[c]))
+            A(f"- **{NAME.get(c, c)}**: " + "; ".join(consec_abs.line(x) for x in consec[c]))
     else:
         A("None at any school.")
+    by_status = lambda st: {c: [x for x in v if x.get("status") == st] for c, v in consec_all.items() if any(x.get("status") == st for x in v)}
+    partial, recent, ended = by_status("partial"), by_status("ended_recent"), by_status("ended")
+    if partial or recent or ended:
+        A(""); A("Not on the list, for the record:"); A("")
+        if partial: A("- **Absent from some classes but attending others** (late arrival, early leave or a skipped period for 20+ days; an attendance matter, not an enrollment exclusion): " + "; ".join(f"{NAME.get(c, c)} " + ", ".join(f"{x['id']} ({len(x['classes_open'])} of {len(x['classes_scheduled'] or [])} classes)" for x in v) for c, v in partial.items()))
+        if recent: A("- **Returned in the week before the count day**: " + "; ".join(f"{NAME.get(c, c)} " + ", ".join(f"{x['id']} (last absent {consec_abs.show_date(x['last'])})" for x in v) for c, v in recent.items()))
+        if ended: A(f"- **{sum(len(v) for v in ended.values())} student(s) had a 20-day absence earlier in the year that ended before the count day** (returned or withdrawn). They are claimable again once attendance resumed and are not listed.")
+    grouped = {}  # the same problem at several schools is one line
+    for w in consec_meta.get("warnings", []):
+        school, _, msg = w.partition(": "); grouped.setdefault(msg, []).append(school)
+    for msg, where in grouped.items(): A(""); A(f"**Check ({', '.join(where)}):** {msg}.")
     A(""); A("## 6. EDS upload file"); A("")
     A("PowerSchool's own state-format export is incomplete (verified against the OSPI 2026-27 User Guide §M): it never emits TK (fields 223-225) or Open Doors (218-220) and writes zeros for Running Start in September (correct by rule; from October it fills the RS fields by Student Type) (163-167), and each run carries one FTE window. "
       "The run builds the upload file from the two runs (elementary from the 1-day run, secondary from the 5-day run) and fills those fields from the audit extract. K-12 totals in the file are asserted against the form pages.")
     if eds_changes: A(""); A("\n".join(eds_changes.splitlines()[4:]))
     A(""); A("## 7. Scope gaps"); A("")
     A("- **GVA, Fresh Start, and CTP** live under PAP 5707, which is not in the PowerSchool school picker, so they are not in the district batch. Collect and reconcile them separately; ALE must also be restated in the SAFS ALE application by program and home district (User Guide, SAFS ALE section).")
-    A("- **Running Start reconciliation** against the college's P-223RS report runs when the report arrives (`/enrollment rs`)." + (" Not applicable in September: RS is reported October-June." if mon == "September" else ""))
+    A("- **Running Start reconciliation**: " + ("not applicable in September; RS is reported October-June." if mon == "September" else
+      "not done for this run. The run checks that every Running Start student carries an RS FTE in PowerSchool; it does not compare those FTEs with the colleges' P-223RS reports. That comparison happens only when the college reports are given to `/enrollment rs`."))
     for g in gaps: A(f"- {g}")
     A(""); A("## 8. What was collected"); A("")
     A(f"Drive: **{a.run_folder_url}** — one subfolder per school (share a school's folder with that building) plus `District` for the two P223 runs, the EDS file, this document's sources, and the validation JSON. Per school: P223 form page and audit extract, Enrollment Summary, Entry/Exit for the previous and current month, Consecutive Absence, Class Attendance Audit, Student List export, Section Enrollment Audit, and at secondary the Student Schedule Report when collected.")
@@ -115,10 +136,11 @@ def main():
     n = 0
     for c in fails: n += 1; A(f"| {n} | {NAME[c['school']]}: {c['name']} — {c['message'][:90]} | Registrar / enrollment officer |")
     n += 1; A(f"| {n} | Send each building its section 5.1 list and its section 5.3 conflicts | Enrollment officer |")
-    if consec: n += 1; A(f"| {n} | Confirm withdrawal status of the {sum(len(v) for v in consec.values())} students absent 20+ consecutive days (section 5.4) | Buildings, then enrollment officer |")
+    if consec: n += 1; A(f"| {n} | For the {sum(len(v) for v in consec.values())} student(s) still absent after 20+ school days (section 5.4): written agreement on file, or exclude from the P223 until attendance resumes | Buildings, then enrollment officer |")
     n += 1; A(f"| {n} | Collect GVA / Fresh Start / CTP; restate ALE in the SAFS ALE application | Enrollment officer |")
     n += 1; A(f"| {n} | Review the EDS file (section 6), upload by {a.due_date}, then tell Claude \"EDS is submitted for {month}\" | Enrollment officer |")
-    A(""); A(f"## Tracking"); A(""); A(f"Tracking sheet: {a.tracking_url}. Rows for every school on `SchoolStatus`; the district row on `DistrictStatus` carries the findings doc link and the completion email timestamp.")
+    A(""); A(f"## Tracking"); A("")
+    A("Test run: nothing was written to the tracking sheet." if a.test else f"Tracking sheet: {a.tracking_url}. Rows for every school on `SchoolStatus`; the district row on `DistrictStatus` carries the findings doc link and the completion email timestamp.")
     md = "\n".join(L); base = D / f"{mon}{yr}_Findings"
     base.with_suffix(".md").write_text(md)
     html = f"<!doctype html><html><head><meta charset='utf-8'><title>{a.title or f'P223 {month} - Findings and Review'}</title><style>{CSS}</style></head><body>{markdown.markdown(md, extensions=['tables','md_in_html'])}</body></html>"
@@ -135,10 +157,12 @@ def main():
         if gl: items.append({"title": "Students on your Enrollment Summary but outside the P223 headcount", "lines": [f"{g['id']} (gr {g['grade']}) — {g['reason']}" for g in gl], "ask": "TK and pre-K are expected. Students marked 'excluded' are Running Start (college-only) or Open Doors students that PowerSchool leaves out of the building headcount on purpose; for them, only confirm the Student Type is right. For any other student, confirm the enrollment and schedule are correct in PowerSchool."})
         if zero: items.append({"title": "Students in headcount with 0.00 FTE", "lines": zero, "ask": "Each of these has no section generating minutes on the count date. Add the schedule or confirm the student should not be enrolled."})
         if tk0: items.append({"title": "TK students with 0.00 FTE", "lines": tk0, "ask": "No TK section generated minutes on the count date."})
-        if consec.get(c): items.append({"title": "Students absent 20+ consecutive school days through the count date", "lines": [f"{x['id']} (gr {x['grade']}) — {x['first']} to {x['last']}, {x['days']} days" for x in consec[c]], "ask": "Confirm each student's status. A student absent 20 consecutive school days is excluded from enrollment (WAC 392-121-108): if withdrawn, make sure the exit date is before the count day; if the student has returned, note the return date."})
+        if consec.get(c): items.append({"title": "Students absent from school for 20+ consecutive school days through the count day", "lines": [consec_abs.line(x) for x in consec[c]], "ask": "These students were still absent on the count day. For each one: if a written agreement with the parent is on file, tell the enrollment officer (the student can be claimed for up to two count dates). If not, the student cannot be claimed until attendance resumes (WAC 392-121-108): mark Exclude from P223, or enter the exit date if the student has withdrawn. If the student was in fact at school, correct the attendance."})
         if sec.get(c): items.append({"title": "Section Enrollment Audit", "lines": [sec[c]], "ask": "Fix in PowerSchool (students not in any class, or course dates that do not match the enrollment date)."})
         fol.append({"school": c, "schoolName": NAME[c], "folderUrl": ("https://drive.google.com/drive/folders/" + layout["folders"][c]) if c in layout.get("folders", {}) else a.run_folder_url, "items": items})
-    (D / "building_followups.json").write_text(json.dumps({"month": month, "countDate": cd, "dueDate": a.due_date, "runDate": a.run_date, "findingsDocUrl": "", "schools": fol}, indent=1))
+    payload = {"month": month, "countDate": cd, "dueDate": a.due_date, "runDate": a.run_date, "findingsDocUrl": "", "schools": fol}
+    if a.test: payload = {"test": True, "note": "TEST RUN: review only, never post this to the notifications webhook", **payload}
+    (D / "building_followups.json").write_text(json.dumps(payload, indent=1))
     print("building_followups.json:", len(fol), "schools,", sum(len(x["items"]) for x in fol), "items")
 
 if __name__ == "__main__":

@@ -171,12 +171,12 @@
 
 #### Report 5: Consecutive Absence Report
 - **URL**: `/admin/reports_engine/report_w_param.html?ac=reports_get_using_ID;repo_ID=PSPRE_ConsecAbsences`
-- **Attendance codes (enrollment officer + CIO, 2026-10-08)**: every code **except the partial-day codes TDY, TDX, LU, LVE, LBR and OTH, and the present code P (Present First Five Days)** — those mark a student who was in the building, and with "ALL CODES" the report listed them as absent. `Param_Att_Codes` is a `<select multiple>`; "ALL CODES" is one option whose value is the comma-joined list of every code id, and each code is its own option (`<id>|<CODE> (<description>)`), so select every option that is not ALL CODES and not on the exclusion list. The form only renders the code list in a **school** context (empty at District Office). Validated live at AES on the October window: the result header read `Code(s): ACT,AES,CUT,EXC,EXDN,EXP,HDE,HMBD,HOS,IHS,ILL,INX,SUS,UNV,UNX,VAC`.
+- **Attendance codes**: every code **except the ten that are not absences from school**. Partial-day codes TDY, TDX, LU, LVE, LBR, OTH and the present code P (enrollment officer + CIO, 2026-10-08); ACT (school activity), IHS (in-house suspension) and HOS (home/hospital) (CIO, 2026-12-09). The state defines an absence as not being on school grounds and not in instruction or an approved activity (WAC 392-401-015), and a home/hospital student is counted by rule (WAC 392-121-108(1)(b)); with any of these in the scan the report lists students who were at school or are claimable. `Param_Att_Codes` is a `<select multiple>`; "ALL CODES" is one option whose value is the comma-joined list of every code id, and each code is its own option (`<id>|<CODE> (<description>)`), so select every option that is not ALL CODES and not on the exclusion list. The form only renders the code list in a **school** context (empty at District Office). Code tables differ by school (HDE is elementary only, NON secondary only, MS at Evergreen, INT at Henderson Bay), so select by exclusion, never from a fixed list. Still in the scan pending the business office: AES, SUS, EXP, HMBD and the school-specific MS, NON, INT.
 - **JS parameters** (after `navigate`, poll until `select[name="Param_Att_Codes"]` exists):
   ```javascript
   // javascript_tool
   (() => {
-    const EXCLUDE = ['TDY', 'TDX', 'LU', 'LVE', 'LBR', 'OTH', 'P'];
+    const EXCLUDE = ['TDY', 'TDX', 'LU', 'LVE', 'LBR', 'OTH', 'P', 'ACT', 'IHS', 'HOS'];
     const sel = document.querySelector('select[name="Param_Att_Codes"]');
     const picked = [];
     [...sel.options].forEach(o => { const code = o.text.trim().split(/\s+/)[0].toUpperCase(); o.selected = !/ALL CODES/i.test(o.text) && !EXCLUDE.includes(code); if (o.selected) picked.push(code); });
@@ -187,17 +187,17 @@
     return JSON.stringify({picked, excluded: EXCLUDE});
   })()
   ```
-  `picked` must list every code except the seven (and never `ALL`). Record the BASELINE before this call.
-- **CRITICAL**: The `daysToScan` field defaults to 3 (not 20) in some school contexts. ALWAYS explicitly set it to 20 via JS. After running, verify the report header says "Occurrences of 20 consecutive absences" not "Occurrences of 3 consecutive absences", and that its `Code(s):` list contains none of TDY, TDX, LU, LVE, LBR, OTH, P. If wrong, re-run with the explicit JS override.
-- **Begin date**: the first day of school (2026-27: 09/02/2026) so the scan covers every school day through the count date.
+  `picked` must list every code except the ten (and never `ALL`). Record the BASELINE before this call.
+- **CRITICAL**: The `daysToScan` field defaults to 3 (not 20) in some school contexts. ALWAYS explicitly set it to 20 via JS. After running, verify the report header says "Occurrences of 20 consecutive absences" not "Occurrences of 3 consecutive absences", and that its `Code(s):` list contains none of TDY, TDX, LU, LVE, LBR, OTH, P, ACT, IHS, HOS. If wrong, re-run with the explicit JS override. `consec_abs.py` re-checks both from the saved page and prints a WARNING for any school that needs a re-run.
+- **Begin date**: the first day of school (2026-27: 09/02/2026), **end date**: the count day. The wide window is deliberate: PowerSchool counts the consecutive class meetings itself, and `consec_abs.py` keeps only the runs still open on the count day. Pull this report after count-day attendance is in (the afternoon of count day or later); a run that is missing count-day attendance looks like a return.
 - **Poll**: the POLL snippet (top of this section) until the "Consecutive Absences" row for this school's code is complete; take its job id
 - **Read + save**: navigate the tab to `/admin/reportqueue/PSPRE_ConsecAbsences.html?ac=report_batch_getresult&report_batch_jobID=<job>`, then
   ```javascript
-  // javascript_tool — student numbers only (never return names); secondary lists one row per section, so dedupe
-  (() => { const t = document.body.innerText.replace(/\s+/g, ' '); const after = t.split('Last Date #')[1] || ''; return JSON.stringify({header: (t.match(/Occurrences of \d+ consecutive absences/) || [''])[0], codes: (t.match(/Code\(s\): ([A-Z,]+)/) || ['', ''])[1], ids: [...new Set(after.match(/\b\d{7}\b/g) || [])]}); })()
+  // javascript_tool — header check only; never return names, and do not collect students here
+  (() => { const t = document.body.innerText.replace(/\s+/g, ' '); const after = t.split('Last Date #')[1] || ''; return JSON.stringify({header: (t.match(/Occurrences of \d+ consecutive absences/) || [''])[0], codes: (t.match(/Code\(s\): ([A-Z,]+)/) || ['', ''])[1], rows: (after.match(/\b\d{7}\b/g) || []).length}); })()
   ```
-  then the page serializer → `<SCHOOL>_ConsecutiveAbsence_<date>` (`.html` locally, Google Doc in Drive). Per listed student, append `{id, grade, first, last, days}` to `_district/consec_abs.json` under the school code (grade/dates from the row text, read by id).
-- **Note (MS/HS)**: Run in two parts at term break (report is by class)
+  then the page serializer → `<SCHOOL>_ConsecutiveAbsence_<date>` (`.html` locally, Google Doc in Drive). The report has one row per class section and per run of absences, and it lists every run in the window, including ones that ended months ago. **Do not turn it into a student list by hand.** In Phase 3 `scripts/consec_abs.py` reads all 17 saved pages plus the secondary Student Schedule reports and writes `_district/consec_abs.json` (see SKILL.md Phase 3 step 1 for the rule and the statuses).
+- **Term changes**: a run cannot span two class sections, so an absence that crosses a semester or quarter change shows as a run that stops at the change. `consec_abs.py` carries those forward as `term_carry` for the building to confirm; no second report pass is needed.
 
 #### Report 6: Student Schedule Report (Secondary Only)
 - **Privilege**: granted to the PSD Enrollment account 2026-10-08 (it was blocked at all 7 secondary schools for September and October). Validated live at GMS the same day: 509 students, 3.8 MB of HTML, ~10 s to render.
@@ -215,7 +215,7 @@
   ```
   Leave "Show Dropped Enrollments in Separate List" and "Bell Schedule" at their defaults. If the `UF-…` names differ on a page, map them by the label in the same table row (Report Title, Max Students per Page, Sort Order, Include Active Enrollments As Of, Color Sections By).
 - **Readiness**: `computer` `wait` 10 s, then poll `location.pathname.includes('studschedmatrix.html') && document.readyState === 'complete'` (≤ 35 s per call). Sanity: `new Set(document.body.innerText.match(/\b\d{7}\b/g)).size` ≈ the school's enrollment.
-- **Save**: page serializer → `<SCHOOL>_StudentSchedule_<date>` (`.html` locally, Google Doc in Drive — a 509-student page converts with all tables).
+- **Save**: page serializer → `<SCHOOL>_StudentSchedule_<date>` (`.html` locally, Google Doc in Drive — a 509-student page converts with all tables). Keep the local `.html` whole even when the Drive copy is uploaded in parts: `consec_abs.py` reads it to tell a student absent from every class from one who misses a single period.
 
 ### Post-Count
 

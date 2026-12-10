@@ -131,7 +131,7 @@ Run all required backup reports for a school on a count date through the **Claud
    - If P223 fails, STOP and report the error. Do not continue to other reports.
    **STEP 2**: Enrollment Summary (all)
    **STEP 3**: Entry/Exit Report — previous month then current month (all)
-   **STEP 4**: Consecutive Absence Report (all) — every code except the partial-day codes TDY, TDX, LU, LVE, LBR, OTH and the present code P; ALWAYS verify daysToScan=20 and the header's code list
+   **STEP 4**: Consecutive Absence Report (all) — every code except the ten that are not absences from school (TDY, TDX, LU, LVE, LBR, OTH, P, ACT, IHS and HOS); ALWAYS verify daysToScan=20 and the header's code list
    **STEP 5**: Class Attendance Audit (all — Period 1 for ES, Periods 1-6 for MS/HS)
    **STEP 6**: Student List Export (all) — downloads to `~/Downloads/student.export.text`, move immediately
    **STEP 7**: Section Enrollment Audit (all)
@@ -301,7 +301,7 @@ uv run <skill-dir>/scripts/validation_report.py --school-data schools.json \
 
 ### `/enrollment run [month]`
 
-(Add `rerun` after the month to re-collect a month already collected — see the `rerun` section below.)
+(Add `rerun` after the month to re-collect a month already collected, and `test` to run without emails, sharing or tracker rows — see the `rerun` and `test` sections below.)
 
 Full monthly workflow with human checkpoints. Orchestrates all steps.
 
@@ -358,7 +358,7 @@ Loop:
   4. Pick next school from REMAINING
   5. Switch to that school in PowerSchool
   6. Run all MISSING reports for that school (skip any already saved from Phase 1)
-  7. After each report, save to staging folder (rendered pages through the page serializer as `.html`). The Consecutive Absence report runs with every attendance code except the partial-day codes TDY, TDX, LU, LVE, LBR, OTH and the present code P (report-checklist.md Report 5); append its listed students to `_district/consec_abs.json` as {id, grade, first, last, days} under the school code; one entry per student even when several sections are listed
+  7. After each report, save to staging folder (rendered pages through the page serializer as `.html`). The Consecutive Absence report runs with every attendance code except the ten that are not absences from school: TDY, TDX, LU, LVE, LBR, OTH, P, ACT, IHS and HOS (report-checklist.md Report 5). Do not pick students out of it by hand; `consec_abs.py` reads every school's saved report in Phase 3
   8. After all reports for this school: upload the school's files to ITS folder from `_district/drive_layout.json` (`.html` reports as Google Docs, PDFs/CSV/TXT as files),
      append its SchoolStatus row, output one-line status:
      ✓ [SCHOOL] — HC: [N], Issues: [none/description] ([completed]/[total] schools done)
@@ -374,13 +374,14 @@ Failed reports/schools are retried in the next pass of the loop.
 
 **Phase 3: Post-Reports** — script-driven; the scripts read the month folder and write everything into `_district/`
 1. Write the inputs the run collected: `_district/summary_hc.json` (`{"AES": 394, …}` from each Enrollment Summary), `_district/section_audit.json` (one line per school with conflicts), `_district/collection_gaps.json` (a list of anything not collected and why)
-2. `uv run <skill-dir>/scripts/district_checks.py --folder <month folder> --date <YYYYMMDD> --month "<Month YYYY>" --rs-cap 1.30 --expected-ale HBHS` → `validation.json` + `schools.json` (integrity, per-school gap-student lists from the Student List export, September-RS-zero / 1.30 cap / HS ≤ 1.00, zero-FTE, expected-ALE, TK-without-FTE, EDS-field completeness) Demo/test accounts listed in `references/known-exclusions.csv` are skipped in the gap lists and the building emails (`--known-exclusions <file>` overrides the path); add a row when a new demo account is created. It also reads `_district/consec_abs.json` (written in Phase 2 from each school's Consecutive Absence result: student number, grade, first/last date, days) and warns per school when a student absent 20+ consecutive school days through the count date is still in the headcount; from October it fails when Running Start students (by Student Type) have no RS FTE override and warns when RS FTE sits on a non-RS student.
+   Then `uv run <skill-dir>/scripts/consec_abs.py --folder <month folder> --date <YYYYMMDD>` → `_district/consec_abs.json`: the 20-day exclusion list, built from every school's saved Consecutive Absence report and, at secondary, the Student Schedule report. **The rule looks back from the count day** (WAC 392-121-108; Handbook, Enrollment Exclusions): a student is listed only when the absence is still running on the count day (a student who came back is claimable again) and covers their scheduled classes (missing one period, arriving late or leaving early is not an absence from school). Entries carry a `status`: `current_all`, `current_most` (all but one class), `current_unverified` (no schedule to compare) and `term_carry` (the run stopped at a term or schedule change, so a return cannot be read yet) are listed; `partial` (attending other classes), `ended_recent` and `ended` are kept in the file but not listed. Read its WARNING lines: a missing report, a scan that was not 20 days, a window that does not end on the count day, or a scan that still included a not-absent code means that school's report must be re-run. A February or March count carries semester-1 absences across the semester change (`TERM2_START` in the script, `--term-start` to override; 2026-27: 2027-02-01).
+2. `uv run <skill-dir>/scripts/district_checks.py --folder <month folder> --date <YYYYMMDD> --month "<Month YYYY>" --rs-cap 1.30 --expected-ale HBHS` → `validation.json` + `schools.json` (integrity, per-school gap-student lists from the Student List export, September-RS-zero / 1.30 cap / HS ≤ 1.00, zero-FTE, expected-ALE, TK-without-FTE, EDS-field completeness) Demo/test accounts listed in `references/known-exclusions.csv` are skipped in the gap lists and the building emails (`--known-exclusions <file>` overrides the path); add a row when a new demo account is created. It also reads `_district/consec_abs.json` and warns per school when a listed student (still absent on the count day) is in the headcount, or when a school's Consecutive Absence report was not collected; from October it fails when Running Start students (by Student Type) have no RS FTE override and warns when RS FTE sits on a non-RS student.
 3. `uv run <skill-dir>/scripts/eds_txt.py --folder … --date … --month … --expected-ale HBHS` → the real EDS upload file `P223_09_<year>_<mm>_27401_<date>_<time>.txt` (elementary from Run A, secondary from Run B; TK 223-225, Open Doors 218-220, Running Start 163-167 (zero in September), and expected-ALE schools' ALE fields filled from the audit; K-12 asserted against the form) + `eds_txt_changes.md` From October the RS fields (163-167) follow PowerSchool's own definition: headcount = students whose Student Type is RunningStart*, RS-only = the college-only types, FTE = the capped RS FTE of those students.
 4. `uv run <skill-dir>/scripts/validation_report.py --school-data _district/schools.json …` → validation report + EDS import JSON (now carries TK and the CTE 7-8 / 9-12 split)
 5. ALE (`/enrollment ale`) and RS (`/enrollment rs`, October–June) reconciliations when their inputs exist; update `DistrictStatus` (ValidationDone, ALEReconDone, RSReconDone)
 6. Present results with human review checklist
-7. **Findings doc + completion email — runs every month, never skipped.** This is how the enrollment officer learns the run is done and what needs fixing; it is not optional and does not wait for a human prompt. The email goes through the n8n `BUS - Enrollment Notifications` workflow (`event: collection_complete`), which owns the recipient list.
-   a. `uv run <skill-dir>/scripts/findings_doc.py --folder … --date … --month … --due-date <Calendar!DueDate> --run-date <today> --run-folder-url <run folder> --tracking-url <sheet> [--correction <md>] [--deltas <md> --original-run-date <date>]` writes `_district/<Month><Year>_Findings.md` + `.html`. It already produces every section below; only add prose the data cannot know. The sections, for reference: summary + status line; district totals table; per-school table (Enrollment Summary HC, P223 HC, gap, FTE, RS, TBIP, zero-FTE, RS flags); **critical findings** with per-student tables (student numbers only, never names); warnings (zero-FTE-in-headcount list, Enrollment Summary vs P223 gaps explained, Section Enrollment Audit findings per school); scope gaps (GVA/Fresh Start/CTP under PAP 5707 are NOT in the district batch — say so every month; RS vs TCC; ALE); collection gaps with the reason (e.g. a report that failed to render); what was collected (file inventory); next-steps table with an owner per row; tracking-sheet state.
+7. **Findings doc + completion email — runs every month, never skipped (a `test` run writes the doc and sends nothing).** This is how the enrollment officer learns the run is done and what needs fixing; it is not optional and does not wait for a human prompt. The email goes through the n8n `BUS - Enrollment Notifications` workflow (`event: collection_complete`), which owns the recipient list.
+   a. `uv run <skill-dir>/scripts/findings_doc.py --folder … --date … --month … --due-date <Calendar!DueDate> --run-date <today> --run-folder-url <run folder> --tracking-url <sheet> [--correction <md>] [--deltas <md> --original-run-date <date>] [--test]` writes `_district/<Month><Year>_Findings.md` + `.html`. It already produces every section below; only add prose the data cannot know. The sections, for reference: summary + status line; district totals table; per-school table (Enrollment Summary HC, P223 HC, gap, FTE, RS, TBIP, zero-FTE, RS flags); **critical findings** with per-student tables (student numbers only, never names); warnings (zero-FTE-in-headcount list, Enrollment Summary vs P223 gaps explained, Section Enrollment Audit findings per school); scope gaps (GVA/Fresh Start/CTP under PAP 5707 are NOT in the district batch — say so every month; RS vs TCC; ALE); collection gaps with the reason (e.g. a report that failed to render); what was collected (file inventory); next-steps table with an owner per row; tracking-sheet state.
    b. Convert to a Google Doc **in the month's Drive folder** (HTML import works; markdown extraction alone does not):
       ```bash
       uv run - <<'EOF'   # md → html (PEP 723: markdown)
@@ -398,6 +399,7 @@ Failed reports/schools are retried in the next pass of the loop.
       Also upload the `.md` itself to the folder. Verify the doc rendered (`gws docs documents get` → headings + table count) before emailing a link to it.
    c. Fire the n8n notifications webhook with `event: collection_complete` — the same endpoint and token step 9 uses. n8n holds the recipient list, sends the email, and writes `FindingsDoc` (col L) + `CompletionEmailSent` (col M) on the month's `DistrictStatus` row. The skill never sends mail itself and never touches columns I/J here.
       ```bash
+      [ -e "<month folder>/_district/TEST_RUN" ] && { echo "TEST RUN: notification not sent"; exit 0; }   # keep this line
       curl -sf -X POST "$ENROLLMENT_NOTIFY_URL" \
         -H "X-Enrollment-Token: $ENROLLMENT_NOTIFY_TOKEN" -H "Content-Type: application/json" \
         -d '{"event":"collection_complete","month":"<Month YYYY>","countDate":"<YYYY-MM-DD>",
@@ -410,9 +412,24 @@ Failed reports/schools are retried in the next pass of the loop.
       Expect `{"success":true,"sheetUpdated":true}`. A 400 names the missing field. `findingsDocUrl` is required for this event; omitting `event` means `eds_submitted` and would mark the count as submitted — never do that here.
    d. Resolve `ENROLLMENT_NOTIFY_URL` in this order: the env var → the login Keychain (`security find-generic-password -a "$USER" -s ENROLLMENT_NOTIFY_URL -w`) → `https://$N8N_HOST/webhook/enrollment-notify` (admin machines, `N8N_HOST` from the Keychain). Resolve the token in this order, in a script that never prints it: the `ENROLLMENT_NOTIFY_TOKEN` env var → the login Keychain (`security find-generic-password -a "$USER" -s ENROLLMENT_NOTIFY_TOKEN -w`; this is how operator machines hold it, see `references/machine-setup.md`) → the live workflow's `Validate Token and Payload` node via the n8n-manager `get_workflow.js` (admin machines only — needs `N8N_API_KEY`). If none resolves or the call fails, say so, leave column M blank, and hand the user the payload — never fake the send and never fall back to `gws gmail`.
    e. Verify `DistrictStatus!L<row>:M<row>` came back populated (URL + ISO timestamp with recipient count). First done live for September 2026 on 2026-09-09.
-   f. **Building follow-ups (every run).** `findings_doc.py` also writes `_district/building_followups.json` (per school: folder link, students outside the P223 headcount with reasons, zero-FTE students, TK without FTE, Section Enrollment Audit conflicts). POST it to the same webhook with `event: building_followups` (add `month`, `countDate`, `totals`, `dueDate`, `runDate`, `findingsDocUrl`): n8n looks each school's contact up on the `Buildings` tab, sends one email per school (reply-to the enrollment officer, CC the internal list), then one summary to the internal list, and stamps `DistrictStatus!N` (`BuildingFollowupsSent`). Schools with no contact on the tab are named in the summary.
+   f. **Building follow-ups (every run except a `test` run — if `_district/TEST_RUN` exists or the file says `"test": true`, do not post it).** `findings_doc.py` also writes `_district/building_followups.json` (per school: folder link, students outside the P223 headcount with reasons, zero-FTE students, TK without FTE, students still absent after 20+ school days, Section Enrollment Audit conflicts). POST it to the same webhook with `event: building_followups` (add `month`, `countDate`, `totals`, `dueDate`, `runDate`, `findingsDocUrl`): n8n looks each school's contact up on the `Buildings` tab, sends one email per school (reply-to the enrollment officer, CC the internal list), then one summary to the internal list, and stamps `DistrictStatus!N` (`BuildingFollowupsSent`). Schools with no contact on the tab are named in the summary.
 8. **STOP — Human reviews, signs, uploads to EDS**
-9. After confirmation: trigger the same webhook with `event: eds_submitted` (or omit `event`) — marks `EDSSubmitted`/`NotificationsSent` (cols I/J) and emails the internal notification list — then update internal spreadsheets (ANNAVG, CNTRL, One Pager)
+9. After confirmation (never for a `test` run): trigger the same webhook with `event: eds_submitted` (or omit `event`) — marks `EDSSubmitted`/`NotificationsSent` (cols I/J) and emails the internal notification list — then update internal spreadsheets (ANNAVG, CNTRL, One Pager)
+
+### `/enrollment run [month] test`
+
+A full collection that tells nobody. Use it to try a change to the process, to rehearse on a new machine, or to look at a month again without a second round of emails. `test` combines with `rerun` (`/enrollment run October rerun test`); report parameters are the month's own count date either way.
+
+A test run differs from a real one in exactly these ways, and in no others:
+
+- **Marker first.** Create the staging folder `~/Enrollment/P223-<Month>-<Year>-test-<YYYYMMDD>/` and `touch <folder>/_district/TEST_RUN` before anything else. Every notification command in this skill checks for that file.
+- **No email, ever.** Do not post `collection_complete`, `building_followups` or `eds_submitted`. `findings_doc.py --test` still writes the findings doc (with a TEST banner) and `building_followups.json` (marked `"test": true`) so the result can be reviewed.
+- **No sharing.** `drive_layout.py --month "<Month YYYY>" --run-date <today> --test` puts the folders under `AUTOMATION BACKUP (P223) / Test Runs (not counts of record) / <Month YYYY> - Test <date>` and shares nothing, even if `--share` is passed. Nothing appears in a building's Drive or in the month's `Run` folders.
+- **No tracker rows.** Write nothing to `SchoolStatus` or `DistrictStatus`. The Phase 2 DONE check uses the staging folder alone.
+- **Findings doc title**: `TEST — P223 <Month> <Year> - Findings and Review (Test <YYYY-MM-DD>)`, in the test run's folder root.
+- **Nothing from a test run goes to EDS.** The P223 is static: a test run of a past month shows today's PowerSchool overrides, not that month's.
+
+End a test run by telling the user where the findings doc and the follow-up file are, and that nothing was sent.
 
 ### `/enrollment run [month] rerun`
 
@@ -446,6 +463,7 @@ All scripts live in this skill's `scripts/` directory. Python via `uv run`, JS v
 
 | Script | Phase | Purpose |
 |--------|-------|---------|
+| `consec_abs.py` | 3 | The 20-day exclusion list: reads every school's Consecutive Absence report (and the secondary Student Schedule reports), keeps students still absent on the count day from their scheduled classes, writes `_district/consec_abs.json` |
 | `fte_calculator.py` | 2 | FTE calculation engine (ES/MS/HS/GVA) |
 | `enrollment_validator.py` | 2 | Data validation suite (9 checks) |
 | `month_comparison.py` | 2 | Month-over-month diff detector |
@@ -522,6 +540,7 @@ gws drive files create --params '{"supportsAllDrives":true,"fields":"id,webViewL
 - **P223 is static** — does not hold historical data. Running for a previous month requires restoring FTE overrides from backup.
 - **Retain reports 4 years** after submission (OSPI audit requirement)
 - **Never auto-submit to EDS** — always generate file + validation report for human review
+- **20-day absence rule** (WAC 392-121-108; Handbook, Enrollment Exclusions; WAC 392-401-015): a student who has missed the 20 school days up to the count day cannot be claimed until attendance resumes. It is a look-back from the count day and an absence from school, not from one class; a written parent agreement (two count dates) and home/hospital instruction are the exceptions. `consec_abs.py` applies it; never rebuild the list by hand from the report
 - **Student List Export**: Always downloads as `~/Downloads/student.export.text` — move and rename immediately after each school
 - **javascript_tool over refs and clicks**: `querySelector`/`getElementById` in `javascript_tool` for all form interactions — `read_page` refs are unreliable and pull whole pages into context
 - **Browser automation runs in the main session only** — subagents cannot access MCP tools

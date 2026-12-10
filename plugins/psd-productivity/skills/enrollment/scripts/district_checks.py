@@ -18,6 +18,7 @@ FTE in September FAILS; combined district+RS FTE <= 1.30 (FAIL, or WARN in Decem
 the high school share <= 1.00; expected-ALE schools must show ALE HC == K-12 HC.
 """
 import argparse, csv, json, re
+import consec_abs
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -52,8 +53,7 @@ def main():
     a = ap.parse_args(); F = Path(a.folder).expanduser(); D = F / "_district"
     kx_path = Path(a.known_exclusions) if a.known_exclusions else Path(__file__).resolve().parent.parent / "references" / "known-exclusions.csv"
     known = {}
-    consec_path = F / "_district" / "consec_abs.json"
-    CONSEC = json.load(open(consec_path)) if consec_path.exists() else {}
+    CONSEC, CONSEC_META = consec_abs.load(F / "_district")  # written by consec_abs.py in Phase 3
     if kx_path.exists():
         for kr in csv.DictReader(open(kx_path, newline="", encoding="utf-8")):
             ksid = (kr.get("student_number") or "").strip()
@@ -135,11 +135,15 @@ def main():
             f"{len(zero)} student(s) in headcount with 0.00 FTE and no Running Start FTE (usually no schedule on the count date)" if zero else "none",
             [f"{r['Student Number']} gr {r['Grade']}" for r in zero])
         # 4b students absent 20+ consecutive school days through the count date but still counted
-        ca = CONSEC.get(c, []); ca_in = [x for x in ca if x["id"] in inc_ids]
-        add("Students with 20+ consecutive absences still in headcount", "PASS" if not ca_in else "WARN",
-            (f"{len(ca_in)} of {len(ca)} student(s) absent 20+ consecutive school days through the count date are still in the P223 headcount; the building confirms whether each should have been withdrawn (20-consecutive-day rule, WAC 392-121-108)" if ca_in
-             else ("none" if not ca else f"{len(ca)} student(s) with 20+ consecutive absences are already outside the headcount")),
-            [f"{x['id']} gr {x['grade']} — {x['first']} to {x['last']}, {x['days']} days" for x in ca_in])
+        # Only students still absent from school on the count day (consec_abs.py): a student who has returned, or who
+        # misses some classes but attends others, does not meet the rule.
+        ca = consec_abs.listed(CONSEC.get(c, [])); ca_in = [x for x in ca if x["id"] in inc_ids]
+        unchecked = c in CONSEC_META.get("missing", [])
+        add("Students with 20+ consecutive absences still in headcount", "PASS" if not ca_in and not unchecked else "WARN",
+            ("no Consecutive Absence report was collected for this school, so the 20-day rule was not checked" if unchecked and not ca_in
+             else f"{len(ca_in)} student(s) absent from school for 20+ consecutive school days through the count day are still in the P223 headcount; unless a written parent agreement is on file (claimable for two count dates), each is excluded until attendance resumes (WAC 392-121-108)" if ca_in
+             else ("none" if not ca else f"{len(ca)} student(s) meeting the 20-day rule are already outside the headcount")),
+            [consec_abs.line(x) for x in ca_in])
         # 5 expected ALE
         ale_rows = [r for r in rd if f(r["Total ALE FTE"]) > 0]
         if c in expected_ale:
