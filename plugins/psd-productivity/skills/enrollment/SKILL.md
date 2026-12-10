@@ -285,6 +285,7 @@ Generate comprehensive validation report + EDS import data for the entire distri
 4. **Human reviews report and uploads to EDS**
 5. After the human confirms EDS submission, trigger the n8n notification workflow (one internal "count submitted" confirmation email to the enrollment notification list; it also marks `EDSSubmitted`/`NotificationsSent` on the `DistrictStatus` tab):
 ```bash
+[ -e "<month folder>/_district/TEST_RUN" ] && { echo "TEST RUN: notification not sent"; exit 0; }   # keep this line
 curl -sf -X POST "$ENROLLMENT_NOTIFY_URL" \
   -H "X-Enrollment-Token: $ENROLLMENT_NOTIFY_TOKEN" \
   -H "Content-Type: application/json" \
@@ -412,9 +413,20 @@ Failed reports/schools are retried in the next pass of the loop.
       Expect `{"success":true,"sheetUpdated":true}`. A 400 names the missing field. `findingsDocUrl` is required for this event; omitting `event` means `eds_submitted` and would mark the count as submitted — never do that here.
    d. Resolve `ENROLLMENT_NOTIFY_URL` in this order: the env var → the login Keychain (`security find-generic-password -a "$USER" -s ENROLLMENT_NOTIFY_URL -w`) → `https://$N8N_HOST/webhook/enrollment-notify` (admin machines, `N8N_HOST` from the Keychain). Resolve the token in this order, in a script that never prints it: the `ENROLLMENT_NOTIFY_TOKEN` env var → the login Keychain (`security find-generic-password -a "$USER" -s ENROLLMENT_NOTIFY_TOKEN -w`; this is how operator machines hold it, see `references/machine-setup.md`) → the live workflow's `Validate Token and Payload` node via the n8n-manager `get_workflow.js` (admin machines only — needs `N8N_API_KEY`). If none resolves or the call fails, say so, leave column M blank, and hand the user the payload — never fake the send and never fall back to `gws gmail`.
    e. Verify `DistrictStatus!L<row>:M<row>` came back populated (URL + ISO timestamp with recipient count). First done live for September 2026 on 2026-09-09.
-   f. **Building follow-ups (every run except a `test` run — if `_district/TEST_RUN` exists or the file says `"test": true`, do not post it).** `findings_doc.py` also writes `_district/building_followups.json` (per school: folder link, students outside the P223 headcount with reasons, zero-FTE students, TK without FTE, students still absent after 20+ school days, Section Enrollment Audit conflicts). POST it to the same webhook with `event: building_followups` (add `month`, `countDate`, `totals`, `dueDate`, `runDate`, `findingsDocUrl`): n8n looks each school's contact up on the `Buildings` tab, sends one email per school (reply-to the enrollment officer, CC the internal list), then one summary to the internal list, and stamps `DistrictStatus!N` (`BuildingFollowupsSent`). Schools with no contact on the tab are named in the summary.
+   f. **Building follow-ups (every run except a `test` run).** `findings_doc.py` also writes `_district/building_followups.json` (per school: folder link, students outside the P223 headcount with reasons, zero-FTE students, TK without FTE, students still absent after 20+ school days, Section Enrollment Audit conflicts). In a test run that file does not exist (the script writes `building_followups.TEST.json` for review instead), so there is nothing to post. Add `event`, `totals` and `findingsDocUrl` to the file's JSON, then:
+      ```bash
+      [ -e "<month folder>/_district/TEST_RUN" ] && { echo "TEST RUN: notification not sent"; exit 0; }   # keep this line
+      [ -e "<month folder>/_district/building_followups.json" ] || { echo "no building_followups.json: nothing sent"; exit 0; }
+      curl -sf -X POST "$ENROLLMENT_NOTIFY_URL" \
+        -H "X-Enrollment-Token: $ENROLLMENT_NOTIFY_TOKEN" -H "Content-Type: application/json" \
+        --data-binary @"<month folder>/_district/building_followups.json"     # with "event":"building_followups" set in the file
+      ```
+      n8n looks each school's contact up on the `Buildings` tab, sends one email per school (reply-to the enrollment officer, CC the internal list), then one summary to the internal list, and stamps `DistrictStatus!N` (`BuildingFollowupsSent`). Schools with no contact on the tab are named in the summary.
 8. **STOP — Human reviews, signs, uploads to EDS**
-9. After confirmation (never for a `test` run): trigger the same webhook with `event: eds_submitted` (or omit `event`) — marks `EDSSubmitted`/`NotificationsSent` (cols I/J) and emails the internal notification list — then update internal spreadsheets (ANNAVG, CNTRL, One Pager)
+9. After confirmation (never for a `test` run): trigger the same webhook with `event: eds_submitted` — marks `EDSSubmitted`/`NotificationsSent` (cols I/J) and emails the internal notification list — then update internal spreadsheets (ANNAVG, CNTRL, One Pager). Every command that posts to the webhook, this one included, starts with the same guard line:
+   ```bash
+   [ -e "<month folder>/_district/TEST_RUN" ] && { echo "TEST RUN: notification not sent"; exit 0; }   # keep this line
+   ```
 
 ### `/enrollment run [month] test`
 
@@ -423,7 +435,7 @@ A full collection that tells nobody. Use it to try a change to the process, to r
 A test run differs from a real one in exactly these ways, and in no others:
 
 - **Marker first.** Create the staging folder `~/Enrollment/P223-<Month>-<Year>-test-<YYYYMMDD>/` and `touch <folder>/_district/TEST_RUN` before anything else. Every notification command in this skill checks for that file.
-- **No email, ever.** Do not post `collection_complete`, `building_followups` or `eds_submitted`. `findings_doc.py --test` still writes the findings doc (with a TEST banner) and `building_followups.json` (marked `"test": true`) so the result can be reviewed.
+- **No email, ever.** Do not post `collection_complete`, `building_followups` or `eds_submitted`; every posting command in this skill begins with a guard that exits when the marker exists. `findings_doc.py --test` still writes the findings doc (with a TEST banner) and writes the follow-ups as `building_followups.TEST.json` for review; it never leaves a `building_followups.json` in a test folder.
 - **No sharing.** `drive_layout.py --month "<Month YYYY>" --run-date <today> --test` puts the folders under `AUTOMATION BACKUP (P223) / Test Runs (not counts of record) / <Month YYYY> - Test <date>` and shares nothing, even if `--share` is passed. Nothing appears in a building's Drive or in the month's `Run` folders.
 - **No tracker rows.** Write nothing to `SchoolStatus` or `DistrictStatus`. The Phase 2 DONE check uses the staging folder alone.
 - **Findings doc title**: `TEST — P223 <Month> <Year> - Findings and Review (Test <YYYY-MM-DD>)`, in the test run's folder root.

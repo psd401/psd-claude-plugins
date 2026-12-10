@@ -140,7 +140,7 @@ def main():
         ca = consec_abs.listed(CONSEC.get(c, [])); ca_in = [x for x in ca if x["id"] in inc_ids]
         unchecked = c in CONSEC_META.get("missing", [])
         add("Students with 20+ consecutive absences still in headcount", "PASS" if not ca_in and not unchecked else "WARN",
-            ("no Consecutive Absence report was collected for this school, so the 20-day rule was not checked" if unchecked and not ca_in
+            ("no usable Consecutive Absence report for this school (missing, or run with the wrong scan settings), so the 20-day rule was not checked" if unchecked and not ca_in
              else f"{len(ca_in)} student(s) absent from school for 20+ consecutive school days through the count day are still in the P223 headcount; unless a written parent agreement is on file (claimable for two count dates), each is excluded until attendance resumes (WAC 392-121-108)" if ca_in
              else ("none" if not ca else f"{len(ca)} student(s) meeting the 20-day rule are already outside the headcount")),
             [consec_abs.line(x) for x in ca_in])

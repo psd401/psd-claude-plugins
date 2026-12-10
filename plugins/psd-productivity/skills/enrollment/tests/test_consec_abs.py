@@ -196,13 +196,31 @@ def test_a_february_count_without_a_known_term_start_stops(tmp_path):
         ca.run(tmp_path, "20280201")
 
 
-def test_wrong_scan_settings_are_reported(tmp_path):
-    write(tmp_path, "AES", "ConsecutiveAbsence", consec_page([], codes="ACT,EXC,HOS,TDY", scan=3, end="11/30/2026"))
-    warnings = " | ".join(ca.run(tmp_path, COUNT)["meta"]["warnings"])
+def test_report_run_with_the_wrong_settings_lists_nobody(tmp_path):
+    write(tmp_path, "AES", "ConsecutiveAbsence", consec_page(
+        [("1000015", "2", "1(A)", "11/25/2026", "11/30/2026", 3)], codes="ACT,EXC,HOS,TDY", scan=3, end="11/30/2026"))
+    result = ca.run(tmp_path, COUNT)
+    warnings = " | ".join(result["meta"]["warnings"])
     assert "scanned for 3 consecutive absences" in warnings
     assert "window ends 2026-11-30" in warnings
     assert "ACT, HOS, TDY" in warnings
     assert "DES: no Consecutive Absence report" in warnings
+    assert result["schools"]["AES"] == [] and "AES" in result["meta"]["missing"] and result["meta"]["listed"] == 0
+
+
+def test_not_absent_code_in_the_scan_warns_but_still_lists(tmp_path):
+    write(tmp_path, "AES", "ConsecutiveAbsence", consec_page(
+        [("1000016", "2", "1(A)", "10/29/2026", "12/01/2026", 20)], codes="ACT,EXC,IHS"))
+    result = ca.run(tmp_path, COUNT)
+    assert by_id(result, "AES")["1000016"]["listed"]
+    assert any("AES: the scan included ACT, IHS" in w for w in result["meta"]["warnings"])
+
+
+def test_open_run_only_in_advisory_is_not_a_twenty_day_absence(tmp_path):
+    write(tmp_path, "KPMS", "ConsecutiveAbsence", consec_page([("1000024", "8", "CA(A)", "10/29/2026", "12/01/2026", 20)]))
+    write(tmp_path, "KPMS", "StudentSchedule", schedule_page({"1000024": [("CA(A)", "S1"), ("1(A)", "S1")]}))
+    entry = by_id(ca.run(tmp_path, COUNT), "KPMS")["1000024"]
+    assert entry["status"] == "partial" and not entry["listed"]
 
 
 def test_command_line_writes_the_file_and_no_names(tmp_path):

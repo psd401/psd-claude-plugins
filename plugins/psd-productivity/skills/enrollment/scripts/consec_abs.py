@@ -271,7 +271,10 @@ def classify(rows, level, count, schedule, term_start, recent_days, has_schedule
             not_open = sorted(numbered - open_exprs)
             entry["classes_not_open"] = not_open
             k, n = len(numbered & open_exprs), len(numbered)
-            if not not_open:
+            if k == 0:
+                # the only open run is in advisory, homeroom or support: every numbered class shows attendance
+                entry.update(status="partial", note=f"no 20-day absence in any of the {n} scheduled classes; the open run is in a period that takes no class attendance")
+            elif not not_open:
                 entry.update(status="current_all", note=f"absent from all {n} scheduled classes" if n > 1 else "absent from the only scheduled class")
             elif len(not_open) == 1:
                 entry.update(status="current_most", note=(
@@ -346,13 +349,20 @@ def run(folder: Path, date: str, term_start=None, recent_days=7) -> dict:
             warnings.append(f"{abbr}: the saved page is not a Consecutive Absence report, so this school was not checked")
             info["found"] = False
             continue
-        if h["scanDays"] != SCAN_DAYS:
-            warnings.append(f"{abbr}: the report scanned for {h['scanDays']} consecutive absences, not {SCAN_DAYS}; re-run it")
-        if h["windowEnd"] and h["windowEnd"] != count.isoformat():
-            warnings.append(f"{abbr}: the report window ends {h['windowEnd']}, not the count day {count.isoformat()}; re-run it")
         bad = sorted(NOT_ABSENT_CODES & set(h["codes"]))
         if bad:
             warnings.append(f"{abbr}: the scan included {', '.join(bad)}, which are not absences from school; re-run it without them")
+        unusable = []
+        if h["scanDays"] != SCAN_DAYS:
+            unusable.append(f"the report scanned for {h['scanDays']} consecutive absences, not {SCAN_DAYS}")
+        if h["windowEnd"] and h["windowEnd"] != count.isoformat():
+            unusable.append(f"the report window ends {h['windowEnd']}, not the count day {count.isoformat()}")
+        if unusable:
+            # a list built from the wrong scan would send buildings the wrong students: treat the school as unchecked
+            warnings.append(f"{abbr}: {' and '.join(unusable)}; re-run it. No student from this school is listed until then")
+            info["found"] = False
+            schools[abbr] = []
+            continue
         sched_all = None
         sched_src = folder / f"{abbr}_StudentSchedule_{date}.html"
         if level != "ES" and sched_src.exists():

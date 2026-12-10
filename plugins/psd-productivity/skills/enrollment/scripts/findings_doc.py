@@ -8,7 +8,8 @@ Usage:
   uv run findings_doc.py --folder ~/Enrollment/P223-September-2026 --date 20260908 --month "September 2026" \
       --due-date 2026-09-22 --run-date 2026-09-09 --run-folder-url <drive url> --tracking-url <sheet url> \
       [--correction correction.md] [--deltas deltas.md --original-run-date 2026-09-09] [--title "..."] [--test]
---test marks the document and the follow-up file as a test run: nothing in it was emailed, shared or tracked.
+--test (or a _district/TEST_RUN marker) marks the document as a test run and writes the follow-ups to
+building_followups.TEST.json instead of building_followups.json, so nothing exists for the notification step to post.
 Reads _district/{validation.json, schools.json, p223_totals.json, eds_txt_changes.md, section_audit.json,
 collection_gaps.json, summary_hc.json}. Writes _district/<Month><Year>_Findings.md and .html.
 """
@@ -161,9 +162,13 @@ def main():
         if sec.get(c): items.append({"title": "Section Enrollment Audit", "lines": [sec[c]], "ask": "Fix in PowerSchool (students not in any class, or course dates that do not match the enrollment date)."})
         fol.append({"school": c, "schoolName": NAME[c], "folderUrl": ("https://drive.google.com/drive/folders/" + layout["folders"][c]) if c in layout.get("folders", {}) else a.run_folder_url, "items": items})
     payload = {"month": month, "countDate": cd, "dueDate": a.due_date, "runDate": a.run_date, "findingsDocUrl": "", "schools": fol}
-    if a.test: payload = {"test": True, "note": "TEST RUN: review only, never post this to the notifications webhook", **payload}
-    (D / "building_followups.json").write_text(json.dumps(payload, indent=1))
-    print("building_followups.json:", len(fol), "schools,", sum(len(x["items"]) for x in fol), "items")
+    # A test run writes a differently named file and removes the real one, so the building_followups step has nothing to post.
+    out = D / ("building_followups.TEST.json" if a.test else "building_followups.json")
+    if a.test:
+        payload = {"test": True, "note": "TEST RUN: review only, never post this to the notifications webhook", **payload}
+        (D / "building_followups.json").unlink(missing_ok=True)
+    out.write_text(json.dumps(payload, indent=1))
+    print(f"{out.name}:", len(fol), "schools,", sum(len(x["items"]) for x in fol), "items")
 
 if __name__ == "__main__":
     main()
