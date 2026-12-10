@@ -382,9 +382,10 @@ def run(folder: Path, date: str, term_start=None, recent_days=7) -> dict:
         for sid, rows in by_student.items():
             sched = (sched_all or {}).get(sid)
             counted = None if in_hc is None else sid in in_hc
-            # Missing from the schedule report means withdrawn only if the audit agrees. A student the audit
-            # still counts should be on it, so their schedule is treated as unread, not as proof of leaving.
-            on_report = bool(sched_all) and not (sched is None and counted)
+            # Missing from the schedule report means withdrawn only when the audit says the student is not
+            # counted. If the audit counts them, or there is no audit to ask, their schedule is treated as
+            # unread, not as proof of leaving.
+            on_report = bool(sched_all) and not (sched is None and counted is not False)
             e = classify(rows, level, count, sched, term_start, recent_days, on_report)
             e["in_headcount"] = counted
             entries.append(e)

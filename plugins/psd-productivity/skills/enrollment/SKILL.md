@@ -434,7 +434,7 @@ A full collection that tells nobody. Use it to try a change to the process, to r
 
 A test run differs from a real one in exactly these ways, and in no others:
 
-- **Marker first.** Create the staging folder `~/Enrollment/P223-<Month>-<Year>-test-<YYYYMMDD>/` and `touch <folder>/_district/TEST_RUN` before anything else. Every notification command in this skill checks for that file.
+- **Marker first.** Before anything else, create the staging folder `~/Enrollment/P223-<Month>-<Year>-test-<YYYYMMDD>/` and its marker in one command, and stop the test run if it fails: `mkdir -p "<folder>/_district" && touch "<folder>/_district/TEST_RUN" && ls "<folder>/_district/TEST_RUN"`. Every notification command in this skill checks for that file, so a marker that was never written protects nothing.
 - **No email, ever.** Do not post `collection_complete`, `building_followups` or `eds_submitted`; every posting command in this skill begins with a guard that exits when the marker exists. `findings_doc.py --test` still writes the findings doc (with a TEST banner) and writes the follow-ups as `building_followups.TEST.json` for review; it never leaves a `building_followups.json` in a test folder.
 - **No sharing.** `drive_layout.py --month "<Month YYYY>" --run-date <today> --test` puts the folders under `AUTOMATION BACKUP (P223) / Test Runs (not counts of record) / <Month YYYY> - Test <date>` and shares nothing, even if `--share` is passed. Nothing appears in a building's Drive or in the month's `Run` folders.
 - **No tracker rows.** Write nothing to `SchoolStatus` or `DistrictStatus`. The Phase 2 DONE check uses the staging folder alone.

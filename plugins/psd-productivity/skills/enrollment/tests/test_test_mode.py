@@ -1,6 +1,7 @@
 """Test mode: a test run must leave nothing for the notification steps to post and must share nothing.
 Every school, student and number below is invented."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -87,3 +88,16 @@ def test_drive_layout_test_run_never_shares(monkeypatch, capsys):
     assert out["test"] is True and "shared" not in out
     assert made[0] == (drive_layout.ROOT, drive_layout.TEST_ROOT)
     assert made[1][1] == "October 2026 - Test 2026-12-10" and len(out["folders"]) == 18
+
+
+def test_documented_marker_command_works_on_a_folder_that_does_not_exist_yet(tmp_path):
+    # The guards in SKILL.md only work if the marker was written. Run the command the skill documents.
+    skill = (SCRIPTS.parent / "SKILL.md").read_text()
+    command = re.search(r"`(mkdir -p \"<folder>/_district\" && touch [^`]+)`", skill)
+    assert command, "SKILL.md no longer documents the marker command"
+    folder = tmp_path / "P223-October-2026-test-20261210"
+    done = subprocess.run(["bash", "-c", command.group(1).replace("<folder>", str(folder))], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    assert (folder / "_district" / "TEST_RUN").exists()
+    guards = re.findall(r'\[ -e "<month folder>/_district/TEST_RUN" \] && \{ echo "TEST RUN: notification not sent"; exit 0; \}', skill)
+    assert len(guards) >= 4, "every command that posts to the notifications webhook must start with the guard"

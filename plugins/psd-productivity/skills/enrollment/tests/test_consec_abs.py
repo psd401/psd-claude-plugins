@@ -140,7 +140,8 @@ def test_run_that_stopped_in_a_class_still_meeting_is_a_return(tmp_path):
     # the period 1 class still meets, so the student came back to it.
     write(tmp_path, "Kopa", "ConsecutiveAbsence", consec_page([
         ("1000057", "6", "1(A)", "09/21/2026", "11/06/2026", 33), ("1000057", "6", "6(A)", "09/21/2026", "11/06/2026", 33),
-        ("1000058", "7", "1(A)", "10/05/2026", "11/06/2026", 24)]))   # no longer on the schedule report: withdrawn
+        ("1000058", "7", "1(A)", "10/05/2026", "11/06/2026", 24)]))   # off the schedule report and not counted: withdrawn
+    (tmp_path / f"Kopa_P223Audit_{COUNT}.csv").write_text("Student Number,Include In Headcount\n1000057,Y\n1000058,N\n")
     write(tmp_path, "Kopa", "StudentSchedule", schedule_page({
         "1000057": [("1(A)", "S1"), ("1(A)", "S2")] + [("6(A)", q) for q in ("Q1", "Q2", "Q3", "Q4")],
         "1000059": full_day(1, 2, 3)}))
@@ -164,6 +165,16 @@ def test_counted_student_missing_from_the_schedule_report_is_not_called_withdraw
     got = by_id(ca.run(tmp_path, COUNT), "PHS")
     assert got["1000031"]["status"] == "current_unverified" and got["1000031"]["listed"]
     assert got["1000032"]["status"] == "term_carry" and "withdrawn" not in got["1000032"]["note"]
+
+
+def test_without_an_audit_a_student_missing_from_the_schedule_report_stays_listed(tmp_path):
+    # No audit file to say whether the student is still counted: unknown is not the same as withdrawn.
+    write(tmp_path, "PHS", "ConsecutiveAbsence", consec_page([
+        ("1000035", "12", "5(A)", "10/29/2026", "12/01/2026", 20), ("1000036", "11", "1(A)", "10/05/2026", "11/10/2026", 26)]))
+    write(tmp_path, "PHS", "StudentSchedule", schedule_page({"1000033": full_day(1, 2, 3), "1000034": full_day(1, 2, 3)}))
+    got = by_id(ca.run(tmp_path, COUNT), "PHS")
+    assert got["1000035"]["status"] == "current_unverified" and got["1000035"]["listed"]
+    assert got["1000036"]["status"] == "term_carry" and got["1000036"]["listed"] and got["1000036"]["in_headcount"] is None
 
 
 def test_student_already_outside_the_headcount_is_not_sent_to_the_building(tmp_path):
