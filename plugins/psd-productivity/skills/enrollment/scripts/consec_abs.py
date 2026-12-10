@@ -235,7 +235,7 @@ def classify(rows, level, count, schedule, term_start, recent_days, has_schedule
         elif back_in_class or not unclear:
             entry.update(note=returned[0], status=returned[1])
         else:
-            why = ("the Student Schedule report was not available" if not has_schedule_report
+            why = ("no schedule could be read for the student" if not has_schedule_report
                    else "that class has since ended or changed (quarter change or new schedule)")
             entry.update(status="term_carry", note=(
                 f"absent {latest['days']} class days through {last:%m/%d/%Y}; {why}, so attendance since then cannot be "
@@ -255,7 +255,7 @@ def classify(rows, level, count, schedule, term_start, recent_days, has_schedule
     elif schedule is None:
         entry.update(status="current_unverified", note=(
             "not on the count-day Student Schedule report, so the other classes were not checked" if has_schedule_report
-            else "the Student Schedule report was not available, so the other classes were not checked"))
+            else "no schedule could be read for the student, so the other classes were not checked"))
     else:
         # Classes that meet on the count day, numbered periods only: advisory, homeroom and support periods
         # take no period attendance. Classes on terms this script cannot date (quarters) are left out, which
@@ -370,8 +370,13 @@ def run(folder: Path, date: str, term_start=None, recent_days=7) -> dict:
         in_hc = headcount_ids(folder / f"{abbr}_P223Audit_{date}.csv")
         entries = []
         for sid, rows in by_student.items():
-            e = classify(rows, level, count, (sched_all or {}).get(sid), term_start, recent_days, bool(sched_all))
-            e["in_headcount"] = None if in_hc is None else sid in in_hc
+            sched = (sched_all or {}).get(sid)
+            counted = None if in_hc is None else sid in in_hc
+            # Missing from the schedule report means withdrawn only if the audit agrees. A student the audit
+            # still counts should be on it, so their schedule is treated as unread, not as proof of leaving.
+            on_report = bool(sched_all) and not (sched is None and counted)
+            e = classify(rows, level, count, sched, term_start, recent_days, on_report)
+            e["in_headcount"] = counted
             entries.append(e)
         schools[abbr] = sorted(entries, key=lambda e: (not e["listed"], e["status"], e["id"]))
     counts = {}

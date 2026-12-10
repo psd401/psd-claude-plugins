@@ -152,7 +152,18 @@ def test_run_that_stopped_in_a_class_still_meeting_is_a_return(tmp_path):
 def test_recent_end_without_a_schedule_report_stays_listed(tmp_path):
     write(tmp_path, "GMS", "ConsecutiveAbsence", consec_page([("1000041", "7", "1(A)", "10/05/2026", "11/06/2026", 24)]))
     entry = by_id(ca.run(tmp_path, COUNT), "GMS")["1000041"]
-    assert entry["status"] == "term_carry" and entry["listed"] and "not available" in entry["note"]
+    assert entry["status"] == "term_carry" and entry["listed"] and "no schedule could be read" in entry["note"]
+
+
+def test_counted_student_missing_from_the_schedule_report_is_not_called_withdrawn(tmp_path):
+    # The audit still counts both students, so their absence from an incomplete schedule report proves nothing.
+    write(tmp_path, "PHS", "ConsecutiveAbsence", consec_page([
+        ("1000031", "12", "5(A)", "10/29/2026", "12/01/2026", 20), ("1000032", "11", "1(A)", "10/05/2026", "11/10/2026", 26)]))
+    write(tmp_path, "PHS", "StudentSchedule", schedule_page({"1000033": full_day(1, 2, 3), "1000034": full_day(1, 2, 3)}))
+    (tmp_path / f"PHS_P223Audit_{COUNT}.csv").write_text("Student Number,Include In Headcount\n1000031,Y\n1000032,Y\n")
+    got = by_id(ca.run(tmp_path, COUNT), "PHS")
+    assert got["1000031"]["status"] == "current_unverified" and got["1000031"]["listed"]
+    assert got["1000032"]["status"] == "term_carry" and "withdrawn" not in got["1000032"]["note"]
 
 
 def test_student_already_outside_the_headcount_is_not_sent_to_the_building(tmp_path):
