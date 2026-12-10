@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.38.0] - 2026-12-10
+
+### Added
+- **`/enrollment` test mode** — `/enrollment run <month> test` runs the full collection without consequences: a `_district/TEST_RUN` marker, no posts to the notifications webhook (every posting command starts with a guard that exits when the marker exists), no sharing (`drive_layout.py --test` builds the folders under "Test Runs (not counts of record)" and never shares, even with `--share`), no tracker rows, a TEST banner on the findings doc, and follow-ups written as `building_followups.TEST.json` so nothing exists to post.
+- **`/enrollment` tests in CI** — 27 pytest cases on invented data (`tests/test_consec_abs.py`, `tests/test_test_mode.py`), run by `psd-ci.yml`.
+
 ### Changed
-- The marketplace owner and the `documenso`, `n8n`, `psd-coding-system` and `psd-productivity` plugin authors are the department, not a person (standard 04 rule 19). Metadata only, no version bump.
+- Versions: **marketplace 2.37.2 → 2.38.0**, **psd-productivity 3.0.2 → 3.1.0** (psd-coding-system unchanged at 3.8.11).
+- **`/enrollment` 20-day absence list follows the rule's look-back from the count day** (WAC 392-121-108). New `scripts/consec_abs.py` builds the list in Phase 3 from every school's saved Consecutive Absence report plus the secondary schools' Student Schedule reports. Only students still absent on the count day from their scheduled classes are listed. Students who returned, students missing only some class periods, and students already outside the headcount stay in the data file but are not sent to buildings. Runs that stop at a term or schedule change are carried for the building to confirm. Validated on the December 2026 reports (13 of 17 schools' Consecutive Absence reports, 6 of 7 schedule reports at the time): students flagged in the headcount dropped from 26 to 11 (#174).
+- **`/enrollment` Consecutive Absence scan** — ACT, IHS and HOS leave the scan, for ten excluded codes in all.
+- **`/enrollment` student numbers are labeled** — every student number the run writes appears as `Student ID: <n>`, under the security standard 04 rule 24 enrollment exception (CIO ruling 2026-12-10). Names are never written.
+- **`/enrollment` findings doc** — section 7 no longer says the Running Start reconciliation runs; it states what the run does and does not check.
+- **Names to roles** (standard 04 rule 19) — the marketplace owner and the `documenso`, `n8n`, `psd-coding-system` and `psd-productivity` plugin authors are the department; staff names in docs and skill references became roles. Metadata and prose only.
+- **CI** — Dependabot bumps to `anthropics/claude-code-action` (1.0.294), `actions/setup-go` (7.1.0) and the `PSD401/.github` reusable workflows (psd-ci, claude-review, openwiki); OpenWiki refreshed.
 
 ## [2.37.2] - 2026-12-01
 
