@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:409e1899aa1d38c6dc033c69fe089831a3756dcb01eded1ea9a13d09b4226597",
+  "claims": [
+    {
+      "id": "claim_77b89d3e8f3c408a8f6835189aea12b2",
+      "statement": "The psd-ci.yml workflow is the only automated PR gate in the repository. It runs on pull_request only and calls the PSD401 org reusable CI with repo-specific install, lint and test commands, so a suite that is not in test-command never gates a PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L38",
+          "version": "repo-lines-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_868194691a7e4cea8da0b301772162ea",
+      "statement": "The CI lint-command runs gofmt -l and go vet in both Go CLI directories, and runs shellcheck --severity=error over every tracked *.sh file via git ls-files.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L24",
+          "version": "repo-lines-v1:sha256:fe852c7f7c6995c97314669ae94fa0a990d906c3a244740799ff8a1905340074:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIwN2RlZWY5Nzk1YjNhOGRhZTY2YzUzMmRjMWI0YzlhZTZlOWZlNTcxYmQzYjc5MjA5NjJlZTI5ZGY3MjlkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNlZjlhNzM0Yjc5ZWU0ZTM5ZGZhM2RiYzBkMDAzMTc0NjA0MDNlNDRhMDEyNDcyN2M0NjZmMzNlNDMyOTI3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU4Y2Q4OGM5MThkZmEyNmVjNGJhNDJhMzRhZTg3ZTIxMGFmYTY2NWM3OGViZjllOWY1NzFiOTBmNDkzZTllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVlNWNkNWE3MzczNmQwNjY3YWE2ZWE0YjU0MzQ2MjI5NzE4NmUwY2YwMzZiNTQyNWI0OTE3ODFmMWUzMGViNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f72f61b0abfd4526bc021d028284ad78",
+      "statement": "The CI test-command runs exactly eight commands in order: go test in the ParentSquare and Class Intercom CLIs, bun test on the psd-atrium directory, bun test ci/, the marketplace and workflow pin scripts, the brand guidelines pytest, and the enrollment pytest over tests/.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L28-L38",
+          "version": "repo-lines-v1:sha256:ec8b5452bc53cf8441c1a8377771b12d60d25abef818398bbe6e322ec53fa0dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYTJhMWQzNDI1M2FhNWU5NzBhNWM2YjNmZWJjZDE5M2ViNzg5ZDVkMzFhMjMyYjFhMzA4NzI4OWE5N2RjOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZTVjZDVhNzM3MzZkMDY2N2FhNmVhNGI1NDM0NjIyOTcxODZlMGNmMDM2YjU0MjViNDkxNzgxZjFlMzBlYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7818e5b4f152488faf4216cc07abcfa5",
+      "statement": "plugins/collab/test is deliberately excluded from CI and from this repository: the workflow says it needs the claude-code/testing runtime and is owned upstream, its test files import that runtime, and no package.json exists under plugins/collab to run them.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L25-L27",
+          "version": "repo-lines-v1:sha256:f5e5cd5a73736d0667aa6ea4b543462297186e0cf036b5425b491781f1e30eb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzYzk3MmVhYTFiOWIzMmNjNGI0YzUyMGEwYzY5ODY3NzFlMjAyMWI5Mjk3Zjk1MGQ0ODk2OGM4YWVhM2QyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQwZGU3YjZjNmMwN2Q0NmQxNGE2Y2EyNmIxMmU3NGM1NjAyZGU0NDU1M2IxNTg0ODZlOTUwYTAzNzFjMTE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E1NTIyMzVlZTVhNGExMGQ4ODRkNDg2NDc0NTc3YTkwOTE5YmVhZDgzYTg2YzI0ZmUxYWM5NTYyNzFjOWI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZjZDhjMjMwMzYwYTAwZmIzYTdjMDE4OGI4MTJjZWFmNzFkMTg3YTNhYTc3YmZlMjhkMzExNTMyZTEzYmJiZCJ9"
+        },
+        {
+          "resource": "repo://plugins/collab/test/poll.test.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:2590b8f0bc7e4de85297c8441a9a1855f11808adce50d5803c640b00dcaa69fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAwM2ViM2ZjMmIzOWQ1M2FlYjg2ODc1ZWM5YjRmMTc3MjU2Njg2ZWI5MGE2M2E5MWI5OTlmZWU4OTRjNjdlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiMzQzNGY1YmIzODBjZTFhY2UxOWU5ZTdiYTlkZjkyMTc3ODcwZTI4NzkyOTc2ZTNmYTIyMjNhNDcxYWU0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMyZjU2NzJiMTFkNGZjZjc3NTdjOGI1Y2YwMTE5OTY4YTBlZjc0NWY0MDI1MjEzMmQ3M2ZmODc5OWNmMTBiMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e05ba2124bba439988071a3c164bc04b",
+      "statement": "Each vendored Go CLI (ParentSquare and Class Intercom) has 16 _test.go files under internal/, and the tests cover Cobra usage-error exit codes, verify-mode short-circuiting of mutating HTTP verbs, rejection of untrusted TLS certificates, MCP read-only SQL and flag-like argument validation, and store schema refusal and migrations.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/root_test.go#L16-L17",
+          "version": "repo-lines-v1:sha256:19194ea9ac232f09ed6ea1cc56ea13d2c61854fd07b1e7c79353e5778bc188fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcxMzUzZTliMzQ4YTllNjFhODU4YTY4ODk3YWY2NTQwYzdiOWQ5NjViNjU5NTUwNzYzZTU3YTZmZWU3OWU4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZhYzMxZGZhMjE0NjcwMTg0Yzk4MDNlMWJiZmY0ZjI3YzJhOTI0ZjA1MTYwNjczM2FjYTljZmE3YWQ2YmRhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI1MDRjMTk4MjZlMGUzYTIzMzAxOGVjMzA0NjNmMDEwYmY5OWI2ZjZlNDdkOGZkMzNmNDExNDYwZWRiMmExNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmMwZDBlMDFlODYwZWZmYTU2NzQzZjllMDQ1NWEzOTYxYzE5ZmM1YzVmZmVhZDBhNWQ4MWJhYjhiYjg2NDI1YiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/client/client_verify_short_circuit_test.go#L58-L60",
+          "version": "repo-lines-v1:sha256:8201e9694e7f8864736d6a2973b3f760b552bd4a0ed6b51b14ca61905e3f909b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQxOGI4NTIzYWY0NWY5MWNiNzgwODdmOTZiYjYxYzg5ZWI5NTZkZDY5OGU4MjdhOTU5Y2JmMzJmYWI0ZTlmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThkYjQ3MDg0YWMxN2NlYjJiMjdkNTg2NTU4MzE3MzA4NGI1ZTdjNzNjYTQ5OGM5ZjExNTgwYzc3ODc5YTlhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJmOTZiZGUyMTY0MjY4YmFjNzM4ODM3MTcxZjZiYzk0N2FjMDFiN2U1YmI0ZWIxNTZjNGVkYzUwZWM5NTczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZhOWIyNzQwNmZhZTdlZTA0YmJjZDM0ZGJlMzEzZjY4MTBkNTg1MjgwZjdmZmUyMzQwM2ZkZTc3ZTlkNTJmYiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/client/tls_verify_test.go#L19-L20",
+          "version": "repo-lines-v1:sha256:d13d5dfacc5ba9ddf92ac68ef4d1985bb5067ec65da1b3d8aa1476c2b57bc49b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY5MDY0YWI2YjQxNzVkNDM0Yjc0MGI0NzdlZjJmNmM4NjYxOTRjOWUwZDM0NDgxNjhlZjA4NGUyNGUwOGNiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc2YTk5ZmYxYmJhMTliM2E2MmZkZmI0N2M4ZGUwZWQ3OGYxYTZhYmY3NTkzNTNhZTY4NDIyODdkMGZjZjdhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzMwNjdlMTVhNmU2MTNmZDBkZTkyZGVjZjQ0Yzc3YWI1ZWM1NzI3ODI4MWVjNGZlZWYwZWVjYjNlN2QxMTIyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJlMjM3OGQ1OWIyZTkzMDIyNjZjYzBlMWE1NTY2YmFkZjY4MTU1NTAxM2FmMWUxM2JmZjQzMjU2YTlhYmNjNiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/mcp/cobratree/shellout_test.go#L107-L108",
+          "version": "repo-lines-v1:sha256:e1fecfbb749b56b11d9e9407f5dfe6a2bb2243656b7e76f84a7c3665cbac2c35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY1YjY0NDQ5NGM2Y2Y4ZTdiYjVjNzdhY2Q0NzE2ZmQ4ZGIzZWExMjVlNDRmNmQ1YjcxOWRhZWI1M2JjZTVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM1YmFmMzFjM2UwOGFiZGI5OWQ0NzZmNjcyZTc1MDUzNWMwNjYzYTU2ZTM5NDQ4OGNiZDgzYzQ4NzVkNDFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiNDg4MWMwOWFiZmM0YjYwNDU4M2QxZDNiMDIwODAyNWYxOTY4ZGM5MjA2MjY5ZGUwZjk4NDU4NzFlY2VkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI5YWM3YzZkMmE0MmU2Y2VhNjliYjBmMzljOTYyYTkzMjI3ZGM5ODkxYWViN2RiZjY3NWM2M2YzNmY3NzZhNSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/mcp/tools_test.go#L20-L21",
+          "version": "repo-lines-v1:sha256:0f58773e0686fac80e0c5aae7e9c45d3488ca1930c2512d0b43cda9c95e9ac3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAzMTlhNThhYzBjNzQxMzI1N2IxODJjYWM2MDE2YzdlMGM4MmViNThlODM3NThlOGViNWMyYzhjY2ZhZjg3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJkNWE4Y2QzYzFmMzgzNmNmYWUzZTUzOTQ1Y2I0NWQ0ZmE3NTI0OTZkMzUyYjUxYjJlODkzNjgzNTg4MThhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQzNTc0MDlkZjc4N2I3NjAzNDJlNWNiNTA0ZDZlZDdlYzVmNjdkY2NhZTg2MjMzM2M4MTZhNTRlNzA4NjVjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU0MGIwNjdjOGM3YjE2ODcxM2EyODhkNzY3ZGYzN2IxZmJmNjNiZmNjM2VhZDlmYWNlNDk5YjQ0Y2JiODQ2YyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/store/schema_version_test.go#L156-L157",
+          "version": "repo-lines-v1:sha256:af24f3b4bf16f0ceab40cbb53ea16be8807f7c52535f143a51a2a38ae9a333df:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ0OTE5YmFhNjYwZGM2OTMxOTUxYzZhYTg2MWJhNGQ0NWEwN2MzNTNhOWE4NjA2ZGE4MGY5Yzc3ZWFlMDAyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ2ZTcwMjFhMWY0MTBhM2I4MGE0MGU0ZTUyNDE5MjA3NjhhMTQzYTc1OThkZWUwZjJkN2I2ZTc2NzlhOTQ0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA4YzNhNTFiZjg2YWMwOTVhMDY5YTYxNGNiNzM0ODJmOGZhMWE3MWZkYzIyNTNkNzhmNzlkZWE2MmVlMzM2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUxODEwZjA3MWU1MTQ4MmUwNGI3N2NiYjRhNjQ4OTM3YTUzMTY0ODI5YThmMWRiZGZkMGM5MDBhNGY4NjE5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a6567c433134f47aa5a6e4103ea55cc",
+      "statement": "No Go test in either CLI exercises draft creation. The draft-only create-draft behavior is implemented in class-intercom create_draft.go and parentsquare post_create_draft.go, and no _test.go file in either CLI refers to drafts, so that safety rule is verified only by reading the code.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/internal/cli/create_draft.go#L1-L20",
+          "version": "repo-lines-v1:sha256:ca569c2337856cbde0cbf0d8e2d9f9aa3795543371304f82c6dcee2a56d7869d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZGY0OTg2MWQ1NmI2YzA1NGM1OGJkMjZiYzVhMzRkZDEzMGZlMWU0MzQxMTI5MTEzYzJhM2Y2YWZjNDE3MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NDg0ZGIwNzE2OTc4OGNlM2UwNzVjMGVhOGM5ZDVmMDI0OTdlMzQxN2Y0OWFmMWI0NmU1MjNkYWE3MzA1MDQifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/post_create_draft.go#L1-L20",
+          "version": "repo-lines-v1:sha256:d10d7195ff177f403ca2d0ad2ea9df0bfbfebc29785a7cf0ac7478253dbba3e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZGY0OTg2MWQ1NmI2YzA1NGM1OGJkMjZiYzVhMzRkZDEzMGZlMWU0MzQxMTI5MTEzYzJhM2Y2YWZjNDE3MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxZDAxY2JkZWNkNzkxOWI2ZDlmMDNjZmE5NDk1OWQ0MWYwMWUyYWI4M2ZmNzE5YTFiNjllOWE2OGMyNGM4YzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef3dce5de30f4e829ea6efb7c547d8e9",
+      "statement": "The psd-atrium bun test (common.test.js) covers the pure helpers in common.js that would otherwise fail server-side with a confusing error: the WAF-inert base64 body encoding with no literal script or style markup, the no-op for metadata-only creates, the base64url digest, magic-byte content-type detection, presigned PUT headers, argument and grant parsers, and the idempotency key.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js#L1-L60",
+          "version": "repo-lines-v1:sha256:de393881888a87b8300276f6cc097f9cf888acd53cb83c05bcfc21a3f0c9692a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTU0ZjA4YTlhYzY0NTcyY2JkNDEyNjk5NGQ2OWZmZDc2YjBhNjc0YTdiOTIwY2M3Mjc0ZGI0ZGIzNGEzMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5427f8c5d58415a974acb0b0a4e543d",
+      "statement": "The pin-check unit tests in ci/ assert both the rule and the repository's current state: the marketplace test asserts that this repo's marketplace.json passes, and the workflow test asserts that every .github/workflows file passes, so bun test ci/ fails on a new unpinned reference even before the pin scripts run as their own steps.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-marketplace-pins.test.js#L51-L58",
+          "version": "repo-lines-v1:sha256:4ff25367bb8ab4192b8b617145187d79a5c40b02b0bbcbd200245cfe2d74477e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIzNmNiMmQzYjQ0Y2I0YTNkZDFiZjYzMjlhNjI0MzdkMjY5OWYwYmRlZDYwMzNjNTFkM2RiN2EzZWQyMWZmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        },
+        {
+          "resource": "repo://ci/check-workflow-pins.test.js#L44-L50",
+          "version": "repo-lines-v1:sha256:bb7dc430eeca444c979b639779e7aa76f7f7becfaf6d8b208e2cbcf544e464d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlMzJjYjk0MGJlNjBmNGNjMjI5M2YzYTM3ZGE4M2Y1OTY3OGM5OGU3MWRiNDUwNTRkZTg4YzliNDVlOGEyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU3NGRlNzk5Yjk4YzViMWMzYmI2Nzg0MjI4MTliMjkxYzU2NDc3YmFhYTBiYjgzY2ZjNTQ2YjI2YTYwNGMzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8aaca94769aa4ad387e75b1240b929bf",
+      "statement": "The marketplace pin script fails with exit code 1, naming each entry, when a github, url or git-subdir third-party source lacks a full 40-character lowercase sha; relative ./ sources are exempt.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-marketplace-pins.js#L1-L40",
+          "version": "repo-lines-v1:sha256:fe1cf55c969e55c7d13a5690c36e589505ade1414a942a6065324463bdffc24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e57748ca37d4cba954cca28ea92f1b8",
+      "statement": "The workflow pin script fails with exit code 1, naming file and line, when any GitHub Actions uses: ref is not a full 40-character commit SHA or when a docker:// image lacks an @sha256: digest. Local ./ refs are exempt, and commented uses: lines are ignored.",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-workflow-pins.js#L1-L50",
+          "version": "repo-lines-v1:sha256:ad3529528adbf8d49c0ae683078442709da66a6593b297fb577c15ec3f634dc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7328002477154642b709a9f1d5eef073",
+      "statement": "The brand guidelines pytest (test_brand.py) imports brand.py from its own directory and checks the color table, logo path selection and existence, typography entries, and the application config lookup. It also checks that validate_prompt blocks requests to generate PSD, district or school logos and emblems while allowing ordinary text such as district names and the phrase design decisions.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-brand-guidelines/test_brand.py#L1-L161",
+          "version": "repo-lines-v1:sha256:a37c2a79e453e991318a02fb6e1f94806b01741362928afca628002f7023301c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjgyY2JkYjRjOGIwNzUxOGJmNDg2YzU4OTkwZmMzOTE3ODNhYTIwYTkxNmJmYjI3YWQyMTFlYjFkNWMzNjQyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzNzNiZjBkNDU2YTBiNjA2NjJiMmE2MTBhM2VmYzA4ZWJkZmJlZjA2MzllNjU2ZTVjNTdkZDFjMzZiYjY2YjQxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc9935c57d4941f88ab6c03ac1d2612b",
+      "statement": "The enrollment pytest suite contains 27 cases in two files, test_consec_abs.py (22) and test_test_mode.py (5), and runs in CI on invented data. It is the only Python test suite that CI runs for the enrollment skill.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L38-L38",
+          "version": "repo-lines-v1:sha256:de1cb8f9b063dfe063930eac3f149c7d8dc13bea5c7366a4fad128a3613271aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxY2I4ZjliMDYzZGZlMDYzOTMwZWFjM2YxNDljN2Q4ZGMxM2JlYTVjNzM2NmE0ZmFkMTI4YTM2MTMyNzFhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxY2I4ZjliMDYzZGZlMDYzOTMwZWFjM2YxNDljN2Q4ZGMxM2JlYTVjNzM2NmE0ZmFkMTI4YTM2MTMyNzFhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlkNzczNjExY2E1N2I0OThhYWQyNTkxNTFlODhjZjA2MTY3YjJmNTcxOTBlMjRmYTkyZTY4Njc3NzRjZjgxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py#L1-L12",
+          "version": "repo-lines-v1:sha256:c4696b5f13d0a11fe812501ccc9e482570f2ce5d835f08b44289cf5d9134251f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0N2NkM2ZlMjVlMTY1ZWJhOWUzYTNhNDY3NWNiNGFkYWY4MTFiNGNiNDczYTcxN2Q1OWEyOTc1YjJhYWJjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYjFlMWNlMTRkZmYwZjZlN2I5NGI0NTA5NTUxNzM0MjMyZWY0NTZlNjlhNTJmZDQ5ZGQzYjU3YjJmNTU0YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZTAxMDVhOTFhY2RjMGUyZGE4YjQwODEyODlmMmI4ZmFlOWFjMGY3YjdhZmE2MzExZWIzZGI0OTI2ZDIxMDMifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L1-L11",
+          "version": "repo-lines-v1:sha256:c047918d2e897e19a6ab62bd22a356cd7b6887416563f51634bfbba1c81ad39b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3M2Q3MThjODUwZWM1NDc2NjM2YjE4NjdkZmVkNWFlMjg4ZjFiYmVhN2UzZDIwMTQ3MzBkMDUyYzQ5Yjc5MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNGYyZWY4Yjk4MTNlNzU1NjQ1MjllOWU0ZWM1Mjk0YWU4MzUxOTdiY2E4ZTMwMGI3MTIzYmUzZmNjMTdhZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOWIxYmNhMWZhYjQ5N2MyNWM2YzRkYWQ4ZDFkMmM3MTgxZTdhMDM0MzUxMGE3MmQzZTBkMDI2ZTRhZTJjMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fb826a8408a4b4e925c7eeb6527a066",
+      "statement": "test_consec_abs.py tests the 20-day absence list rules in consec_abs.py: students who returned are dropped, students who missed only some classes are partial and not listed, students without a readable schedule stay listed but unverified, a counted student missing from an incomplete schedule is not called withdrawn, and the command-line run writes consec_abs.json without student names.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py#L1-L259",
+          "version": "repo-lines-v1:sha256:73e26872c1b3325d576321d22962e24ba5c2e6e53229ff98d9b80023a1e90119:eyJzZWxlY3RlZExpbmVDb3VudCI6MjU5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyNDdjZDNmZTI1ZTE2NWViYTllM2EzYTQ2NzVjYjRhZGFmODExYjRjYjQ3M2E3MTdkNTlhMjk3NWIyYWFiY2FlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2ODZhNDk2ZDAzZGI2NjI5NzlkNWM5MjFlMjY5ZDUxY2E4ZDZjODgzYWM5MjY1YTFiYmJkYzNkZjczODcwMWM3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_067690adc3974e3da3a5b772ab7e5e25",
+      "statement": "test_test_mode.py enforces test mode in the enrollment skill: a --test run or a TEST_RUN marker file writes building_followups.TEST.json instead of the real follow-up file, marks the findings document as a test, and leaves the tracking sheet alone; drive_layout's test run never shares Drive folders; and the test parses SKILL.md to confirm that the documented marker command creates TEST_RUN and that at least four notification-posting commands start with the guard.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L1-L105",
+          "version": "repo-lines-v1:sha256:d3320259e6402a6bd43af5365d51b4ccc1eb74bac78d204b2b51bb3a950aaa65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNzNkNzE4Yzg1MGVjNTQ3NjYzNmIxODY3ZGZlZDVhZTI4OGYxYmJlYTdlM2QyMDE0NzMwZDA1MmM0OWI3OTEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3OTNlMjU2ZTZmODVlYmY3YTJiNDVmZTVjY2FiOWE0ODRlMWI5MmEyMWFiOTNlNDFlYzc0OWU0MDQ5NDBmMWJiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e600feaeb3541a391449b3419259d9b",
+      "statement": "Only consec_abs.py, findings_doc.py and drive_layout.py are imported by an enrollment test. The other enrollment scripts under scripts/ have no automated behavior test, so their only proof is a syntax check.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py#L9-L12",
+          "version": "repo-lines-v1:sha256:e4c86591bd74e47436008b6fe70edcb42a1a9b1e884bb5fa73d8b85f780ba9a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRiMWUxY2UxNGRmZjBmNmU3Yjk0YjQ1MDk1NTE3MzQyMzJlZjQ1NmU2OWE1MmZkNDlkZDNiNTdiMmY1NTRhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWRhYjQ2Nzk3NjE0Y2M5NmM0YWM4YTEwMDBmOWY0MjdhOWExMGMwOWJmN2U0N2NlOTJiYjM0MWJiN2YyZjU0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNlMDEwNWE5MWFjZGMwZTJkYThiNDA4MTI4OWYyYjhmYWU5YWMwZjdiN2FmYTYzMTFlYjNkYjQ5MjZkMjEwMyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L8-L11",
+          "version": "repo-lines-v1:sha256:b4dbfbc5eea9bfee6b131164a1597561d82f10f01ff4f4a27682a4a4474ea5c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM0ZjJlZjhiOTgxM2U3NTU2NDUyOWU5ZTRlYzUyOTRhZTgzNTE5N2JjYThlMzAwYjcxMjNiZTNmY2MxN2FmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzRiYjE5MGNiMDQ4OWVmMDAzZDZjZWE5NmRmZGQ1OWMwZjg3ZmQyNDhhNWMwM2QxZDYwMDNmMTVjYzRiNTg2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ5YjFiY2ExZmFiNDk3YzI1YzZjNGRhZDhkMWQyYzcxODFlN2EwMzQzNTEwYTcyZDNlMGQwMjZlNGFlMmMzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a510aa6f201d4d59b31f7c0fe442fcdf",
+      "statement": "plugins/psd-productivity/scripts/test_pipeline.js is an offline Bun harness with four suites (manifest, documenso, n8n, snapshot) for the pdf-builder, Documenso and n8n pipeline. It makes no live API calls, and psd-ci.yml does not run it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L28-L38",
+          "version": "repo-lines-v1:sha256:ec8b5452bc53cf8441c1a8377771b12d60d25abef818398bbe6e322ec53fa0dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYTJhMWQzNDI1M2FhNWU5NzBhNWM2YjNmZWJjZDE5M2ViNzg5ZDVkMzFhMjMyYjFhMzA4NzI4OWE5N2RjOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZTVjZDVhNzM3MzZkMDY2N2FhNmVhNGI1NDM0NjIyOTcxODZlMGNmMDM2YjU0MjViNDkxNzgxZjFlMzBlYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/test_pipeline.js#L1-L25",
+          "version": "repo-lines-v1:sha256:6689bd6b0af9be4b64e4aa42ff2c73ea63ccb81172826cda08c57239e4da586b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTIzM2U4Y2MzNjVjMTcwNDYzYmRkN2EwM2NhZDQ0ODMzMmM5NzE3N2JmNTAxM2I0NjRjMmRjODk5YjE1NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiOGE1MzcyM2JmNThmNzNlZDc3NDMyMmE2ZGE1ZjVkMWNjNThjM2MzYjhkYzlmYzNhNDQ4NGZjMThjNGFiZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a678615f18c406ab6a909e0e9a42503",
+      "statement": "No CI suite covers browser-driven enrollment steps, the productivity-plugin helper scripts, or the cloud routines; the test-command contains no step for them.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L28-L38",
+          "version": "repo-lines-v1:sha256:ec8b5452bc53cf8441c1a8377771b12d60d25abef818398bbe6e322ec53fa0dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYTJhMWQzNDI1M2FhNWU5NzBhNWM2YjNmZWJjZDE5M2ViNzg5ZDVkMzFhMjMyYjFhMzA4NzI4OWE5N2RjOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZTVjZDVhNzM3MzZkMDY2N2FhNmVhNGI1NDM0NjIyOTcxODZlMGNmMDM2YjU0MjViNDkxNzgxZjFlMzBlYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d74e6594d4d4a0ba2e030d06c578536",
+      "statement": "CI does not run golangci-lint, claude plugin validate, or go test -race. The CLIs' Makefile lint target runs golangci-lint, but psd-ci.yml runs only gofmt, go vet and go test.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L38",
+          "version": "repo-lines-v1:sha256:bb235368ee6406bfd56209fd59d9889b88439aabab5c9379f0f5929fd484703b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDdkZWVmOTc5NWIzYThkYWU2NmM1MzJkYzFiNGM5YWU2ZTlmZTU3MWJkM2I3OTIwOTYyZWUyOWRmNzI5ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1OGNkODhjOTE4ZGZhMjZlYzRiYTQyYTM0YWU4N2UyMTBhZmE2NjVjNzhlYmY5ZTlmNTcxYjkwZjQ5M2U5ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/Makefile#L1-L8",
+          "version": "repo-lines-v1:sha256:ab84a09b5b5d5c4148acbed65661221b41aca462b8ecf4d6cc468e4c06311df8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMxYWIyNDQ0MDQyNDI1ZTQ3NTRmZjYwOWU2NjNjMzRiMjkxOTUwYWNhYmEyODUzYmNkM2ZiYmYxZGU1YjA0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGJlZWQ0Y2NmM2JiNTA1MGQwMTA5NTMyN2ZlZjI3NzhiMDQxNjhhNGE0MTQ0YzRlNTA2MjY1YTYyMGQzYmEwZSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:02:02.378Z"
+  }
+}

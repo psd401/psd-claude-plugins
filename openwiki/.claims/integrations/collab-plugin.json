@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9590954e52db0a77cac7120b7c5469c83b6536a078580091fc50d244c34cf953",
+  "pageVersion": "sha256:a3c452ad029639726ab5304a70b8d4867085d62b42cd78e30f326194291c4a45",
   "claims": [
     {
       "id": "claim_c2980d7e075843f89a231f7c619685b2",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
         },
         {
           "resource": "repo://plugins/collab/.publish-source",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:e6d627bb929dde2c0137ce0847fb252d9a0e359eacedfc28bb3caaac98872358"
+          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
         },
         {
           "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
@@ -336,7 +336,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+          "version": "repo-file-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa"
         },
         {
           "resource": "repo://plugins/collab/test/hooks.test.ts",
@@ -361,6 +361,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:01:48.114Z"
+    "at": "2026-12-14T08:02:02.378Z"
   }
 }

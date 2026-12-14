@@ -46,7 +46,7 @@ sources:
     resource: repo://routines/triage/README.md
   - id: openwiki-source-32330ae1224a709c78cfd89e
     resource: repo://routines/triage/routine-prompt.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 ---
 
 # Cloud routines
@@ -113,6 +113,7 @@ Reads the software-development workspace. Do **not** combine `workspace_id` with
 Ordering matters for idempotency. The GitHub issue is created before the marker note. If a ticket fails after the issue exists but before the marker is posted, the prompt's rule "no marker for errored tickets" causes the next fire to re-file it, so a second issue can be created. The prompt has no step that searches GitHub for an existing issue first.
 
 ### lfg
+<!-- openwiki: broken internal link [../workflows/plan-lfg-evolve.md#lfg-phases] heading anchor "lfg-phases" does not exist in "../workflows/plan-lfg-evolve.md". Fix the href or restore the target, then delete this comment. -->
 Runs `/lfg` phases 3–7 headlessly ([the interactive skill](../workflows/plan-lfg-evolve.md#lfg-phases)). Selection is FIFO across the three repos: it lists open `lfg-ready` issues, drops any carrying `lfg-skip`, `lfg-in-progress` or `lfg-blocked`, and takes the oldest. The claim step removes `lfg-ready` and adds `lfg-in-progress` and posts a comment. Work happens in a branch cut from the PR base (`dev` if it exists, otherwise the default branch). The implementation contract is in the skill, not the prompt: the prompt's numbered steps run 1–5, then 11–14. Steps 6–10 are referenced only by name and are carried by the skill's phases. Phase 8 (watch-until-clean) is deliberately not run here, so a six-hour fire never blocks; pr-fix takes over. Escalation is `lfg-blocked` plus a comment, never a deferral. Learnings are captured at Step 13 and are non-blocking.
 
 Selection does not exclude `lfg-pr-open`. The claim step removes only `lfg-ready`, so a human who re-adds `lfg-ready` to an issue that already has an open PR re-queues it.

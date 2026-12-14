@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4c616bd6ca1d034eafeb6b0f4d93b93e805ef92bb1ae2a395f1bb37187c45391",
+  "pageVersion": "sha256:f1c2c04f73ee5fd343d7efc9ce57fd542827e342a7c2484c8038210b1fd34a8c",
   "claims": [
     {
       "id": "claim_c171311f95cc46afaed5aae2e829849e",
-      "statement": "The psd-productivity plugin is at version 3.0.2 and ships 33 skills plus one agent, enrollment-validator, with no dependency on psd-coding-system.",
+      "statement": "The psd-productivity plugin is at version 3.1.0 and ships 33 skills plus one agent, enrollment-validator, with no dependency on psd-coding-system.",
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:d9a4b4441a55a4ac46e5c9189a0457f87ddadd52e002c34c8ac7e0a7a0d1d601"
+          "version": "repo-file-v1:sha256:d085f88e50850e2485a5b7a4cde62b7b268ea65ea1cf517507f894b930887e81"
         },
         {
           "resource": "repo://plugins/psd-productivity/README.md",
-          "version": "repo-file-v1:sha256:e60ec6952de155e3c5a80db5531ef108e270d6f38194102a00965b75399c7d09"
+          "version": "repo-file-v1:sha256:db2e9448ae8ab0b046bf191b765440cda8b1281afc9b2b34a2264323942cd001"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md",
-          "version": "repo-file-v1:sha256:58a956e50a1e19ba7b9a461de3e3c905b2da6b2f49eb0251c92c27b74fe8e4a2"
+          "version": "repo-file-v1:sha256:b622304436e6b77f8acd1758ffc2232c24fb328af8fe561016be6982809a4d33"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:d9a4b4441a55a4ac46e5c9189a0457f87ddadd52e002c34c8ac7e0a7a0d1d601"
+          "version": "repo-file-v1:sha256:d085f88e50850e2485a5b7a4cde62b7b268ea65ea1cf517507f894b930887e81"
         }
       ]
     },
@@ -174,11 +174,11 @@
     },
     {
       "id": "claim_2464999e768c4adfb693541308b56f5c",
-      "statement": "The CLI release workflows publish only darwin/arm64, linux/amd64, and windows/amd64 assets, so on Intel macOS or Linux arm64 the ensure-binary download requests an unpublished asset and falls back to a Go source build.",
+      "statement": "The CLI release workflows publish only darwin/arm64, linux/amd64, and windows/amd64 assets, so on Intel macOS or Linux arm64 the ensure-binary download requests an unpublished asset; the script then falls back to a Go source build only if go is on PATH and otherwise exits 1.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
-          "version": "repo-file-v1:sha256:4bc3a24be125cd91eaec749d4a7348670d33eb63ad35455b36f959769b3a543c"
+          "version": "repo-file-v1:sha256:3c4b9fa53c31a0434075c879a584a8d795193f8d28b7f1d3ea2dedf5a0424f06"
         },
         {
           "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
@@ -192,7 +192,7 @@
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
-          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+          "version": "repo-file-v1:sha256:1de993ee08ae668af902dad3821b21526468f5443aed05e0a78822ef8ee941ea"
         }
       ]
     },
@@ -202,11 +202,11 @@
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
-          "version": "repo-file-v1:sha256:ffec97453b73d1446fb01e3b81703eebd735cabe1382c15909e2a3e4531e74cb"
+          "version": "repo-file-v1:sha256:1de993ee08ae668af902dad3821b21526468f5443aed05e0a78822ef8ee941ea"
         },
         {
           "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
-          "version": "repo-file-v1:sha256:7002734eb6da4fa7c3dfeab19b9ff5ee1ab1b4b4cc9acf32f750d240adf10c43"
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
         }
       ]
     },
@@ -282,11 +282,19 @@
     },
     {
       "id": "claim_774a22ac12f145a5a51e046ad54e7067",
-      "statement": "The CI test command runs only the Go suites of the parentsquare and class-intercom CLIs, the bun tests of psd-atrium, and the psd-brand-guidelines pytest suite; no CI suite covers the input-handling scripts, and shellcheck lints the shell scripts.",
+      "statement": "The CI test command runs the Go suites of the parentsquare and class-intercom CLIs, the bun tests of psd-atrium and the repo-level workflow and marketplace pin checks, the psd-brand-guidelines pytest suite, and the 27-case enrollment pytest suite; shellcheck lints the shell scripts, and no CI suite covers the input-handling scripts.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+          "version": "repo-file-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py",
+          "version": "repo-file-v1:sha256:73e26872c1b3325d576321d22962e24ba5c2e6e53229ff98d9b80023a1e90119"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py",
+          "version": "repo-file-v1:sha256:d3320259e6402a6bd43af5365d51b4ccc1eb74bac78d204b2b51bb3a950aaa65"
         }
       ]
     },
@@ -327,10 +335,46 @@
           "version": "repo-file-v1:sha256:3cb96b394a87591ace5cfb0787788aa6a6bb8f58205ab5f6a20ddae8ccf815de"
         }
       ]
+    },
+    {
+      "id": "claim_974357a8f85b4d51950bba8dbf51a287",
+      "statement": "The enrollment-validator agent's consecutive-absence check cross-checks the student list in _district/consec_abs.json, written by the enrollment skill's scripts/consec_abs.py, against the P223 exclusion flags instead of rebuilding the list from raw Consecutive Absence reports.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:1de993ee08ae668af902dad3821b21526468f5443aed05e0a78822ef8ee941ea"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py",
+          "version": "repo-file-v1:sha256:2209d7b6df96eab4f2a358b4acfd6761c9fae41c8ec6e1786638784c08966223"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2b15c099e4346df9bb212366a8fb637",
+      "statement": "Since version 2.36.0 the n8n and Documenso MCP proxy scripts are shipped by the separate n8n and documenso plugins, so the psd-productivity manifest registers only the n8n-docs MCP server.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md",
+          "version": "repo-file-v1:sha256:b622304436e6b77f8acd1758ffc2232c24fb328af8fe561016be6982809a4d33"
+        },
+        {
+          "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh",
+          "version": "repo-file-v1:sha256:616ec65ff2e3372d5aba814902cee3e0f381bf70bc190356bbf3776a78e885c2"
+        },
+        {
+          "resource": "repo://plugins/n8n/scripts/n8n-mcp-proxy.sh",
+          "version": "repo-file-v1:sha256:2fa3dd33e3f73dad904cd4f7fc67ce5028b24dec4ed6ae18e6dbd0e7ac576d88"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:d085f88e50850e2485a5b7a4cde62b7b268ea65ea1cf517507f894b930887e81"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:01:48.114Z"
+    "at": "2026-12-14T08:02:02.378Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d3fde84512364b22458477f3b8b870d8d00207055041d364f9deb46316b96922",
+  "pageVersion": "sha256:88cac5f9a60608aa4daf6333d5ff2da85d7e6935a2ca421c76b559af27a0c740",
   "claims": [
     {
       "id": "claim_5228524dff4742e6aeea0218b7c31a6e",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:274ee5ab62baa90208fd49adde612f69dce521c61d2badee0e51ec29e9cb6f41"
+          "version": "repo-file-v1:sha256:240d34dc6422523a395e469eecf2878ab22468573c6e1d0e2f43ecc89f181c07"
         },
         {
           "resource": "repo://plugins/psd-coding-system/agents/review/security-reviewer.md",
@@ -306,11 +306,11 @@
     },
     {
       "id": "claim_f98b662b40864926bd0f0cd79ca754b2",
-      "statement": "CI runs shellcheck --severity=error on every tracked *.sh file, but no CI step runs claude plugin validate, and the plugin has no unit tests beyond the single meta-compound fixture.",
+      "statement": "CI lints every git-tracked *.sh file with shellcheck --severity=error, but no CI step runs claude plugin validate, and CI's test-command runs only other plugins' suites (psd-productivity and ci/ checks), so no CI step exercises the psd-coding-system hooks or scripts; the plugin itself has no unit tests beyond the single meta-compound fixture.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:820a3350208c58067655f03f912cc48c8b18aca818ad800910725ea1dd6a8c6e"
+          "resource": "repo://.github/workflows/psd-ci.yml#L14-L38",
+          "version": "repo-lines-v1:sha256:d21f6022667604bcfbb48634c24f26a1adf1f9352d74dc2edbc35fc6aa4d640a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYWY0MmI3ZDg5ZTdkNjVjYWM5YTk2ZWZhYzc3MTA5MzM4MWFiZDdkZGRjN2IyNjJkM2QzMTA4ODkzNmUyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNzk1OTlmYTdmOGM5Mzk1NzMzZjMzOGIwODA0YWY3YTFmNWVmYzM1N2UzOTM3YTJlOTkzYWE1MDM5NTJiYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://plugins/psd-coding-system/tests/fixtures/meta-compound-analyze-fixture.json",
@@ -339,6 +339,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:01:48.114Z"
+    "at": "2026-12-14T08:02:02.378Z"
   }
 }

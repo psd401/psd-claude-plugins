@@ -17,12 +17,16 @@ openwiki:
     - "jq '.plugins[].name' .claude-plugin/marketplace.json"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:01:48.114Z
+    at: 2026-12-14T08:02:02.378Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
+  - id: openwiki-source-f8cffe8370a6f1fe0dc9ba8f
+    resource: repo://.github/workflows/parentsquare-cli-release.yml
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-ca6cb4b1a14fd7969dfae3ec
+    resource: repo://CHANGELOG.md
   - id: openwiki-source-01a5c5081c3faa596f9b20f2
     resource: repo://ci/check-marketplace-pins.js
   - id: openwiki-source-c5b515cac23d02401e06d09c
@@ -67,7 +71,9 @@ sources:
     resource: repo://plugins/psd-productivity/skills/enrollment/SKILL.md
   - id: openwiki-source-df9d27f240827d2b25470536
     resource: repo://plugins/psd-productivity/skills/n8n-manager/SKILL.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 ---
 
 # Marketplace structure, versioning and release rules
@@ -81,11 +87,11 @@ This repo is the **PSD Plugin Marketplace** for Claude Code and Claude Cowork, m
 | Plugin | Current version | What it is | Wiki page |
 |---|---|---|---|
 | `psd-coding-system` | 3.8.11 | 9 skills (`/plan`, `/lfg`, `/evolve`, `/setup`, `/worktree`, `/bump-version`, `/psd-sign`, `/chad-review`, `/hallmark`), 44 agents, hooks, scripts | [coding-system](./coding-system.md) |
-| `psd-productivity` | 3.0.2 | 33 skills and 1 agent (`enrollment-validator`), Cowork-friendly | [productivity-plugin](./productivity-plugin.md) |
+| `psd-productivity` | 3.1.0 | 33 skills and 1 agent (`enrollment-validator`), Cowork-friendly | [productivity-plugin](./productivity-plugin.md) |
 | `n8n`, `documenso` | 1.0.0 each | Opt-in MCP connections (`defaultEnabled: false`), each with a stdio proxy script and no skills | [mcp-plugins](../integrations/mcp-plugins.md) |
 | `collab` | 2.6.1 | Hooks plus a hosted MCP server for threads between colleagues' agents; published from upstream | [collab-plugin](../integrations/collab-plugin.md) |
 
-The marketplace itself is at version 2.37.2 (`metadata.version`).
+The marketplace itself is at version 2.38.0 (`metadata.version`), the same value that `CLAUDE.md` and the root `README.md` badge state.
 
 Plugins are leaf directories. The `n8n` and `documenso` plugins only *pair* with the `/n8n-manager` and `/documenso-manager` skills that ship in `psd-productivity`; that pairing is a convention in the descriptions, not a declared dependency.
 
@@ -105,6 +111,7 @@ The `collab` row is an exception: its `plugin.json` and marketplace entry are wr
 ## Invariants
 
 - **Plugin independence.** Plugins cannot declare dependencies on each other. Skills cannot invoke other skills; workflows chain through Task-tool delegation to agents. Each plugin ships its own agents. `enabledPlugins` in `.claude/settings.json` controls selective enabling. Source: [`CLAUDE.md`](../../CLAUDE.md).
+<!-- openwiki: broken internal link [../operations/ci-and-automation.md#what-ci-actually-runs-psd-ciyml] heading anchor "what-ci-actually-runs-psd-ciyml" does not exist in "../operations/ci-and-automation.md". Fix the href or restore the target, then delete this comment. -->
 - **Third-party catalog entries are SHA-pinned.** A `marketplace.json` entry whose `source` is an object of type `github`, `url` or `git-subdir` must carry `sha` as a full 40-character lowercase commit SHA. Relative-path sources such as `./plugins/...` are exempt. [`ci/check-marketplace-pins.js`](../../ci/check-marketplace-pins.js) enforces this and exits 1, naming each offending entry; its test file checks the rule and that the repo's own catalog passes. The check runs in the `psd-ci.yml` test command (see [CI and repo automation](../operations/ci-and-automation.md#what-ci-actually-runs-psd-ciyml)). The current catalog has only relative-path sources, so the check passes trivially today.
 - **`collab` is not developed here.** `plugins/collab/.publish-source` records `psd401/psd-collab-mcp`. Fix defects upstream and re-publish. Do not hand-edit `plugins/collab/`. Its version (2.6.1 in both `plugin.json` and the marketplace entry) is set by the publish; upstream's own `plugin.json` carries no `version`, so installs with auto-update follow its commits.
 - **Hook definitions are nested.** Hooks must be wrapped in a `"hooks"` array inside each event entry (see [coding-system hooks](./coding-system.md#hooks)).
@@ -122,6 +129,10 @@ There are three independent version tracks, plus `n8n` and `documenso`, which ea
 | n8n, documenso | each `plugin.json` and its marketplace entry | Only when that plugin's MCP server or proxy script changes |
 | collab | not a bump track | Set by the upstream publish only |
 
+Each track is versioned on its own. The marketplace version and the plugin versions are never copied into one another, and a release that touches one track does not have to touch the others.
+
+**Worked example: the 2.38.0 release.** The [CHANGELOG](../../CHANGELOG.md) entry for 2.38.0 records `marketplace 2.37.2 → 2.38.0` and `psd-productivity 3.0.2 → 3.1.0`, with psd-coding-system unchanged at 3.8.11. The marketplace track moved in `metadata.version`, in the `CLAUDE.md` `**Version**` line and in the root `README.md` badge and text, all to 2.38.0. The psd-productivity track moved to 3.1.0 in its `plugin.json` and its marketplace entry. The same entry lists no changes to collab, n8n or documenso. Counts are a separate check from versions: the skill and agent counts stated in `CLAUDE.md`, `README.md`, the plugin READMEs and the manifest descriptions must match the directory tree (9 skills and 44 agents for psd-coding-system; 33 skills and 1 agent for psd-productivity).
+
 Run the `/bump-version` skill (`plugins/psd-coding-system/skills/bump-version/SKILL.md`) rather than enumerating files by hand.
 
 ## Release workflow
@@ -137,7 +148,7 @@ The release ritual is driven by `/bump-version`. In outline:
 
 Two rules hold regardless of path. Always run `claude plugin validate .` before tagging. Tag with plain `git tag -a vX.Y.Z`, and **never** `claude plugin tag`: that command takes a plugin path and creates per-plugin `{name}--v{version}` tags, which do not match this repo's marketplace-wide `vX.Y.Z` convention. The repo reverted its use in version 2.21.2.
 
-The repo has no release workflow under `.github/workflows/`. CI does not run `claude plugin validate` and does not create tags. The validation and tagging steps are manual steps of the release skill, so a release is only as checked as the operator's run of that skill.
+The repo has no plugin release or tagging workflow under `.github/workflows/`. The only release workflows there are the ParentSquare and Class Intercom CLI binary releases, which are not marketplace versioning. CI does not run `claude plugin validate` and does not create tags. The validation and tagging steps are manual steps of the release skill, so a release is only as checked as the operator's run of that skill.
 
 ## What CI enforces
 

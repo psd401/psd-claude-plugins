@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:eae8717d20353781bec7b18f7a88c955ed7240d7aa4151d19d248ff47b910b59",
+  "claims": [
+    {
+      "id": "claim_068718c4135b42ccbe3cc593e2ceb5f4",
+      "statement": "The monthly P223 cycle is split between n8n, which owns the count-day calendar, reminders, Drive folder creation and notification emails, and the enrollment skill, which owns PowerSchool browser collection and all computation; the tracking sheet is the shared progress state and the skill never sends email itself.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_48a3ccd2e4fc43028254077e8e0ea02b",
+      "statement": "The daily-check command reads the Calendar tab each weekday and chooses one role: a RerunDate equal to today starts a rerun of that month, a count day starts a full run, T-1 gets a readiness check, and any other day only verifies the PowerSchool session silently, alerting if it has expired.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_49828a47bad24e2780b89e4ab9f5bed6",
+      "statement": "Collection order is fixed: P223 Form and Audit is the primary deliverable and must be generated first, and if it fails the run stops; the district batch runs P223 twice (a 1-Day FTE window for elementary and a 5-Day window for middle and high schools) before the per-school loop collects the remaining reports.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4232110e0054596923e2498b23e6f27",
+      "statement": "Browser collection must run in the main Claude session because subagents cannot access the browser MCP tools, so browser steps are never delegated to an agent.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a45b2b452d64478b8db42380d555edf",
+      "statement": "Phase 3 computation runs over the saved month folder in a fixed script order (consec_abs.py, district_checks.py, eds_txt.py, validation_report.py, findings_doc.py) and writes its outputs into the month folder's _district subfolder.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py",
+          "version": "repo-file-v1:sha256:6445f13ec5f4ba8415cfcb01c67907dac1f37a76092d273f84e706e5e08d98ab"
+        }
+      ]
+    },
+    {
+      "id": "claim_db4d1e51da9748dca4df5867f2b76bd7",
+      "statement": "consec_abs.py applies the 20-day exclusion as a look-back from the count day: a student is listed only when an absence run is still open on the count day, so a 20-day absence that ended before the count day is not listed.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L1-L30",
+          "version": "repo-lines-v1:sha256:8bfd27921fd5c5cb9b41174920da47e157371dd385ab77f0cc6b014161b8b70d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlZTQ0MzA3ODhmNWYxMmNmOGNjMzQyZmJhNGQ4ZDlkOGJmOWUwMDA4YmU0NTA4ZTk5NzhiZGZmZjU1ZDczZmUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L166-L200",
+          "version": "repo-lines-v1:sha256:bc27027402b6c29dc71de22822873efa1bfd02ac477816fc39abe2e99b26a60c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZDRiN2JhYzRlNTgzNmYwYmNlYWZkMWJmMWFhMmVhMTk4MTRmMzE1NTUxYmViOWQyN2VmOTNhNjljY2ZhZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MDE0OWUwNjlhZDY3ZWNjZjQ3MzY0NmZmMWM3NTAwNTBkMzI5ZDExMDAxOGRjNTc2Njg3OGVhZmExZDYwN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MDcxNGExMWNhMDQyNDE0Yzg0Yjc5YTIxYmRkYjczOGU5NzRmNjQwYTI3MTgyMGQ4NDVkZjI0YTk1MzBkMzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1592f7086e1a480cb4e335a3a8471214",
+      "statement": "At secondary schools consec_abs.py compares a student's open absence runs with the student's scheduled classes from the Student Schedule report, so a student who misses some classes but attends others is not listed as absent from school; advisory, homeroom and support periods take no attendance.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L236-L290",
+          "version": "repo-lines-v1:sha256:786befa09a631fe7f23903057d5d6cd54dc40b6b793a955eb6fe85f3ff90e7f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZGRmNmEwNjU0NzAxYWJlZjA0NDAxYzFlMjk5Njc4YWJhZWNmYjllNjcxM2IxNzYwZmI5ZDRhOWZhMTZmYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZDU4ODUyZTFhZDg1YmM2MDFjMzk2YzQyNTZhZTVjN2JlYTlmOTE1ZWE5Yzc2MmJhYjM4OTMxYzZmN2I2OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NDUyNzRhNGNiM2IwYWExZDgxN2I5YjEyZDg0YmUyNjdjZmY2NzFjODQyZDk1MmRmMWIzMGMzYjA4ZjdjYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMjkxYjhjNGU4YzQyZDIxMGU4MDJiZjdjOGFlYTY0OThkYzIwNjkwN2MyNDZhMWM0MGQ0ZGUxNGI1Y2QxMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_16bd224321e545ca9f1b1cdf52b5eb8d",
+      "statement": "consec_abs.py gives each student an entry status, and only current_all, current_most, current_unverified and term_carry are listed for the building; partial, ended_recent and ended entries stay in the data file but are not listed.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L318-L324",
+          "version": "repo-lines-v1:sha256:dc1c97cc995295282726d3193576b3565216fa78d717b21524aa45c7499dd59c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y3YTJkMTcxMWUzYjQzYTNhNTBjMTgxZDFkZmY4MDFkZGMwMjc0ZDMzMzUzNTJhNjk1NmJhNTcxZGZmODQyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwNjhjMTAwZmIyMjJkNTdiNDI5NWI0YmNkNTBmMzllOWY3NDljODkzZWU1ZWUwOGU5YmQzYTgwOTFkODA3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTMzZTQwMWFlMGIyYmU2OTRjYzc3OWJhOTZmNTJhNTRhMWVjNTI3Y2YwNTYxMzFkNWQ4YzI3Y2NlZTc4MjZlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY0YTI3YTA3YTY0MzliOWI1YWE1MDUwNTZjYjQ4MmU5MGM0ZWM0MWMxOWViM2RhMGY0M2Y1MTE5NmUzMDU1YiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L44-L60",
+          "version": "repo-lines-v1:sha256:a1f0b16c767fbe381c8ffed1d352d2d9f6664bfbf8a8f95765c5f0fad4f1af3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkOThmOWE4YjYzN2Q0MDI1ZWNmNTI4MWY2ZmZlOTk4NDc0MjAyMWRkYWQxYWU4NTQ5NDk4YjRhMTEwMzZkOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMWU5MjQ1YjI0NjQ0MjI0NjEwM2NiOWRjMGJjODczYmU1OWI4MWQ5NGEzNDEwY2IxYTZhZWEzNDZkYTQzODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MjJkYTExMDhkNDU4YTEzM2I0MjgxNjg0OGUyYzIzZTAwMTRhNjVjMWE0NzllNGY3ZjM0MDNlYjM1ZTVlODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNzE4NWRjMTg2ZDVlODlmZjAyNDNhNWM4NjNhNjJhOGQxNmI2Y2ViNDA2MjRiMzMxMDkwNzkwMWQ2YmIwNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88310e8b05ee47faa63948114074ac91",
+      "statement": "The 20-day exclusion's written parent agreement and home or hospital instruction exceptions are not visible in the reports, so the script cannot apply them and the building answers them in its follow-up.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L1-L30",
+          "version": "repo-lines-v1:sha256:8bfd27921fd5c5cb9b41174920da47e157371dd385ab77f0cc6b014161b8b70d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlZTQ0MzA3ODhmNWYxMmNmOGNjMzQyZmJhNGQ4ZDlkOGJmOWUwMDA4YmU0NTA4ZTk5NzhiZGZmZjU1ZDczZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c171a805022b41fdb91b7d22dc794b8f",
+      "statement": "At a term change the script carries a semester-1 absence that ended shortly before the term start as term_carry, because a return cannot be read until semester 2 has run; TERM2_START sets the 2026-27 semester 2 start to 2027-02-01, --term-start overrides it, and a February or March count without a known term start exits with an error.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L26-L60",
+          "version": "repo-lines-v1:sha256:3569d11c4b0741c47782363e30c4f6ec825eb8f766f5353836b0403677c2392c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMGM2OWI4YjM2YmZiOWNjMzZmZjFmM2E1NWU2MGY3YjRkNjgwZWRmODI0ZDAxODEyODBhNjNhODkwOThmZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMWU5MjQ1YjI0NjQ0MjI0NjEwM2NiOWRjMGJjODczYmU1OWI4MWQ5NGEzNDEwY2IxYTZhZWEzNDZkYTQzODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMWJhZmQ3OGExZTM3ZmEwZDFjMjRiNjQ4ZjkzNWY4ZGU0YjdlMDZkZmM4ZDMyN2RmOTQ2NjdlOGVkY2VkMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNzE4NWRjMTg2ZDVlODlmZjAyNDNhNWM4NjNhNjJhOGQxNmI2Y2ViNDA2MjRiMzMxMDkwNzkwMWQ2YmIwNDcifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L345-L375",
+          "version": "repo-lines-v1:sha256:63969f4f61b9c61a0d9e3f4d49edee0c7982f2ee78e4156b6e465ef2f1243337:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZjcwYTAzNjNhMmZlZjI0MmZkNGY2MTRkNTMzMmU1YWVjMzE1ZDAxZTcwZDMzZjYyMTkyMTJjODhmZDdlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzIyMGMzNGI1Yzg4NDU0OWVjYzE2MjAzNjYxOTEwMjU0NDA5MmZiOTNkZjc5ZTZiNGZlNmUwYTEyZGVlOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjZDYzYTNmODM2ZWQ5ODA5MTUyNTQyNDk0ODYyYjFkOWRkMTBhNmM2MGRjZmFjNzlhN2I4YzZjZDcxYmExNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZWQwMjE3MzY3YmFkZGZhYjBmMTc3NWQxYTg4OGQzYmZlZWZhNjIyMWEzMjFmMGQ0YzU1MjM5MzE5Y2Y4N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7611d1945dc04739966033e13c35e7af",
+      "statement": "consec_abs.py treats a school whose scan is not 20 days or whose window does not end on the count day as unchecked and lists none of its students, and prints WARNING lines that require that school's report to be re-run; a scan that includes a not-absent attendance code produces a WARNING and the students are still listed.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L345-L375",
+          "version": "repo-lines-v1:sha256:63969f4f61b9c61a0d9e3f4d49edee0c7982f2ee78e4156b6e465ef2f1243337:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZjcwYTAzNjNhMmZlZjI0MmZkNGY2MTRkNTMzMmU1YWVjMzE1ZDAxZTcwZDMzZjYyMTkyMTJjODhmZDdlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzIyMGMzNGI1Yzg4NDU0OWVjYzE2MjAzNjYxOTEwMjU0NDA5MmZiOTNkZjc5ZTZiNGZlNmUwYTEyZGVlOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjZDYzYTNmODM2ZWQ5ODA5MTUyNTQyNDk0ODYyYjFkOWRkMTBhNmM2MGRjZmFjNzlhN2I4YzZjZDcxYmExNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZWQwMjE3MzY3YmFkZGZhYjBmMTc3NWQxYTg4OGQzYmZlZWZhNjIyMWEzMjFmMGQ0YzU1MjM5MzE5Y2Y4N2QifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L420-L430",
+          "version": "repo-lines-v1:sha256:41f76a07d7a2b7b8d536bd7130e9ee826257974437b61c34756e12ea3a1e8a3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmM2E2NTRjYTllMDJkOWNlZmNhNjUyZWQxMDA2OTZiYWQ1NGFjOGQ4MDlkYmU0ZTUxNGE0YjJlY2NlM2UxZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZWIzY2E0YmMzMGI2NDFjMTVkZTFhNzIyOWMzZDBlYWE3ODNlMjk5YjM3MzlhMjE4MDM5MjkwYjg4OGExMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0YjkyNjg4YzFlYmYwZmZlNTI2YTkzMmNhY2RjNDNjMjFmNzQ3ZWQ4OTk0OTRlZDYwNjkwMjE2OGFhZWZjMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNTQ2ZjlmN2NjNjRkZTc1Y2E0NGRhZmJmYTU2OTBmYjRmNTk3ZDU4MThhNDVhMTEyYzQxOTFiNTkxNmM4ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c9808c900c64eab85750b75bf2214d8",
+      "statement": "The 20-day scan excludes ten attendance codes that are not absences from school (TDY, TDX, LU, LVE, LBR, OTH, P, ACT, IHS and HOS), and the script warns if any of them appears in a saved report's code list.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L33-L40",
+          "version": "repo-lines-v1:sha256:ca67ef2c9ed9e6cdbeb54f0fd28946edabc4e2f16fc57a858cecc3043b6a192a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk4ZWU5ZjZlMDIwYjc3ZTk0MTA3MmFkODBhNGY4ZDRlZTU5NzRlZTM3OTJlYWY1NTQ2ZjFkZWNmYmZlMjFkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg1OWY0MjU2YTNjNDNlY2M5MTk1OTZmMDBkYzRhM2IyYTg2Y2I0ODQwNTlkNWI3NDczMWM2YWU5YTJiNmJiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUyMmRhMTEwOGQ0NThhMTMzYjQyODE2ODQ4ZTJjMjNlMDAxNGE2NWMxYTQ3OWU0ZjdmMzQwM2ViMzVlNWU4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_401eb46dde5c41099554ffd289ce79be",
+      "statement": "The 20-day exclusion rule moved to the look-back from the count day in psd-productivity 3.1.0 (CHANGELOG 2.38.0): the list used to include students who had returned or missed only some classes, and the December 2026 validation dropped students flagged in headcount from 26 to 11.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L1-L20",
+          "version": "repo-lines-v1:sha256:77b0645a1415f5b01f780ed50d3d20ba52edfa003c371803f21f3851f7d53933:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzljNGNhZmI1MDRhMjFmODkxM2U0ZTBlNjZmMmZmN2IxMTkyYTEyN2M2ZjU2NGFhYjM3OWM4YjVmYTliZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMDA3NWY4OTZjMjlkZDI1NWUwY2Q2MWVkYzM5ODFhMDY3MjBmYWU5M2Q2Y2QyMDlhN2RlODYyM2E1MTAxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNmVhYzRiNjc1NTk1ZmQxMjY4OGVhOTZkZTVlOTU3NTU1ZTM3OWZmZWJlOGJhYjQzODllOWY2YThjNGE1ZGIifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:d085f88e50850e2485a5b7a4cde62b7b268ea65ea1cf517507f894b930887e81"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d8a9abe2ead4b36b1395ffc77fd381b",
+      "statement": "district_checks.py reads consec_abs.json and writes a WARN for each school whose listed students are still in the P223 headcount, and also warns when a school's Consecutive Absence report was not collected.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py#L139-L150",
+          "version": "repo-lines-v1:sha256:cf4139e8a154ee666b18a5f111eace76046b4f52a2434588f7566f97c0700613:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MGMzMGExNDFjNDNhNTVkNDNiZjUwOGVjNmYzODkyYzAzNzgzYmM2NzcyNWI5YTE2ZDM1YmEwN2ZlN2RhYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OTUwZDE3YzA1OWUwNjZmMjYxODExNjlhNTgwZDQ4MWZhZDE5ZmU2YWQzMmU2NmViMTk0ZDk3NmQxNTQ1MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzMzI5ZGExNjc2N2I1ZjMzNzk3ODlhODlmYzFjOTZjODM2MTY2ZGI3MTMxODlmNDliZDdkODE1MTc3OTUwOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NzgzMGM5MWQ5NWU0ZTBkY2FiYmRiYmQ4NTJmNTkzMDRkMTY1OWYxNWVlOTBjNjJhZWM1ZjIzNjkyZDUxY2EifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py#L55-L60",
+          "version": "repo-lines-v1:sha256:1e9cd88c8494ce543433366a31a131fcd25bdf59ade9323bb545df2a3fab404c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIyZDhiOGQ4MzkzMjE1NGI1Mzg4ZmZjMjVjZmRkNDcwYzkxY2ExOWIwNzRiZGYzYTc0NDQyZGVkMjUzYmU5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZhN2I0MDgwMGEwYWEyNjJiMjE0NGJmMTBkNzc5MmQwZjgwNGViNjhmNzkwNDhiNWU3NDI3MzhkYzY5MmJlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNhMDMyMjEyZTdmNWM0MDQ5NWY0MTI3MzRmNjUyOGY5MTg2MDQwZjllMmM3YzNlNTM0NjQ0NjdmOTI2ODM2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBiMDg0NDI4NjhjZTZkMjNhYjlhNWU3OTFhOGNmNzM1MTk5ZjQ0ODI1MzI4Y2M2OTMzZWY0N2M0OWM2ODBlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d8766f3792c4f3880647b72dce35095",
+      "statement": "drive_layout.py resolves Drive folders as AUTOMATION BACKUP (P223) / Month / Run date / one folder per school plus District, creating missing ones and never overwriting an existing run folder; with --share it grants each building contact Content manager access to that school's folder without a Drive notification email.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/drive_layout.py#L1-L20",
+          "version": "repo-lines-v1:sha256:644432ae4289e881978c051a61e5f72915b7166f2462de9104cd20f0fcd0246f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiOGU2ODMwYTNiNjdlZDc0M2RmZjgwNDEzYWVlNTA3Zjc3MDk2MmNhM2UyNzBjNGFiZmNiNDY4MzJiOGU3NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhM2Y4ZjAyOGQzMzc1Nzk5ZjNkMzVlMjRhODIxMTcwNGNiZWJmYWVmNDA3ZWI1MGM4ZTI4ZDEzNjk5YzY5YWEifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/drive_layout.py#L40-L84",
+          "version": "repo-lines-v1:sha256:6333084772036d88dcd9329e38807adfe0606d2fd7e6614e892a544bd928b7b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjODU3MDI0ZjgyNTYyM2VlZDAwNWNjMTQyZmU4OThmZTA0NjRiNDRlNjE0MDBiZDk1NzhkYzllM2YwMTA2NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMWQzMTZhNzZmNmIzZTM2OGJlMjk5MDMzMWQyZjJiMzMxNzI1MGVmOGM5MjIyNGJlN2M1NWM4NWY2YWRkYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9e1f7c1040e40cdbfd83ecb3d0c4bec",
+      "statement": "Google Drive is the home of record for a run: every report must be uploaded to the month's Drive folder before the month is done, local files under ~/Enrollment are staging only, and the skill uses skill-relative paths and never ~/Desktop so that any machine can retrieve a run.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_90ba9555471c4fa397b4d7df063a4b34",
+      "statement": "The tracking sheet is the shared state: its Calendar tab holds count dates, ReminderDate and RerunDate; SchoolStatus holds one row per school per month; DistrictStatus holds phase flags and the notification columns; and the skill writes through gws with valueInputOption RAW.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a32d045a5222450e9b725990f9f77053",
+      "statement": "Notifications go through one n8n webhook with an event field: collection_complete writes FindingsDoc and CompletionEmailSent after the findings doc is in Drive, building_followups sends one email per school, and eds_submitted marks EDSSubmitted and NotificationsSent and is posted only after a person confirms the EDS submission.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/findings_doc.py#L150-L175",
+          "version": "repo-lines-v1:sha256:77aee5851ef2e644f50674522241694da3dc0efb9a0308744f60bc06d5635622:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMjhlOWU3YWVmYTZkMDhkYzg5MWE4ZDBkYjE1YjQzNDNkN2QyZTJjYjE2MDQxMzYzOTc0YTA5ZjI5NWQ1ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMDk5NTgyZmQxZWM5Njk3ZDM5NGE1MmM5OTUwYzExOWQ5Zjc4MDI2MjhmMGU0NjY3NzlhOTAxYWY2ODljMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dab523c0f3134ae7b5a4aa9bb94f930e",
+      "statement": "A test run is marked by a _district/TEST_RUN file created before anything else; every posting command to the notifications webhook begins with a guard that exits when that file exists, so a test run posts no email.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L1-L20",
+          "version": "repo-lines-v1:sha256:6b30d0486e488ac329f3975d4253f1bb6569dc8fd512401f4594f4e94a3c266f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3M2Q3MThjODUwZWM1NDc2NjM2YjE4NjdkZmVkNWFlMjg4ZjFiYmVhN2UzZDIwMTQ3MzBkMDUyYzQ5Yjc5MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzZmYjU5MWUwYzRhZjhjM2NlNzJiMDU1Y2U1MDRkNjkzMTkyMjcyZjBjMTUxNDEwOTVjN2Y5MjUxY2Q1MzYifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L90-L105",
+          "version": "repo-lines-v1:sha256:9d0bc45506c9aea9c8c38497f4235d3eebb9211f27b2fe264ab8104f6c048eaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MjI1YzgyZDAzMDUwY2Y2YTc5YmE2ODhhMGZiZDFhMmEwMTVhZTAzNGY4MTgwMTIyOTg2MjllODhhMWEyZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5M2UyNTZlNmY4NWViZjdhMmI0NWZlNWNjYWI5YTQ4NGUxYjkyYTIxYWI5M2U0MWVjNzQ5ZTQwNDk0MGYxYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMzgwNDgwZTE2NjY1MGFkMWM2NWRlNzk2Yjc4M2UwYjg1ODY5YzkyYWQwYjk5ZWFkZGM5ZTUyY2M4MmNiOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7126f4dd377e4ae29a5ea67d1142a451",
+      "statement": "In test mode findings_doc.py writes a TEST-banner findings document and writes follow-ups to building_followups.TEST.json, removing any real building_followups.json in the folder; the test verifies that a leftover real file is removed and that the marker alone triggers test behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/findings_doc.py#L1-L15",
+          "version": "repo-lines-v1:sha256:79dc91075e889d51f79f182ff9becd97bd32e82039bc8df3ccfd508b9839325a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZTE1Yzg4N2U4ZDE0YzIwZDkxYTNhMzAwMjZlY2M3OWExMWYwZGFmZjRlN2E1MWI1ZjA2Zjg5ZmU2MTA4YWEifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L62-L85",
+          "version": "repo-lines-v1:sha256:a3572940e49fb916749884665b39d11e1ec97865323aa8a350b3f5260208ede3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODRiMTMwMmIzNTc1YzYwOTAwODhjZDM4YjkxZTg4YTYwOGI0NWI3NDM1YTQ0MzIyYTBiY2NjYzQyNGZiMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNjliMmY3NmM4NTQzYTBhMTY0MjhhNDk4ZmRmZTE2NjMwNGQ4MTBmMTY2NzZhZmEwMmZhNDhmNDA1NTQyOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MDFkMDJjZDVmNjFlYzk0OTAzMjNiOGQ4YTlmNzA0ZjM4MDViYTI1ZjcxZWY4MDE2YTllNTZlNTMyNTk3OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01aec4b498be40509c8fa4227491eabf",
+      "statement": "In test mode drive_layout.py places folders under Test Runs (not counts of record) and shares nothing even when --share is passed, as verified by test_drive_layout_test_run_never_shares.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/drive_layout.py#L1-L20",
+          "version": "repo-lines-v1:sha256:644432ae4289e881978c051a61e5f72915b7166f2462de9104cd20f0fcd0246f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiOGU2ODMwYTNiNjdlZDc0M2RmZjgwNDEzYWVlNTA3Zjc3MDk2MmNhM2UyNzBjNGFiZmNiNDY4MzJiOGU3NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhM2Y4ZjAyOGQzMzc1Nzk5ZjNkMzVlMjRhODIxMTcwNGNiZWJmYWVmNDA3ZWI1MGM4ZTI4ZDEzNjk5YzY5YWEifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L86-L98",
+          "version": "repo-lines-v1:sha256:9cb9562ea982b08dfafa610034c9c4c66e4a1e4310c91d3c7ff95825381ec88f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODE0ZWM4YmU2MDRjZjQxZDUyMzM1NjkyNDJmYmJiMmExZmEwYTU2NGI3YTMyN2ZhZDdiMmU5Y2E1NjZkY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNjY5ZjU1NWQzMTE0NTA1YzM5ZDQ1NThlNThiOGMxYjAzY2QxY2ZlYWJmYzI3Nzg1OTM4ZDkzOGFkZDE2YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDIzMzg2ZTdjYTIwNTEyYzExYmFmMDg5ODM3Mjc4ZThlMWFjZGI1ZTY1ZWFlOTkzNDc3OTJlZTgxYjhlY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YTI0YWRhNmIwOWU0ZjBmNjYxMTkxMDBhN2FhNjBmY2ZjMzcxMTM5ZGZiNTU0MDEzNzJlN2YzMWJkODY5ZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95ce2a55de85415499e7887b734eea1b",
+      "statement": "A test run writes no tracker rows: the skill is instructed not to write SchoolStatus or DistrictStatus rows, and the Phase 2 completion check uses the staging folder alone; this rule is procedural in SKILL.md and not exercised by the automated tests.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ebbfeec8de34bb3b683465e84721c07",
+      "statement": "A rerun is a parallel collection in its own Run folder with new RUN_LABEL tracker rows, so the original run is never overwritten, and the completion check counts only rows whose Month equals the rerun's label; compare_runs.py writes the per-school deltas for the findings document.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_557693b6bf6e4b5e8e7fd500a7f6d8a0",
+      "statement": "Failure handling: if n8n or the tracking sheet is unreachable the run continues and notes the failure; a failed P223 step stops the run; a failed other report or school is logged and retried on the next loop pass; and an expired PowerSchool session is re-authenticated by a person on attended runs and alerts a person and stops with state recorded on unattended runs.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7c076a88cc84140b2f0a4dbd6689d47",
+      "statement": "Student identifiers are written only as labeled student numbers, never names: consec_abs.sid labels every number as Student ID, and the scripts and skill follow this rule in the findings doc, follow-ups and tracker.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py#L302-L310",
+          "version": "repo-lines-v1:sha256:a79c64724071a33edd3c8d631502ad36b05234f6416335912dad9f16705c5b53:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MyZTY1MTg4N2MzZWIwMTIwOGZjNGJmYzZlNzAzNmM2M2U1ZTA0MjAwNTk2MmFhM2EzYWRmYTlkYTJmMzFmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgwMmQ4MGRiMTY3MDRhNTg2NWQ0YmFmY2E4ZGQ2NGRkYzUyOWE5OTRlOGZjZTczZTA3OWQ5ODZjN2M5Mzc3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTdiODQ4ODQzZWFiODdiNWEwNTljZGI2YTIyYzkxNzY2YWEzNmUxMTQyNWFhYmRjNmZlODE1YTFjYjdjMTc0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmMGZjMGVkNWVmNTQwNjFhM2FjNmMxZTA2M2I0YzRkNTgwNmZhZTYzNzJiYThiMWYzNjhkMmU4N2NlYWU0NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_159b281d936e4a51ab37fce7075519bd",
+      "statement": "CI runs the enrollment skill's pytest suite (uv run pytest -q tests/ with pytest and markdown) through psd-ci.yml; the tests use invented data and cover only the Python computation and test-mode guards, not the browser collection steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py#L1-L20",
+          "version": "repo-lines-v1:sha256:01efb6355797a17c061654a611d83e379480f4e331dfaa55f0f580b392ecd8dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0N2NkM2ZlMjVlMTY1ZWJhOWUzYTNhNDY3NWNiNGFkYWY4MTFiNGNiNDczYTcxN2Q1OWEyOTc1YjJhYWJjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOGQ2N2ExNTU0NDdkN2FmN2M1ZmEwZGZhODExY2FjZDQ4NzgyYWUyMTdkMjA4MzcxOTg4ZDc3MGIyZWU0MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZWY2ZjQ0ODE5ZGFiOGMxY2I0ZTgwM2Q3Y2Y5ZTU4NDBjY2Q2M2NhMWYzOGNjNGZkOTI0NDVjNjc4ODA5ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e991760a630492f99ff1566f5856925",
+      "statement": "The enrollment-validator agent description still gives a Running Start combined cap of 1.20, while the scripts and SKILL.md enforce 1.30; operators should follow the skill's scripts.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:1de993ee08ae668af902dad3821b21526468f5443aed05e0a78822ef8ee941ea"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py#L1-L15",
+          "version": "repo-lines-v1:sha256:33ec27b94b12de17dddca7ddb762c4eb1d40063749f606d21c26486393330dd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MTlhNThjN2I2NjYzY2JhNzkxZjk4OWZiMzk5OGZkM2M3MWI3NTFmYjQ1ZDFhMjY2NGE0ZmU1MzdhNzhmYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_018dffa2e3df42cfb875ea86908dd1bd",
+      "statement": "The enrollment skill never submits to EDS: it generates the EDS upload file and validation report for human review, and the human submission is the final step of the cycle.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:02:02.378Z"
+  }
+}
