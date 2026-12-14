@@ -30,7 +30,7 @@ openwiki:
     - "cd plugins/psd-productivity/skills/class-intercom/cli && test -z \"$(gofmt -l .)\" && go vet ./... && go test ./..."
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:01:48.114Z
+    at: 2026-12-14T08:02:02.378Z
 sources:
   - id: openwiki-source-2da8525bad71927a9355d316
     resource: repo://.github/workflows/classintercom-cli-release.yml
@@ -68,7 +68,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/root_test.go
   - id: openwiki-source-1fa962c93cf8f193c7957848
     resource: repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 ---
 
 # Vendored Go CLIs: `parentsquare` and `class-intercom`
@@ -80,7 +80,7 @@ Two [psd-productivity](../architecture/productivity-plugin.md) skills wrap self-
 - **Read-focused surface.** ParentSquare covers rosters, directories, calendars, notification analytics (district id `998` for PSD), and sync, totals and data-health checks. Class Intercom covers the content feed, channels, the social feed, moderation, reports, and tasks.
 - **Draft-only write.** The intended write is `create-draft`. It is implemented in `create_draft.go` (Class Intercom) and `post_create_draft.go` (ParentSquare). Details and the open gap are in the safety section below. Do not change either command to publish, schedule, or notify.
 - **Authentication uses the user's browser session.** ParentSquare reads a Chrome session through `auth login --chrome`, and Class Intercom has its own `auth` command. The write path first fetches a CSRF token from an authenticated app page, using the same session. Credentials are never stored in the repository or documented here.
-- **Agent-facing flags on every command**, including `--json`, `--csv`, `--compact`, `--agent`, `--dry-run`, and `--select`. Framework commands are `sync` (local SQLite store), `search`, `doctor`, `which`, and `agent-context`.
+- **Agent-facing flags on every command**, including `--json`, `--csv`, `--compact`, `--agent`, `--dry-run`, and `--select`. Framework commands that the MCP walker skips include `search`, `doctor`, `which`, and `agent-context`. `sync` (which populates the local SQLite store) is not in that list.
 - **A second binary, `*-pp-mcp`,** exposes the command tree as MCP tools (see the MCP section below).
 
 ## Source layout and generation rules
@@ -180,7 +180,7 @@ No Go test in the repository exercises `create-draft` or the `save_draft` and `D
 
 The `*-pp-mcp` binary builds its tools from the cobra tree and typed endpoint tools:
 
-- Typed endpoint tools in `internal/mcp/tools.go` cover the list and read endpoints for each CLI. The Class Intercom tool list contains only `list` and `search`-style operations, plus `search`, `sql`, and `context`.
+- Typed endpoint tools in `internal/mcp/tools.go` cover the list and read endpoints for each CLI. The Class Intercom typed endpoint tools are all `GET` operations (list and read endpoints), plus `search`, `sql`, and `context`.
 - `internal/mcp/cobratree/walker.go` registers the remaining user-facing commands as shell-out tools. It skips hidden commands, endpoint commands, and framework commands. Framework commands are the ones listed in `frameworkCommands` in `classify.go`, such as `auth`, `doctor`, `which`, and `sql`.
 - Commands annotated `mcp:read-only` are registered with a read-only hint. `import` is not annotated.
 

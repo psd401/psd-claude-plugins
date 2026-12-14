@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:787f8a995419eba750f83532adf3193eb0ba0f65a3dc841313c4fab8103a128e",
+  "claims": [
+    {
+      "id": "claim_3b6679abcbda40cfbdd6c4a358cd4aaa",
+      "statement": "/plan is a forked general-purpose skill (claude-fable-5-1, xhigh effort) that clarifies intent, sizes the work, researches in parallel, designs an approach with a binary Definition of Done, and emits either contract-compliant GitHub issues labelled lfg-ready or a hand-off command for /lfg.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/plan/SKILL.md#L1-L80",
+          "version": "repo-lines-v1:sha256:41734836ddd8c6fc28846c1b9101c38252987ccee68c4f282b8d84c8efdb2c4a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MDI2OGU1YTg2ODE5NjczMTRhNjNlM2MxZjZjNmYxNDQ3MjdjZmQwMWRiYjUxZjQyODNmNGVmYzI2NDYzZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7efd8ca03f24f0e89d1312c5179efd5",
+      "statement": "The issue contract requires a Summary, a Definition of Done wrapped in <!-- dod:start --> and <!-- dod:end --> markers, acceptance tests or E2E flows, affected areas, out of scope and risk/rollback sections; /plan and the triage routine produce it and /lfg Phase 1 parses the DoD block verbatim as its loop-exit condition.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/issue-contract.md#L1-L50",
+          "version": "repo-lines-v1:sha256:6d362370e058ce50c0eab9963ab08c32cb39e66d99d6a08ac48f57e0a647263a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOWRlM2Y2YmVkODI5ZGQzNGViNGQ5NmIzZjZiMzJmZjRlNTUzZTZmYmZjYzdlYWQwMWQyZTZiOWY3NDcxMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMmNiOTdhMjRkMjM4NjcyZGUxYzEyNGIyZGYzNjlhY2RmOWUwN2NkZTE4ZDA4NTk1NjQ5NzU1OTAyZDQ3ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L25-L40",
+          "version": "repo-lines-v1:sha256:691d96278217f69c9db484f6d32c8e711889fb5c638126113a73a177bd96acea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZWNkMzJiYzY5OGVmNDg3YjRiYTUyMzliMWQxOTFlZDIzMGQ3ZGZhNGI1YzZjNDE4N2QwYzA3YmUzYTE5ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlM2U1OTI1NGYyYzA3ZjFiNmQ2OTNkNzM5M2E5YWY2YTYzYjQwMmJiNmU4MTBjY2YzYzU2ZTY4OGEwODY4YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYmQ1MjlmZTM3OTAxNjc4YmE4ODgxYmI0M2U5MGE0ODIzYjQzNGFlYjhjYmVkZjdhZWM1MjljZDYyZTYzNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ODQ0ZDJhMGY0NGMwNzJhZGEyZWE0NTc0NmIyZjc0Njc3Nzc4ZGI5NjQ1Yzk5ZTcxNjExYWY2MDM0ZDM2Y2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7414e433f54349e7afecf599919707cc",
+      "statement": "When an issue or quick-fix request has no DoD block, /lfg generates the DoD from the canonical DoD list plus the project's .psd/verify.json instead of stopping.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md#L1-L30",
+          "version": "repo-lines-v1:sha256:462836aafd3ade29e4947d220e9e20bf017c6a6a6daebd3d20881c15057e9ded:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNjUzNjdhMzUzM2I4MDZjNDVlZTdlOTdjZWVmY2Q5NjQzNzE5NzMyNGJkNTI0YjIxZDE3YjNlZDQ5ODA4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YzdkM2NhZTAyODJlNGViNGM3ZTJhZWU1ZmUyNWZlMjE1OThkYTMwZTEyZmI1NDgxN2M3NWZjNGMyYmQ2NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhOGM3NWVlMGM5ODQxYWY3MmJkM2YxNDMxMDcxYjRlODdmMTAxNjg1NmU1YWY1NjMxZDExMGE3ZWI4OWQ3MWUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L25-L40",
+          "version": "repo-lines-v1:sha256:691d96278217f69c9db484f6d32c8e711889fb5c638126113a73a177bd96acea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZWNkMzJiYzY5OGVmNDg3YjRiYTUyMzliMWQxOTFlZDIzMGQ3ZGZhNGI1YzZjNDE4N2QwYzA3YmUzYTE5ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlM2U1OTI1NGYyYzA3ZjFiNmQ2OTNkNzM5M2E5YWY2YTYzYjQwMmJiNmU4MTBjY2YzYzU2ZTY4OGEwODY4YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYmQ1MjlmZTM3OTAxNjc4YmE4ODgxYmI0M2U5MGE0ODIzYjQzNGFlYjhjYmVkZjdhZWM1MjljZDYyZTYzNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ODQ0ZDJhMGY0NGMwNzJhZGEyZWE0NTc0NmIyZjc0Njc3Nzc4ZGI5NjQ1Yzk5ZTcxNjExYWY2MDM0ZDM2Y2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19fff66afeb84bf8aaef8744e0afd223",
+      "statement": "By default /lfg runs each issue in its own git worktree under .claude/worktrees/, based on dev when origin/dev exists and on the default branch otherwise, and enters it with EnterWorktree; auto_worktree false in .psd/verify.json branches in place, and a session already inside a linked worktree is not re-isolated.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md#L40-L60",
+          "version": "repo-lines-v1:sha256:938d1a38e0ab71595e48486d1e433491bfabcc6374bd50bc480a1f3d3c0c364f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMTAxZWIwMjQwN2M5MDEwZjk4N2Q3NDg0NDQzYmYzMTc1NDNkYWNlNDRhY2M0YTcxMTlhZmNjNzI3YWEzY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4N2IxMDU5ZjJiODVkMDE3NjhmMWZiYmM2ZDg5ZGU5YjMyYTdhYTVhYjNlMWNmMzI2ZjI0YmY4OGU4ODAyOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYzJjYzllNjFkYTliMzQxZjNkZTAxMDM5OTQ1ZTA1M2NiYzk0ODYxNzkwZjYzMTkyZjc0YzQ4ZjVhZTM2ZTQifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L44-L80",
+          "version": "repo-lines-v1:sha256:22180ffb5bb11ffd185b565ed0a4614cc6b1c76c3bdd9a84010818c4c8dbb281:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMzBmNGZlNzBlYmUzZTA3Yzg4NjFhNWFlMzAwZjY3ZGI2YTM2MmZhNDhhNjc3ZDFhZDMwODk1MTg5OGI5MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmM2UzNmE1ZDRlZjkwZDI4ZWY0ZjY0MWY4ZTkxNTFkODQwY2VjOGYxNTE0NDVhMWYwYmU3ZDRjM2QzOWE4NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ODQ0ZDJhMGY0NGMwNzJhZGEyZWE0NTc0NmIyZjc0Njc3Nzc4ZGI5NjQ1Yzk5ZTcxNjExYWY2MDM0ZDM2Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZWUwNDFjYTFiMGNhOTRmMGZkMGNmNzRlNGQwMmNhNzlhYmJkZDA0N2ZjZGJhMWMxN2U5MGUwNmVjZGY0Y2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56886d78a5454096a52d4c5a861da32b",
+      "statement": "The WorktreeCreate hook symlinks the repository .env into a newly created worktree, but a fresh worktree has no installed dependencies, so /lfg must install them before the verify gate runs.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L40-L77",
+          "version": "repo-lines-v1:sha256:4285de68a64c2be44d63f4d90cb20a8fb12ad196fbf4f30318f73d12cae2d2b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNDEyMjkxMGNiYmY2MTkzZWYxODQ3ZTIzMzBhODNlMjg1MDQxMTU5ZTU1N2FmNWVmOWQ4NTE4ZmE0ZTMzNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L82-L90",
+          "version": "repo-lines-v1:sha256:7208d63d7cba8a952d37682905a5f8396ef56cb500d6a80f1cdd60191a87fae7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE1ZTRlN2YwYWRjN2QwMjAxY2FlOWVkMjdiZWIyYTBhNWRjOTQyZDM3MzRlM2M2YmQ4NmM5MmY5Y2ZlMWUwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMwYzUzNTllNTBhMjgwYWU0MmRmYjdkMDJmZGJiMjk5YWI0NGNkYmYwOGVmYTNhMzcxMDMxODQ2YjViZGFkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjgwMzQzODFhM2E1N2RiN2ZkZjA1YWVmMWVjNTU3YTE5NzI3YTYyMjY2MDFjZGZkZDYzNDgzOTQzMDRiYWM1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13097228e0e148f78ae44aec48186ba8",
+      "statement": "/lfg dispatches work-researcher in Phase 3 and continues with whatever research it gathered if that dispatch fails.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L92-L96",
+          "version": "repo-lines-v1:sha256:c4e83c7c72d0687f763179aed7c21b9eb4f1e66d609511aeeab7574510ea0f62:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNjMGFmZmU2NWRiMmI3N2NlNWU3NWNlYWVmY2M3M2Q3NGYyMjk5YTg5NjQyZmFiNjcyMmQ0Nzk4NGQ1ZWNmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q2NDI5Njg5N2ZlYjkzNGFhOWViOWFlYWVlNTU0NDY2MzgyMmJlZGZmZmIyYjUxY2Q1Mzk5MzAzZDA2M2M0YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_273a3543b212477c846a27c94aac696c",
+      "statement": "/lfg Phase 5 repeatedly dispatches runtime-verifier with MODE=gate, fixes and commits each failing step, and does not advance until the verifier reports PASS and .psd/last-gate-result is GREEN at the current HEAD.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md#L1-L60",
+          "version": "repo-lines-v1:sha256:a86318872d1f7c99ff020eb7e22d6c10c97861de7a07392c583ca03b44d38493:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNmFiZWU2NjAwMGU3YzYxMDZkZTlkNmM4Yzg5YzlhZGUwODBkNmU5MzlkZDYwMWM1MGFkZmIxODBiZTk4OTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L108-L126",
+          "version": "repo-lines-v1:sha256:b279ca58a5732d6ed5edda57876d06dd63850f026f08da1ba219ccd5114142e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYWY4YTNmZjQ0MzAyNDJlN2RhZDY2YThhNDQwYzQwN2NiMjY0MGVmZGRlZDZlOTUyZDI3YmI2NDJmZjhmNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMDI0ODdkYmYyMzRiMmM1ZGQzODA4NmZlZmE4NWJiYjM0ZGQyZGM4ODE2ZDAxMzQ1NzE0Y2Y3NTJkZWNkNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZjFlYTgwMWY0NTNlMzgxOTMzNDg3NjMzOTg0NmVjZjI0NmUzMTlmMGNhMWY5MDQzNTA4NDA3ZDM3MGVhNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eba7adbd08a9439281feba22b6777e91",
+      "statement": "/lfg Phase 6 reads the reviewer set from .psd/verify.json review_agents, dispatches the enabled reviewers once in parallel, fixes all P1/P2/P3 findings, and re-runs the Phase 5 gate before opening the PR.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L128-L140",
+          "version": "repo-lines-v1:sha256:22d86201af97cd56a1ee002b272720511d0b2dd2b682f7ad526d3bc35c68be53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTYwMjljNjk0YjlmNTZjZjkwOGY2ZGJmMDZjNGRlNGYxNjY0NTFmMGY5YTFmYWZiM2Q2NTM3MGQ4ZWY1MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYmFiOTZhNzU0MWE2NzQ5MzQzNTdlNjNlM2IyNjZkMzE1NDMxMmVjN2JhZjE5M2JhZjUwMWViYWE5NzczYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMDc1MzcyYjQxZTNkNjhlNjA2YTFjYTFjMGM4MWI1NTY2NzFmODExM2IyMDI3NjMwYTg0ZWY1YjQwM2VkY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2OTkzMmVmYTAwOGY2MTg4NDIyNjdjNmVmNTA2YzliMTk2OTljZGI3Y2E5NDIzYmU2MzExOGNiMmQwYTUyNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8f89a8d14304e6188a7b12c215ddaba",
+      "statement": "/setup writes review_agents as three groups (alwaysOn, languageReviewers, contextTriggered) with every agent flag set to true, so the active self-review set is determined by the project's verify.json flags rather than by a hard-coded list in /lfg.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md#L81-L150",
+          "version": "repo-lines-v1:sha256:520765f003d5cc1b113594e5b9997e3a24d498b684e29b93ffe0c67ae12252ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMTUzNWNmMDcxOTIyM2MwMTVlN2FkZDIzNjc4ZTMxZGIzNTcyZjlhNWM1YTZjMGUyNjI3MGVlZWI3ZDg0NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NDQzMDIyOGM0ZGIyODJmYTg4NDk4YmVkNzMwOGY1MzM4ZjZiN2Q3N2U5MTM5NGI5YzM4ZThiYTQyMmFhZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODg2ZTgwNDA1YWE5MTkyMDg5MzhkYzQ0NWQ2Yzg2OTk5OTY3OWVmNDIzYjBlMDJiMWZiMjAxMDg1M2U5MzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a83cf2a4479a48328117a28af859124b",
+      "statement": "The agent manifest's Orphans table is stale: the reviewers data-integrity-guardian, agent-native-reviewer, performance-optimizer, documentation-writer, configuration-validator, breaking-change-validator, document-validator, telemetry-data-specialist and bug-reproduction-validator are reached through /setup review_agents and /lfg Phase 6 context-triggered review, so they should not be treated as orphans.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/agent-manifest.md#L80-L102",
+          "version": "repo-lines-v1:sha256:edf14b963428ce52eed5a0fd40331ab600cefcb33055104bcefccb2347ae0bc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhM2MwNGFhYWVmN2I5OWNiMmEzMmQwNGYyNDI4ZjI2ZTljMjRkNDUxMWZjNGEyNzAwNWExODlhYjdiYzI2YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZGUxOTNjNmRjZDAyYjU3ZjczOTcwMWJiNTNkN2ZjMDkxMjBjNjhiNGI1ZmZjNDNlNGNhZmRlYmViMGJiNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMTkwNDhiZjRkZTk3Y2IzYWNhZGRiNmJhYzFlYTJhZGM0N2I4YjlmNWVlNDM4NDhhMmM2Y2RkNGE2ZTdhNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L128-L140",
+          "version": "repo-lines-v1:sha256:22d86201af97cd56a1ee002b272720511d0b2dd2b682f7ad526d3bc35c68be53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTYwMjljNjk0YjlmNTZjZjkwOGY2ZGJmMDZjNGRlNGYxNjY0NTFmMGY5YTFmYWZiM2Q2NTM3MGQ4ZWY1MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYmFiOTZhNzU0MWE2NzQ5MzQzNTdlNjNlM2IyNjZkMzE1NDMxMmVjN2JhZjE5M2JhZjUwMWViYWE5NzczYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMDc1MzcyYjQxZTNkNjhlNjA2YTFjYTFjMGM4MWI1NTY2NzFmODExM2IyMDI3NjMwYTg0ZWY1YjQwM2VkY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2OTkzMmVmYTAwOGY2MTg4NDIyNjdjNmVmNTA2YzliMTk2OTljZGI3Y2E5NDIzYmU2MzExOGNiMmQwYTUyNjcifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md#L100-L150",
+          "version": "repo-lines-v1:sha256:84edd9fb5aef45f56c9409a1a876b7bf78c2bdb1286a28bcea9cbd934a6e0669:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZTIyYzBmOTU0ODBlMTliMDRmNzQ4OTI0N2FjZmZhZjA1ZjI2N2U2ODAzMmZlYmMzNGQ0MGNjZTEyOGM0ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMTUzNWNmMDcxOTIyM2MwMTVlN2FkZDIzNjc4ZTMxZGIzNTcyZjlhNWM1YTZjMGUyNjI3MGVlZWI3ZDg0NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3M2UxNzJlODM3YzQ3MDA4YjQ0NWY5NzA5ZmJiZTJiNzNiMjAyYmQ5ODE0Y2JiMzVjNmRmMzA2ZWZlOTZiMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ODg2ZTgwNDA1YWE5MTkyMDg5MzhkYzQ0NWQ2Yzg2OTk5OTY3OWVmNDIzYjBlMDJiMWZiMjAxMDg1M2U5MzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6d556c255eb4e2681777112d0977553",
+      "statement": "No skill dispatches work-validator, and the agent manifest's claim that /lfg dispatches it and that /evolve dispatches learning-writer directly is not supported by the skill text; work-validator's own description ties it to the removed /work skill, and /lfg Phase 6 mentions it only parenthetically.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/workflow/work-validator.md#L1-L10",
+          "version": "repo-lines-v1:sha256:058486d9015783f5335de0f51d391f64f94bbf7b8092b88f169659604eca8cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZGY0MTQ3MDczNGFlNjE0YWJjZDlhMzNjMWQ4NzQzMTM2ZTNjZGI2ODJhNzY0MzQzYzg5MTI5ZWY5ZGVmOGMifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/agent-manifest.md#L30-L36",
+          "version": "repo-lines-v1:sha256:b309ab99e435de1796456a376fc5cb528628544346adc85ef7c1ad409d6c8530:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJiN2M0MjFkMjBiMjhiZDBhMTMyMjdmY2ZmNWYwY2I5OWVlNTc2ZDVhNThjYjI1NTExMzY5YzgxZmI1MDdmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdiMzFiMjZmOWRhYjlhYjkyNDRhM2FjOTI1ZjQzNzVjZTYyYmE5NTFmMjM2ZTA1YTg5YjA1NmNiMTUwMjk4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGIxYWY4MDliOTdkNjdlMWRmYThkYmIwODNmNmQ2YzRmZjdiNDNlZDRjNzlhM2ExYzU2YmQzZDlhMmIyMDY3MiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L100-L110",
+          "version": "repo-lines-v1:sha256:3ea2f8a6b0697fe35d4690d9cbb584ffed9e33482a751e855ea8041b375d85be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MjhiY2I5ZGJlZmU5MmQyZDBlMDRjMjg2NWI1NzkxMzBkM2RmMjQ3MmQ2ZjhiY2I4ZjgzZjY4YWJhNDA2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYWQ3MjM4MWQwNjc1MTE2Y2Y4ZWVjN2U5NzMxMjIzODcxM2NiMzk0NWUwOThiNmRjMDU2NGEwODJmNTViNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTE1MjY4NWFlYzkwODBjZmNhMTI2NmY1ZjljMWRjZjZhZjhmMGY0ZDIzM2Y2NjJlMWZjZWE2OTk4ODJkMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MDRhNjU3YTg5YTU2NDI4NDFiM2FlNTkxN2Q2OTdmNDE2ZTVkZWE1MjQwNDA5ZTI3MTZiMWNjMmU1YmJiNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ba77d2a7af44b369ba409e0247d616f",
+      "statement": "/lfg Phase 7 commits the captured screenshots to screenshot_dir (default .verification) and references each committed image by a commit-SHA-pinned GitHub blob URL with ?raw=true; when no image exists the PR Evidence section must state N/A and must not imply attached screenshots.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L142-L185",
+          "version": "repo-lines-v1:sha256:23a2307687e06e643f6e188e746b6c2c551c0941ecf78af209a6771fd9039e26:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MWVmZjJlNTgxNTNlNzg0NDU0NTFjNmMxYzBjZTdhZjBlNTY2ODI1ZTE5YWRmMDI5Nzk4ZjU5MmM1MGMwY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNmEzNWE2MjI0YzhmYTFiMWMzZjk2MWVmZDdkMDU1YjJkOTk1ODYyNmMxODUyMGY1Mjg5M2I2NjZhNTJlNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjMDg1NjE1YzRmYjBmMWJiZmQ3M2ViMjFkN2FhNGQzNTNhNTAxYTA2ZGEyM2I3YWU4YjIzOGE5YTk3ZGE1NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlYzMwNWQ0YWRkMzhjMWE5ZDFlNDk0OGRlN2NhNTZjYWRlYWFlZDQ0MDZiYjIwZmIxYTYyNGM3NDE1N2JmYTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89cd6d4cfb4d464e99961743cc18813b",
+      "statement": "/lfg Phase 8 runs a watch-until-clean loop capped at 10 rounds: it waits for CI and for every reviewer login in .psd/verify.json reviewers, categorizes and fixes comments, re-runs the gate, and exits only when the PR is approved with no failing required checks and no unaddressed actionable comments; after 10 rounds it escalates through AskUserQuestion.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L187-L210",
+          "version": "repo-lines-v1:sha256:057338f5a0dacd9f509bf9d5b83f063eaf1764e4779af5d369bdd0f9d92c2c5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0M2RmMDVhZGQ2MjlkNzk0OTcyNzRmZWU5Y2EwZjVhYWY0NTYzMmM4MDliZmYxMjZlZTFjNjVjNWVmNjIwYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5M2MzMDkwYjQxOTA5YWQzODU0YmMzOGU0YjFiMTM0NGFkZjJhYWJhZWFkZGUzNzcyN2FhOWFjZTljZmQyZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYjU1NzM5NGRkNTEzMmUxYWEyYTI1ZDE4ZTU3ZTVhZWQ3YzFiYWUwMzljY2Y4MWMxN2JjN2UxNWM5NjFjMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_505ab4a85f774f238b35efadc2eddd89",
+      "statement": "The /lfg watch loop reuses the routines/pr-fix machinery and round-marker comment format, so interactive /lfg runs and the pr-fix routine can interleave on the same PR.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L187-L195",
+          "version": "repo-lines-v1:sha256:20ad7d455859aef53f20491242d6c5832cd1a7ffc94a550beac46cac0d56783b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljNzBmNmNkYTIzYjgxNTlhOWNjNGU4MDk3MjgwNThkMTM1MTU3MTlkY2E0MDliYjlmYzY4ZjJhZjBlNDI5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkzYzMwOTBiNDE5MDlhZDM4NTRiYzM4ZTRiMWIxMzQ0YWRmMmFhYmFlYWRkZTM3NzI3YWE5YWNlOWNmZDJmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI1NmEwZTAzMDI5YTFmOTJiN2FmYjAzMDUyMGEwODFhNWI1YzU2NzU5M2U3ODg4MDg0YWMzYTNiYWU3MzdhNyJ9"
+        },
+        {
+          "resource": "repo://routines/pr-fix/routine-prompt.md",
+          "version": "repo-file-v1:sha256:9fe6aca509881fa47b5b920438b7812d6330cb65ddf795cb6f9aeaf3d5eb7d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_5436a601ad9143e39562ed22290da0f6",
+      "statement": "/lfg Phase 9 dispatches learning-writer on every run; only the commit of docs/learnings output is conditional on commit_learnings in .psd/verify.json, which defaults to true.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L212-L232",
+          "version": "repo-lines-v1:sha256:6db673adc8c82026a9a502946cafd2355039d6dd2010dbdf42429129825c0ad9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMGM2ZWIzZDRiMzg4ZjhjM2VhMjNkNzhlOTIzYmFhOGE1ZGM2MWI1MzU2MzIwNTc0MjdjOTU2ZTJmM2Y1OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZTY1ZGRmZWE3NjM1YjYwMDczMTNhYTRmNDc5OTk2NmE3ZjU1ZGY3ZTkxNThiZmJiZjc0NTNjNmIzMjZmZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZTRiM2NjNmFjMmM1MTE2NGI5ZWU2NTk2MWIyY2YzMjY4Y2Q4ZDhmNzkwNDljNzVkYWEwN2NjZTlkMzlhNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c8a5f3a535e4fb89b399fa8f3b0cd05",
+      "statement": "learning-writer deduplicates by grepping docs/learnings for key phrases from the insight, skips only a substantially identical learning with the same root cause and solution, and otherwise writes docs/learnings/{CATEGORY}/{date}-{slug}.md with frontmatter.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/workflow/learning-writer.md#L1-L111",
+          "version": "repo-lines-v1:sha256:45ecc53bc052ca6edbd72f63114a77fb1afe7583303c8cee94011fb75c48a547:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkNjgxMDg3MGE5Y2UxMDYyZjljNThlZDhhOGRiOGMyMGRiYWE0NjBlNWQ2ZGQ5OWE2MGY3YjBkZmY1OGY0ZWZhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c287dccebdd48e2a333e69dca21bbc3",
+      "statement": "The cloud /lfg routine dispatches learning-writer as a non-blocking step after opening the PR, so learning capture also runs outside interactive sessions.",
+      "evidence": [
+        {
+          "resource": "repo://routines/lfg/routine-prompt.md#L203-L220",
+          "version": "repo-lines-v1:sha256:9ed84e3fbc2ebbf21c1727ad93174fb6debeae59613ada8eb5d3862013c50efb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YTg0OTIzYmViMjkwOWY1MGZiMjAxMmIyYTQ4NDVlMDhiMDU0Y2QxZGE0ODFjNDk0YjEzYWExZWNiNWE1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YTdiNzk1YmJiNzc1Y2I5NWQ0NTQ1NDljOTAwNWNiMzFkNDU3YjcwODkzOGU3ZjVhMGVjMDcwYmZmMDMwOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f03fa7d6f97f45caa93db2eaba9bc604",
+      "statement": "The finalize step touches the .psd/finalizing sentinel, which arms the Stop hook; the hook then blocks finishing unless the cached gate result is GREEN, matches the current HEAD and the tree is clean, and it clears sentinels older than 30 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh#L1-L58",
+          "version": "repo-lines-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDNiOWU4ODBhNzc5NzU0OTNkYzdlMzU5MTQ0YzAyOTVhNGY2OTRjZmUwYWY0ZjkyOGMyMjMwN2JjNWMzMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L226-L240",
+          "version": "repo-lines-v1:sha256:0e9384ef33cc300cce043f4d9257106f0c9e7b534d4f5a9372e25096450ba7aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNjlkYjE5ZGM3ZjNmNTAxZWU5Yjc3MmVkYzcxNWM1NzAyMTc1ZTk1MDgwYzBhYmEwY2JmY2M5ZTc0MGY4YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MjkzMTZkNjM0YWY4MzEyOTU3ODY1YTA4ODRmYzkxOWMyNzhiMWM2ZTc1ZjllNTkyYWNmN2M2NjVmOWNiY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkZmY0YjM1MjEzN2VhMDQ4ZGUwZDExZWY4MmRmN2M1NTM3ODlhZTBkNDBmYjVlNGJjMTg2NDhiZmM3ZTU2NjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d344b381508b4667b1f4e1d239d093af",
+      "statement": "/lfg enforces a no-deferral rule: failing tests, lint warnings and reviewer findings are fixed in the same session rather than deferred to TODOs or follow-up issues or suppressed, except for external blockers, which are escalated.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L18-L26",
+          "version": "repo-lines-v1:sha256:79793f39ea95293c9e9e9f2f2d9eb9d2a2ab7cf418447110f1410ea63200575a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ3OTI4NjRjMGU1NWY0N2UxZTg5Nzk5MmI2Njc0NTU2Y2FkMzE2NWYyNjY3Y2Y4N2E4MGZlOTYyZTFhYTgxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk2MDhkODJmZWRiMDA4NzM4MDVjMWYyZjAzNjViOGQ3YTJhYjc5NGM4ZDQzYmI1ZmE0NmQyODlmYzQ3Y2RiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRhMTlmM2ZhNzcwODNhM2EyNjg3NWZkMGJjNmMzODUxOGRiYzgxNjFjYjY2NjdjMTc0YzQzOTFiOWI2NzYzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b04eac48cc1407392f08dc761f2297d",
+      "statement": "Learnings are stored canonically at repo-root docs/learnings/{category}/{date}-{slug}.md and committed; the plugin-internal plugins/psd-coding-system/docs/learnings/ path and its .evolve-state.json are gitignored.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L1-L12",
+          "version": "repo-lines-v1:sha256:99b4e22c37d1738d54432cfaec5a82b15bc858bcaf5b60df7050c2fc7f9c19e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYjBjNjY1ZWRkZmVmMThkMWIxM2Q4NTIwY2UwZWRjZGRjZGE5YmE2MWQ0Yzg0MzI0ZTg1YzA1MmFiY2E4Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ODg3OWMyMjA4MTI4ODQ3OTJmMjkxYThlNjhjYzQxM2M5YzJjNmI4N2I4MjIzNThlNWU4ODNiZWQ0YWE1YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNmZmZjJkNzU5NjY0YTZhYjI4ZTZjM2Q3ZGRjM2JlNWYwMmQyZWVhMDUzOWU2NzYxM2ZmN2E4ODU3MTExNWIifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L220-L230",
+          "version": "repo-lines-v1:sha256:93ba6430826a7943d48f6cbc677f5939710242b44b1114fb41d2a4ba236ee740:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmFlYjNjNjY3Zjc3NjEzNTg1NjIxYmI1ZjVjNWM3ZjkwZWFjZTc4ZDcyYzM2Nzk4MWU1YzI4NjM3YThkMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZDE3YzY0YTVmOGExOWIyNGI1NmYzYTVhMGEyNzRiNjhiODRjYTM2NTcxNWRhZTY2ZDRjY2UwZDQxY2ZlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMDRmYTI0ZDcxMThjZDA4M2Q0ZDZhNThmOWIwNmNlNjNlMzQxOWNmM2U1YTE4OTE1OTY4Njg1MjJkZGNmY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1136cdd645f043d59d738258e63ba739",
+      "statement": "/evolve takes no arguments and selects the first matching action from a six-step ladder: deep pattern analysis at 8 or more unanalyzed learnings, release-gap check after 30 days, universal pattern contribution, plugin comparison after 30 days, automation-concepts extraction after 14 days of quiet, and a health dashboard by default.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L166-L215",
+          "version": "repo-lines-v1:sha256:378c938ac3a33418e915cdd9d883943c705b49601c37cdd704ba62e2356b47db:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNjk0OTRhYTA5ZGQxMDU4OTYzMTg5NjVjN2M3NmNkOGQ4ZjI4NTgzNGRkYWY4YTRmZjFlMWZiNGUzMWJkNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNjNiOGQxM2Y5YmQwOThlMzdjMTU2ZmY4YjIxNjA5MTEyNzVjMzEwZmYxZmU2NzFmZDlhNmEwM2MyZGQ4NjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d65198901dc4455fa29ead0308deac0a",
+      "statement": "The /evolve deep-analysis action dispatches meta-reviewer and then compounds: each durable insight is folded into CLAUDE.md, docs/patterns or agent instructions, and the compounded learning files are removed with git rm in a commit, so compound-then-prune is the normal way learnings leave the repo.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L232-L266",
+          "version": "repo-lines-v1:sha256:27d64f57bfe72e0a63da792117a53c62f59dc00b26d9ae7e5989da2f0afb9f4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMmU2MDY1MDFjMjBjMDM4ODEwZjk3ZTJjMjk5YTE2MTMwMmI1ZWYyZDU5N2YzZDU1NmMwY2FlYTExNGEyM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYWU3MzExMGI4ODYyMzk5NWYwMzgzNzBlNjExMjJiYmE1NmZkYzU0M2Q4MWQxNjFmYTI4ZmVlYjllNzRhOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZTdkY2M4NDlmMDhkZjlhMDg4OTA4YzI5NDM2ZmNmN2UwMzRmODNkODhkZDdkOTM2Y2E3NGQ5ZDQ5NmJiMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_497ea9a9c69a4c329a07613975cc0872",
+      "statement": "/evolve applies a 90-day TTL to learning files as a safety backstop for uncompounded learnings and flags any SKILL.md containing more than five deferral phrases as behavioural drift.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L70-L135",
+          "version": "repo-lines-v1:sha256:17dd35d4e7e5b186c5b4f59e7b68bf08e7ba8f66e88d6f53bebeae8391ce212d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YjMxM2Y4Y2RjNzQ5N2QyYTdmOWNkMDAwNTQwZDM4YTJlODVlZTY5ZTQ5MWQxN2Y1ZjE3YWY5YmUyNDNiMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYmQyZDlhZmYxZTRkZWExZmZhM2RlN2NhY2ViZGFiYzk2NmQ0NWFmNzc1OTJjYTkyMDkyMjc1OGYwZjcxZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MDRhNjU3YTg5YTU2NDI4NDFiM2FlNTkxN2Q2OTdmNDE2ZTVkZWE1MjQwNDA5ZTI3MTZiMWNjMmU1YmJiNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ebf567c276b44c792a49765b51a4e32",
+      "statement": "/evolve Phase 0 warns when the repo plugin version differs from the cached plugin version but still runs the evolve action.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L14-L40",
+          "version": "repo-lines-v1:sha256:f23d13e72f08725e528e66d497502d5a0efb39a3df916e99f6076d51c5800977:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZjQzYjk4MzljYWI5YTdmODYwMzgxNzhkNjY3ZjllMWQ2ZWNlMWMwMDMxYTQ5MjcxODMwNmRjMzIzMGIyZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMjIyZTU4MzZlZmJjOTg5NDM4MmM4YjFmNmE5MzY3NDhiYWVmZmIyNjMxNGJjYmE1YWRmZDE1NmJkY2E1NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkN2Y0NmMzMWU5MTQ5ODJmNDBjMTgyOWIwNDAzYzc0ZjMzYTg5NjAwZWE1NjY4ZTdmZmUzNWZlMGM1Y2M3ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYjE4YjUzYzIyMGNiMDhjYWRhYjEwY2I5ZTY5Y2QzMGJlNjMxYjg2ZTg3M2JlYTgwZTQxNjBlNmVkZmE3ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27992c390b0841b689e48ed6d0492c4f",
+      "statement": "/evolve Phase 4.5 routes plugin-level findings to psd401/psd-claude-plugins with the evolve-feedback label and project-specific findings to the current repo; a concrete project-specific fix is written in the issue-contract shape with a DoD block and lfg-ready label.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L380-L470",
+          "version": "repo-lines-v1:sha256:eda0c2acf3699d1e24d90011cb984bb5f867063152df8a63e43fd0dd209d762d:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4Njc4NGM2NmI2NDQyN2FjNWFiZmUzY2U0MzcxMjllZmY5MTQzM2ZjMTZhZWUwYWY2MmUzNzE5ZDI3NmNhOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZWYwY2ZlZGRhMjljNDYyMjNhYWQ3NDA2MmFjMjQ4YjU0NGU2NTllYjdlZGU4MTA4N2ZkYTZiMDkyOTYwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3YjRkNTg0MTY2OTg1MmU2YzU0NmRiMjM5NDEyZTNlZDNjZWVlODZhY2Y4NTlkMTg4ZjhmNjFlNzQ5ODVjMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NDUwNWYwN2ZhNDE0MzZmMzBkZTA3ODYzYmI2ZTg0OTM0OTVjMDJjYWYwMDc2NGQ5NDUzYmY1YTNiMjI1OTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77505457abaa411d8318e26e361de7fa",
+      "statement": "/evolve never creates contribution PRs for universal learnings without explicit user confirmation.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/evolve/SKILL.md#L320-L345",
+          "version": "repo-lines-v1:sha256:eb0cb6b1695dbeca6aa82e7476506d3e86a9d23472b6faff26152dcd18ece97b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlOWZiNmQxZjA4ZjMxMjZkYmI2NzcyNDNhMDRiY2ExNDIwMDc4MDdlNzE3ZDExNjI1M2NkOTIxMzViZjljODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMzFiMmQyZjAzYzA0YmNhYzIxNGU0ODEzYzJjYzQ3MjM5MGYwY2RhMmUwM2NmOTllYTE3ZTE4ZjcxMTMxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYTMxNmM0NzIwYTAwMDNiMWM2ZWVjNzU3MjJjOGMyMjM5Mjk3YzdiYWUyZTI1OTAxYmRmMWEyNGRlODc0OWQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:02:02.378Z"
+  }
+}

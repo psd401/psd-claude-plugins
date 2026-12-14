@@ -23,7 +23,7 @@ openwiki:
     - "claude plugin validate ."
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:01:48.114Z
+    at: 2026-12-14T08:02:02.378Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -57,7 +57,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_client.js
   - id: openwiki-source-887dd3ed4cd0504099a1e3e3
     resource: repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_mcp_client.js
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 ---
 
 # MCP server plugins
@@ -76,7 +76,7 @@ The marketplace configures five MCP servers across its plugins. Only two of them
 
 The `n8n` and `documenso` plugins each set `"defaultEnabled": false`. Install the plugin, then enable it from the **Installed** tab of `/plugin`. Keeping them out of psd-productivity means staff without the credentials never see a failing MCP server. The n8n plugin was split out of psd-productivity in an earlier release, with its proxy moved unchanged ([CHANGELOG](../../CHANGELOG.md)).
 
-The matching skills, `/n8n-manager` and `/documenso-manager`, stay in psd-productivity. Their REST clients extend `BaseApiClient` ([productivity plugin](../architecture/productivity-plugin.md#api-client-convention)). `/n8n-manager` also has `n8n_mcp_client.js`, which calls the instance MCP endpoint directly with a bearer token read from `N8N_MCP_TOKEN`. The skill does not depend on the opt-in MCP server being enabled.
+The matching skills, `/n8n-manager` and `/documenso-manager`, stay in psd-productivity. Their REST clients extend `BaseApiClient` ([productivity plugin](../architecture/productivity-plugin.md#api-client-convention)). `/n8n-manager` also has `n8n_mcp_client.js`, which calls the instance MCP endpoint directly with a bearer token read from `N8N_MCP_TOKEN`. The skill does not depend on the opt-in MCP server being enabled. The enrollment workflow's use of n8n is described on its own page: [P-223 enrollment cycle](../workflows/p223-enrollment-cycle.md).
 
 ## Proxy launch flow
 

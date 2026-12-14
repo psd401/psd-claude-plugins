@@ -22,7 +22,7 @@ openwiki:
     - "shellcheck --severity=error plugins/psd-coding-system/scripts/*.sh"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:01:48.114Z
+    at: 2026-12-14T08:02:02.378Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -82,7 +82,7 @@ sources:
     resource: repo://plugins/psd-coding-system/skills/setup/SKILL.md
   - id: openwiki-source-3a530bb54e723da42e5a49ee
     resource: repo://plugins/psd-coding-system/tests/fixtures/meta-compound-analyze-fixture.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 ---
 
 # psd-coding-system plugin architecture
@@ -142,7 +142,7 @@ Agent frontmatter `name:` is the dispatch identity, not the filename. For exampl
 - `/lfg` Phase 6 dispatches, in parallel, the reviewers listed in `.psd/verify.json` `review_agents`. The always-on set is `security-reviewer`, `correctness-reviewer`, `adversarial-reviewer`, `code-simplicity-reviewer`, `architecture-strategist` and `pattern-recognition-specialist`. Language and context-triggered reviewers are added per changed files.
 - `/lfg` Phase 9 dispatches `learning-writer`.
 - `/evolve` Priority 1 dispatches `meta-reviewer` when at least 8 learnings are unanalyzed. `learning-writer` is also dispatched from `/evolve`.
-- `work-validator` has an agent file, but no current skill dispatches it. Its own description says it orchestrates `/work`, a skill removed in v3.0.0. Treat it as unwired.
+- `work-validator` has an agent file, but no current skill dispatches it. Its own description says it orchestrates `/work`, a skill removed in v3.0.0. Treat it as unwired, even though `/lfg` Phase 6 prose still refers to "Work-validator" running a language/deployment subset.
 - `gpt-5-codex` and `gemini-3-pro` are referenced by no skill. They run only as ad-hoc second opinions.
 
 `plugins/psd-coding-system/docs/agent-manifest.md` is the dispatch map, but parts of it are stale. Its "Orphans" table lists agents that the current wiring does reach. `/lfg` Phase 6 and the `review_agents` block written by `/setup` enable `data-integrity-guardian`, `agent-native-reviewer`, `performance-optimizer`, `documentation-writer`, `configuration-validator`, `breaking-change-validator`, `document-validator`, `telemetry-data-specialist` and `bug-reproduction-validator` as context-triggered reviewers. The manifest also still names `/lfg` as the dispatcher of `work-validator`. Check the skill text and `review_agents` before treating any agent as orphaned.
@@ -184,7 +184,7 @@ flowchart TD
 
 **Secret redaction.** `redact-secrets.sh` reads the tool output and applies perl substitutions for `sk-`, `xoxb-`/`xoxp-`, `ghp_`/`ghu_`/`ghs_`, `AKIA`, `Bearer` tokens, `AIza` Google keys, and `password=`/`secret=`/`token=`/`api_key=`-style assignments. Because `outputReplace: true` makes the stdout replace the tool output, the script always echoes the redacted text, even when nothing matched, so valid output is never blanked.
 
-**Stop gate.** `verify-gate-stop-hook.sh` is a backstop, not a test runner. It exits immediately (allowing the stop) unless two files exist: the `.psd/finalizing` sentinel and `.psd/verify.json`. A sentinel older than 30 minutes is removed as stale and the stop is allowed. Otherwise the hook reads `.psd/last-gate-result` and blocks unless `STATUS=GREEN`, `HEAD` equals the current commit, and the working tree is clean. On success it removes the sentinel and allows the stop. The hook never re-runs the suite, which would hang the UI. In the current skill set only `/lfg` Phase 9 creates the sentinel, so mid-implementation turns and PR watch-loop polling are never gated.
+**Stop gate.** `verify-gate-stop-hook.sh` is a backstop, not a test runner. It exits immediately (allowing the stop) unless two files exist: the `.psd/finalizing` sentinel and `.psd/verify.json`. A sentinel older than 30 minutes is removed as stale and the stop is allowed. Otherwise the hook reads `.psd/last-gate-result` and blocks unless `STATUS=GREEN`, `HEAD` equals the current commit, and the working tree is clean. On success it removes the sentinel and allows the stop. The hook never re-runs the suite, which would hang the UI. In the current skill set only the `/lfg` finalize step (Phase 9) creates the sentinel, so mid-implementation turns and PR watch-loop polling are never gated.
 
 **PreCompact snapshot.** `pre-compact-context.sh` prints the current branch, the count of uncommitted files with the first 15 entries, up to 10 commits since the default branch, and the issue number when the branch matches `feature/NNN`. Outside a git worktree it prints a skip message and exits 0.
 
@@ -201,5 +201,5 @@ flowchart TD
 
 - **Add or modify a skill or agent:** edit `skills/<name>/SKILL.md` or `agents/<category>/<name>.md`. Keep explicit `model:` and `effort:` on skills, and keep agent model pins on `claude-sonnet-5` unless the agent is one of the four heavy opus agents. Update counts in `CLAUDE.md`, both READMEs, `plugin.json` and the marketplace entry, and update `docs/agent-manifest.md` if dispatch changes. Bump the version per [version tracks](./marketplace-structure.md#version-tracks-never-mix).
 - **Add a hook:** keep per-edit checks single-file and sub-second. Add the entry to `hooks.json` in the nested `hooks` array shape. Shellcheck the script; CI lints all tracked `*.sh` with `--severity=error`.
-- **Validation:** `claude plugin validate .` runs locally when structure or frontmatter changes. CI does not run it. Shellcheck runs in CI (see [CI and automation](../operations/ci-and-automation.md)). The plugin has no unit tests; `tests/fixtures/` holds only `meta-compound-analyze-fixture.json`.
+- **Validation:** `claude plugin validate .` runs locally when structure or frontmatter changes. CI does not run it. Shellcheck runs in CI over every tracked `*.sh` file (see [CI and automation](../operations/ci-and-automation.md)), but CI's `test-command` runs only other plugins' suites, so no CI step exercises this plugin's hooks or scripts. The plugin has no unit tests; `tests/fixtures/` holds only `meta-compound-analyze-fixture.json`.
 - **Do not** edit vendored `chad-review.js` or hallmark upstream files in place without recording the divergence.

@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: psd-productivity plugin architecture
-description: "Architecture of the psd-productivity plugin at version 3.0.2: the 33 skills grouped by domain, the enrollment-validator agent, the secrets resolution order across env, macOS Keychain, legacy .env and 1Password, the vendored Go binary fetch, the BaseApiClient convention, and the input-handling rules for scripts that parse URLs, HTML or shell arguments."
+description: "Architecture of the psd-productivity plugin at version 3.1.0: the 33 skills and 1 agent grouped by domain, the secrets resolution order across env, macOS Keychain, legacy .env and 1Password, the vendored Go binary fetch, the BaseApiClient convention, and the input-handling rules for scripts that parse URLs, HTML or shell arguments."
 tags: [psd-productivity, skills, secrets, keychain, api-client, enrollment, atrium, binary-fetch, input-handling, cowork]
 openwiki:
   roles: [architecture, integration]
@@ -23,6 +23,8 @@ openwiki:
   test_paths:
     - plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js
     - plugins/psd-productivity/skills/psd-brand-guidelines/test_brand.py
+    - plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py
+    - plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py
   invariants:
     - Secrets resolve environment first, then macOS login Keychain, then the legacy Geoffrey .env file; secrets.py additionally tries 1Password last.
     - The legacy .env path read by the loaders is the Geoffrey iCloud path; the ~/.config/psd-productivity/.env location in SECRETS-SETUP.md is not read by either loader.
@@ -34,9 +36,10 @@ openwiki:
   validation_commands:
     - "bun test plugins/psd-productivity/skills/psd-atrium/"
     - "cd plugins/psd-productivity/skills/psd-brand-guidelines && uv run --with pytest pytest -q test_brand.py"
+    - "cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:01:48.114Z
+    at: 2026-12-14T08:02:02.378Z
 sources:
   - id: openwiki-source-f8cffe8370a6f1fe0dc9ba8f
     resource: repo://.github/workflows/parentsquare-cli-release.yml
@@ -74,8 +77,14 @@ sources:
     resource: repo://plugins/psd-productivity/skills/documenso-manager/scripts/documenso_client.js
   - id: openwiki-source-012c3254940142a5aa821b8d
     resource: repo://plugins/psd-productivity/skills/documenso-manager/scripts/health_check.js
+  - id: openwiki-source-7c1dec925338c88de8fcee87
+    resource: repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py
   - id: openwiki-source-00a2c549ea9ab432900d07e0
     resource: repo://plugins/psd-productivity/skills/enrollment/SKILL.md
+  - id: openwiki-source-3fba25b12fb06492c74cf546
+    resource: repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py
+  - id: openwiki-source-05b01c8e9bb2cab00cd821e0
+    resource: repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py
   - id: openwiki-source-6258141b68d35da02dd420b8
     resource: repo://plugins/psd-productivity/skills/html-artifact/assets/chart-snippets.html
   - id: openwiki-source-b76346cde143802173c30adb
@@ -100,18 +109,19 @@ sources:
     resource: repo://plugins/psd-productivity/skills/writer/scripts/extract-blog-samples.js
   - id: openwiki-source-dbaf1a16b25895b31a7fae10
     resource: repo://plugins/psd-productivity/skills/writer/scripts/extract-email-samples.js
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 ---
 
 # psd-productivity plugin architecture
 
-Version 3.0.2. The plugin ships 33 skills and one agent (`agents/enrollment-validator.md`). It works in Claude Code and Claude Cowork and has no dependency on the [coding system](./coding-system.md). Prerequisite: `bun` on `PATH`, because the `n8n-docs` MCP server in `plugin.json` starts via `bunx n8n-mcp@2.94.3` and many skills run bun scripts. Registration and version tracks are described in [marketplace structure](./marketplace-structure.md).
+Version 3.1.0. The plugin ships 33 skills and one agent (`agents/enrollment-validator.md`). It works in Claude Code and Claude Cowork and has no dependency on the [coding system](./coding-system.md). Prerequisite: `bun` on `PATH`, because the `n8n-docs` MCP server in `plugin.json` starts via `bunx n8n-mcp@2.94.3` and many skills run bun scripts. Registration and version tracks are described in [marketplace structure](./marketplace-structure.md).
 
 Recent history that shapes the current layout:
 
 - **3.0.0 (breaking)** removed the `docx`, `pdf`, `pptx`, `xlsx`, and `skill-creator` skills (38 to 33) because Claude ships built-in equivalents. `presentation-master` refers to the built-in pptx skill by name.
 - **3.0.1** was a security-fix patch to scripts (changelog entry 2.37.1). The fixes are listed under [input-handling rules](#input-handling-rules-for-scripts).
 - **3.0.2** (changelog entry 2.37.2) bumped the ParentSquare and Class Intercom CLI binaries to `v1.0.3`, which verify TLS certificates.
+- **3.1.0** (changelog entry 2.38.0) added an `/enrollment` test mode and 27 enrollment pytest cases that CI runs. The enrollment behavior itself is documented in the [P223 enrollment cycle](../workflows/p223-enrollment-cycle.md) workflow page.
 
 The skill's own `SKILL.md` frontmatter description is the source of truth for what it does. The roster below is only a map.
 
@@ -143,7 +153,7 @@ Frontmatter conventions used here: `paths:` file-scoping (adopted on board-polic
 
 `agents/enrollment-validator.md` is the plugin's only agent. It runs on `claude-sonnet-5` with the tools `Read`, `Bash`, `Glob`, `Grep`, `Write`, and `Edit`. It validates P223 enrollment data that the [enrollment skill](#notable-skills) has already collected and computed. It does not collect data itself.
 
-Its checks cover nine areas: headcount consistency between the Enrollment Summary and Student List, FTE recalculation per school level, consecutive-absence exclusions (20 or more days), entry and exit balancing, month-over-month backdated exits, Running Start combined FTE (capped at 1.20 in PowerSchool even though the state allows 1.40 for 25-26), program compliance, non-FTE placeholder courses, and teacher assignment. Its output is a markdown report with Summary, Critical Issues, Warnings, Passed Checks, and Details sections. The agent flags discrepancies for human review; people decide what to fix and submit to EDS.
+Its nine checks cover headcount consistency, FTE recalculation, consecutive-absence exclusions, entry/exit balancing, month-over-month backdated exits, Running Start combined FTE, program compliance, non-FTE placeholder courses, and teacher assignment. For consecutive absences it cross-checks the list in `_district/consec_abs.json` (written by the skill's `scripts/consec_abs.py`) against the P223 exclusion flags, and it does not rebuild the list from raw reports. The output is a markdown report with Summary, Critical Issues, Warnings, Passed Checks, and Details sections. The agent flags discrepancies for human review; people decide what to fix and submit to EDS.
 
 The agent reads three reference documents under `plugins/psd-productivity/skills/enrollment/references/` by repo-relative path. The enrollment skill's own rules forbid repo-relative paths inside skills, because an installed plugin lives under `~/.claude/plugins/marketplaces/`, not in a checkout. The agent file is outside a skill directory, so the rule does not apply to it. Keep that distinction in mind if the agent is ever moved into a skill.
 
@@ -177,17 +187,17 @@ Resolution order, by implementation:
 
 - **Keychain.** Entries use service = the variable name and account = `$USER`. The lookup runs only on darwin. `secrets.js` caches hits and misses in a Map, and `secrets.py` uses `lru_cache`, so an absent secret shells out once. Unattended runs need the login user logged in.
 - **Legacy file.** Both loaders read only `~/Library/Mobile Documents/com~apple~CloudDocs/Geoffrey/secrets/.env`, which is being retired. Do not add new secrets there.
-- **Documentation drift.** `SECRETS-SETUP.md` and the README describe `~/.config/psd-productivity/.env` as the second lookup step, and `secrets.py` has a comment that names it. Neither loader reads that path. Treat the `~/.config` instructions as a documentation bug, and fix the docs or the loaders rather than relying on that location.
+- **Documentation drift.** `SECRETS-SETUP.md` and the README describe `~/.config/psd-productivity/.env` as the second lookup step. The `_load_env_file` docstring in `secrets.py` names it too, and the `pdf-to-markdown` conversion script tells users to put keys there. Neither loader reads that path. Treat the `~/.config` instructions as a documentation bug, and fix the docs or the loaders rather than relying on that location.
 - **1Password.** `secrets.py` checks `op account list` and then runs `op read` for the reference mapped in `VAULT_MAP`. The mapping covers every known secret. Only the Python loader uses it, so a key that is missing from the environment, the Keychain, and the file is found by Python skills but not by bun skills.
 - **Known names and defaults.** `secrets.js` exposes per-service getters (for example `SECRETS.atrium`). `ATRIUM_HOST` defaults to `aistudio.psd401.ai`, because the origin is pinned in every first-party client, and the variable exists only to point at a dev host. `secrets.py` keeps a `KNOWN_SECRETS` list that `--list` and `--check` print.
 
 Output discipline: `secrets.py --get <VAR>` prints `<VAR>: set` on success and exits 1 with the resolution error on stderr when the secret is missing. It must never print any part of the value, because CLI output lands in terminals and agent transcripts. The same rule applies to `secrets.js` CLI mode, which prints only `SET` or `NOT SET`. Keep that rule when editing either helper.
 
-The [MCP proxies](../integrations/mcp-plugins.md) for n8n and Documenso reproduce the same chain in shell, without 1Password. Which skill needs which key is tabulated in `SECRETS-SETUP.md`; never document or log key values.
+The shell MCP proxies for n8n and Documenso are no longer shipped by this plugin. Since 2.36.0 they live in the separate `n8n` and `documenso` plugins (`n8n-mcp-proxy.sh` and `documenso-mcp-proxy.sh`), and they apply the same environment, Keychain, and legacy-file chain in shell, without 1Password. See [MCP plugins](../integrations/mcp-plugins.md). Which skill needs which key is tabulated in `SECRETS-SETUP.md`; never document or log key values.
 
 ## Vendored binary fetch
 
-Two skills vendor a Go CLI: `parentsquare` and `class-intercom`. Each skill keeps its source under `cli/` and a `scripts/ensure-binary.sh` that prints the path of a runnable binary. Binaries are never committed. The Go-specific details are in [Go CLI skills](../integrations/go-cli-skills.md); this page covers the shared shape.
+Two skills vendor a Go CLI: `parentsquare` and `class-intercom`. The ParentSquare and Class Intercom CLI binaries are not committed to the repository. Each skill keeps its source under `cli/` and a `scripts/ensure-binary.sh` that fetches or builds the binary and prints the path of a runnable binary. The Go-specific details are in [Go CLI skills](../integrations/go-cli-skills.md); this page covers the shared shape.
 
 ```mermaid
 flowchart TD
@@ -205,7 +215,7 @@ Caption: the three-tier binary resolution. The first tier is a cache hit, the se
 
 - **Cache.** The directory is `${XDG_CACHE_HOME:-$HOME/.cache}/<name>-pp-cli/<VERSION>`. Each `VERSION` gets its own directory, so a bump forces a fresh download.
 - **Contract.** Callers capture stdout (`BIN="$(ensure-binary.sh)"`). All diagnostics go to stderr, and the script exits 1 with a fix hint when no tier succeeds.
-- **Platform matrix.** The script maps `uname` to `darwin`, `linux`, or `windows`, and `arm64` or `aarch64` to `arm64`, with everything else treated as `amd64`. The release workflows publish only `darwin/arm64`, `linux/amd64`, and `windows/amd64`. An Intel Mac or Linux arm64 machine therefore requests an asset that is never published, and it falls back to the Go build.
+- **Platform matrix.** The script maps `uname` to `darwin`, `linux`, or `windows`, and `arm64` or `aarch64` to `arm64`, with everything else treated as `amd64`. The release workflows publish only `darwin/arm64`, `linux/amd64`, and `windows/amd64`. An Intel Mac or Linux arm64 machine therefore requests an asset that is never published. It falls back to the Go build only if `go` is on `PATH`, and otherwise exits 1.
 - **Version pin.** `VERSION` in each script must match the GitHub Release tag (`<name>-cli-vX.Y.Z`) that the matching workflow publishes. The release must exist before the bump, or users fall back to a Go build.
 - **Lint.** CI runs `shellcheck --severity=error` over every tracked `*.sh` file, so these scripts are covered by lint but not by a behavior test.
 
@@ -232,7 +242,7 @@ No automated test covers these scripts (see [Tests and validation](#tests-and-va
 ## Notable skills
 
 - **psd-atrium** (`scripts/run.js`, `common.js`, `atrium_client.js`): version-based read/write over AI Studio's `/api/v1/content` REST API. Subcommands include `status`, `collections`, `create-document`, `create-artifact`, `edit`, `publish`, `set-visibility`, and image uploads (20 MiB cap, presigned PUT). Exit codes: 0 ok (including approval-required), 1 usage or config, 11 unauthorized or missing scope, 12 upstream error, 14 rate-limited. Key scopes are `content:read|create|update|publish_internal`; `publish_public` is deliberately withheld, so a public publish returns a queued-for-approval result that an admin must approve. Live collaborative-editor features are not reachable.
-- **enrollment** (P223 monthly enrollment): orchestrates PowerSchool reports through Claude in Chrome, then deterministic Python (`scripts/fte_calculator.py`, `enrollment_validator.py`, `entry_exit_balancer.py`, `rs_reconciler.py`, `ale_reconciler.py`, `validation_report.py`, and others) run with `uv run`. It is human-in-the-loop: it flags issues, and people submit to EDS. Shared state lives in a Google tracking sheet written via the `gws` CLI; n8n owns calendar, reminder, and notification, while the skill owns browser collection and computation. Reference docs under `references/` cover FTE rules, school configuration with count dates, the P223 process, and machine setup. The skill must stay machine-portable: reference files are relative to the skill directory, staging goes under `~/Enrollment/P223-<Month>-<Year>/`, and the Google Drive BACKUP is the record. The sibling agent is described above.
+- **enrollment** (P223 monthly enrollment): a short summary here. The skill drives PowerSchool report collection through Claude in Chrome and runs deterministic Python checks and reconcilers from `scripts/` with `uv run`. It is human-in-the-loop, so it flags issues and people submit to EDS. Its SKILL.md portability rules keep file references relative to the skill directory. The full cycle, shared state, test mode, and machine setup are documented on the [P223 enrollment cycle](../workflows/p223-enrollment-cycle.md) page. The sibling agent is described above.
 - **board-policy-formatter**: Python pipeline (`extract_*`, `format_*`, `build_*_docx|pdf`, `verify_fidelity.py`) with a zero-text-modification fidelity check.
 - **html-artifact**, **image-gen**, **pdf-builder**, **multi-model-research** (`research.py`, `llm_client.py`, `pyproject.toml`), and **elevenlabs-tts** / **local-tts** are script and reference bundles; consult each `SKILL.md`.
 
@@ -242,6 +252,7 @@ CI (see [CI and automation](../operations/ci-and-automation.md)) runs these plug
 
 - `bun test plugins/psd-productivity/skills/psd-atrium/` covers `scripts/common.test.js`: body encoding, sha256, content-type detection, presigned headers, argument, collection, and grant parsers, and the idempotency key.
 - `uv run --with pytest pytest -q test_brand.py` in `psd-brand-guidelines`.
+- `uv run --with pytest --with markdown pytest -q tests/` in `enrollment`: 27 cases on invented data in `test_consec_abs.py` (the 20-day absence list) and `test_test_mode.py` (the test-run guards).
 - `go test ./...` in the `parentsquare` and `class-intercom` `cli/` modules, preceded by `gofmt` and `go vet` in lint.
 - `shellcheck --severity=error` over every tracked `*.sh` file.
 

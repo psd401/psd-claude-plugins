@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b64ac164134e822fd39778c0a90a5e871de391287a0b39e94ff1e8d2ba2126c4",
+  "claims": [
+    {
+      "id": "claim_f9a5e491e7bd4845a50468f00e7caa6d",
+      "statement": "The verify gate and Stop hook are opt-in: without .psd/verify.json (or PSD_VERIFY_CONFIG pointing at a missing file) verify-gate.sh prints an inert message and exits 0, and the Stop hook exits 0; if jq is missing the gate also treats itself as inert and exits 0.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5341a644cd2497d985a2221d5975e93",
+      "statement": "The Stop hook acts only when both the .psd/finalizing sentinel and the config file exist; a sentinel whose modification time is older than 30 minutes is deleted and the stop is allowed, so a stale sentinel fails open even if the cached result is RED.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        }
+      ]
+    },
+    {
+      "id": "claim_f94abd9940ab49ada10212bd4f6b5837",
+      "statement": "The Stop hook never re-runs the test suite. It blocks with exit 2 unless .psd/last-gate-result exists, records STATUS=GREEN, has HEAD equal to the current git HEAD, and git status --porcelain is empty; only then does it remove the sentinel and exit 0.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c6265937c9b49478d1475e4f5bb547c",
+      "statement": "The Stop hook treats any output of git status --porcelain, including untracked files, as uncommitted changes, so .psd/ artifacts (the finalize sentinel and the cache) block finalize in a consuming repository unless that repository ignores or otherwise excludes them.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_41917cc2a07a48db9a8a27de2e1b08a4",
+      "statement": "verify-gate.sh runs the configured build, lint, typecheck and test steps in that order as required steps, and runs e2e as a required step only when e2e_required is true; otherwise e2e is optional and only produces a warning when it fails.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_6380008db1714049afe38e74ea16b880",
+      "statement": "In verify-gate.sh an unconfigured or empty command step is reported as skipped and counts as success, including e2e when e2e_required is true, so a required E2E step with no command does not make the gate RED.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa2036636e0149868d4b84fef5b9602d",
+      "statement": "verify-gate.sh does not stop at the first failing step. It runs every configured step, lists all failing required steps in the summary, and reports GREEN only when no required step failed; optional failures are listed as warnings without changing the status.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1681d380a094d8494747a8b9977bc6b",
+      "statement": "After a gate run that reaches its summary, verify-gate.sh overwrites .psd/last-gate-result with STATUS, HEAD (or nogit) and DIRTY (1 if git status --porcelain is non-empty at that moment); the file is not written when the gate is inert.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_a25652c3cef445d4bd6273d3140d4794",
+      "statement": "The strictness setting (default block) changes only the exit code of verify-gate.sh: a RED run exits 1 with block and 0 with warn. The Stop hook never reads strictness, so a RED cache under strictness=warn still blocks finalize, contrary to the DoD pattern and README wording.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcb820f2d06f4d20bc74f82783defb0c",
+      "statement": "Both verify-gate.sh and verify-gate-stop-hook.sh read the config path from PSD_VERIFY_CONFIG, defaulting to .psd/verify.json, while the cache .psd/last-gate-result and the sentinel .psd/finalizing are fixed relative paths that the variable does not change.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b4b8524585f4293815f79737e8627a7",
+      "statement": "/lfg Phase 9 is the only skill step that creates the .psd/finalizing sentinel: it refreshes the gate with bash on verify-gate.sh and ignores its exit code (|| true), then runs mkdir -p .psd and touch .psd/finalizing, so the Stop hook is armed only at finalize and not during implementation or PR polling.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_7511faf4ad0e4dbfb7619d6bff513350",
+      "statement": "hooks/hooks.json registers the Stop hook with no matcher and a 30 second timeout running verify-gate-stop-hook.sh, and registers a PostToolUse hook on Edit|Write filtered to .py and .json file paths that runs post-edit-validate.sh with continueOnBlock true.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L3-L38",
+          "version": "repo-lines-v1:sha256:411ed3e981270bcaa6dfaf6ce3610d6085aec1f22744669f0b52dd4e9439645f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTY2MmU0YjY2MWZlZGVjMGExOGIxNWFmZDM2MzA4OGYyY2Y5NzAxNjlhMjk4MzM0NDVhZjUxZTM5MTcwMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1ZDU3MTA2YTM2MmViMDAwZGFmM2RhNDY3NGM4MmI1MThmZjVhMmUyZjY3ZWU4ZTc1N2EzMzNjMmFmNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYTc2OTA5NDhlZjU0NGZhNWE3ZWQwMWE0ZTFlM2Q0MTE0OGJmMzk3ZGIyODczY2EzZDM0Mzk4ODAzZWQ4MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0N2ZlZTRhY2NhMzA5MDIxNzMwMTE1YzhhZmQwZDk4ZDBjNDEyOWQwNjc5Mzk4Zjk3ODVmYTNkN2MyZmM4NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49be07a89dce4d78bc983ebf84be13d4",
+      "statement": "The per-edit PostToolUse validation is deliberately limited to single-file syntax checks (python3 -m py_compile for .py and jq for .json) with no TypeScript branch, because a per-edit tsc run is a whole-project typecheck that the verify gate already covers.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L3-L16",
+          "version": "repo-lines-v1:sha256:acc01c20386e5e1b3025f35b5bd505907e3d6d591e810afa89c2e4b31a223b2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTY2MmU0YjY2MWZlZGVjMGExOGIxNWFmZDM2MzA4OGYyY2Y5NzAxNjlhMjk4MzM0NDVhZjUxZTM5MTcwMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYTc2OTA5NDhlZjU0NGZhNWE3ZWQwMWE0ZTFlM2Q0MTE0OGJmMzk3ZGIyODczY2EzZDM0Mzk4ODAzZWQ4MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxODdlNDY4Y2RlYTczOGMzZjAzOTAzYTI2Y2RlYjAzZGEzNmM0YTU4MWY1NzBiMTcxM2VlNDBiN2ZlZTU4ZWIifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/post-edit-validate.sh",
+          "version": "repo-file-v1:sha256:5b07a943d294adb682f1de00804a655528a79f10f8fb1d017ed219747540698d"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ac403c4f12347e1bbbc5d037b4771f0",
+      "statement": "The /setup skill is the writer of .psd/verify.json: its show argument prints the existing config, reset deletes it (returning the gate to inert), and its default path auto-detects build, lint, typecheck, test and e2e commands from package.json, pytest, Cargo and go.mod and writes the JSON template.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_494124057b0b4a53bd0a84dd19e14b76",
+      "statement": "The verify gate reads only commands, e2e_required and strictness from .psd/verify.json; e2e_flows and the screenshot options are consumed by the runtime-verifier agent, while reviewers, review_agents, commit_learnings and auto_worktree are consumed by /lfg, not by the gate.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
+          "version": "repo-file-v1:sha256:db80691beab695e6b94c71e2454fff446f7b4c9e75b8977c21f230c18a0b9f11"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b49a1a49a0744d8844e74c240bc7027",
+      "statement": "The baseline.allow_preexisting_failures key is written by /setup and documented as failing only on regressions, but no gate script or skill reads it, so it currently has no effect.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md",
+          "version": "repo-file-v1:sha256:40b1188307609c3bf5894a38baf99abaaaf93559006a53c601b60303601c6ff1"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/setup/SKILL.md",
+          "version": "repo-file-v1:sha256:322a91261369ad17258707b6ed4d8846b0041e984f54c85774bf509d3f24190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1d51fdfe13e4f568e30448753043ba5",
+      "statement": "The runtime-verifier agent invokes verify-gate.sh only when the script is executable and .psd/verify.json exists; otherwise it runs detected commands directly and the gate cache is not written.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/agents/quality/runtime-verifier.md",
+          "version": "repo-file-v1:sha256:59bd6da074e6e564d7218783476745b8c5c853cf44d37a384b5fa982925d738f"
+        }
+      ]
+    },
+    {
+      "id": "claim_593fc02a23aa4073b6ec93460de318d1",
+      "statement": "No automated test exercises verify-gate.sh, verify-gate-stop-hook.sh or the hook wiring; CI's only check on these scripts is shellcheck --severity=error over tracked shell files, so behavioural verification is manual in a scratch repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L26",
+          "version": "repo-lines-v1:sha256:a05e64d1b038c6ac19fbd31b669b9ad9adcc5a97c85711773e157b47664b4434:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIwN2RlZWY5Nzk1YjNhOGRhZTY2YzUzMmRjMWI0YzlhZTZlOWZlNTcxYmQzYjc5MjA5NjJlZTI5ZGY3MjlkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzliNjcwMDAzYjI1N2VmMjgwOTY0Yzk5NzU4ZWMxMWNkMjdmYjI5MmFhOGMzYzY5YWUyOTBhM2MyOTczZDI5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU4Y2Q4OGM5MThkZmEyNmVjNGJhNDJhMzRhZTg3ZTIxMGFmYTY2NWM3OGViZjllOWY1NzFiOTBmNDkzZTllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZjMTIyZjhmYzA3Y2YzYTQ3MDIxYTUxMDI1NGNlYjE0MzhjNmQ1NzExMDk2NDBmN2Q0YjNlYWU2MGMxMGZiZiJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:02:02.378Z"
+  }
+}
