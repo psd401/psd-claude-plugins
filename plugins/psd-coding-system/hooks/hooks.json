@@ -56,8 +56,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "input=$(cat); wp=$(printf \"%s\" \"$input\" | jq -r \".worktree_path // .path // empty\" 2>/dev/null); if [ -n \"$wp\" ] && [ -d \"$wp\" ] && [ -f .env ]; then if ln -sf \"$(pwd)/.env\" \"$wp/.env\"; then echo \"Symlinked .env into worktree\" >&2; else echo \"Warning: failed to symlink .env\" >&2; fi; fi; true",
-            "timeout": 10
+            "command": "bash",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/worktree-create.sh"],
+            "timeout": 60
           }
         ]
       }

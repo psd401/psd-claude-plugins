@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.38.1] - 2026-12-18
+
+### Fixed
+- **`psd-coding-system` 3.8.12 — WorktreeCreate hook blocked every worktree session.** A WorktreeCreate hook replaces Claude Code's own worktree creation: it must create the worktree and print its path on stdout. The 3.7.1 hook kept stdout empty and created nothing, so the desktop app and Claude Code refused with "hook succeeded but returned no worktree path". It also read `worktree_path`/`path` from stdin, but the input carries only `name`, so the `.env` symlink never ran. The new `scripts/worktree-create.sh` reads `name` and `cwd`, creates `<main checkout>/.claude/worktrees/<name>` on branch `worktree-<name>` from HEAD (reusing an existing branch or worktree), symlinks the main checkout's `.env`, sends git and status output to stderr, and prints only the absolute path. It rejects names that escape `.claude/worktrees` and exits non-zero outside a git repository. Timeout raised from 10 s to 60 s for large checkouts.
+
+### Changed
+- Versions: **marketplace 2.38.0 → 2.38.1**, **psd-coding-system 3.8.11 → 3.8.12** (psd-productivity unchanged at 3.1.0).
+
 ## [2.38.0] - 2026-12-10
 
 ### Added
