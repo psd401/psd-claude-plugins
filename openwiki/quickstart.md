@@ -39,7 +39,7 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:01:48.114Z" }
 
 | Plugin | Purpose | Wiki |
 |---|---|---|
-| `psd-coding-system` v3.8.12 | `/plan` → `/lfg` → `/evolve` dev workflow, 44 agents, Definition-of-Done gate, hooks | [coding system](./architecture/coding-system.md), [DoD gate](./workflows/definition-of-done-gate.md), [workflow](./workflows/plan-lfg-evolve.md) |
+| `psd-coding-system` v3.8.13 | `/plan` → `/lfg` → `/evolve` dev workflow, 44 agents, Definition-of-Done gate, hooks | [coding system](./architecture/coding-system.md), [DoD gate](./workflows/definition-of-done-gate.md), [workflow](./workflows/plan-lfg-evolve.md) |
 | `psd-productivity` v3.0.2 (3.0.0 breaking: docx/pdf/pptx/xlsx/skill-creator removed) | 33 district/productivity skills + `enrollment-validator` agent | [productivity plugin](./architecture/productivity-plugin.md), [Go CLI skills](./integrations/go-cli-skills.md) |
 | `n8n`, `documenso` v1.0.0 | Opt-in MCP connections (start disabled) | [MCP plugins](./integrations/mcp-plugins.md) |
 | `collab` v2.6.1 | Threads between colleagues' agents; **published from upstream, never hand-edit** | [collab](./integrations/collab-plugin.md) |

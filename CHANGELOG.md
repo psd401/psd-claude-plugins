@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.38.2] - 2026-12-18
+
+### Fixed
+- **`psd-coding-system` 3.8.13 — WorktreeCreate hook hardening** (review nits from #186):
+  - The hook reuses an existing `.claude/worktrees/<name>` folder only if it is a worktree of this repository. A plain folder or an unrelated clone at that path is now refused instead of returned.
+  - The names `.`, `./x`, `x/.` and `x/./y` are rejected along with the existing `..` and absolute-path cases.
+  - The main checkout is now resolved without assuming the git dir is named `.git`:
+    - from the main checkout: `--show-toplevel`
+    - from a linked worktree under `.claude/worktrees/`: the part of the path before it
+    - otherwise: the first entry of `git worktree list`
+
+  Before this, a repo created with `--separate-git-dir` resolved to the git dir's parent.
+
+### Added
+- **`plugins/psd-coding-system/scripts/worktree-create.test.js`** — 16 bun tests on throwaway repos. They assert that stdout is exactly the worktree path on success and empty on every failure, plus the cases above. `psd-ci.yml` now runs them.
+
+### Changed
+- Versions: **marketplace 2.38.1 → 2.38.2**, **psd-coding-system 3.8.12 → 3.8.13** (psd-productivity unchanged at 3.1.0).
+
 ## [2.38.1] - 2026-12-18
 
 ### Fixed

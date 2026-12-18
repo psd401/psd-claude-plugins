@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: psd-coding-system plugin architecture
-description: "Architecture of the psd-coding-system plugin (v3.8.12): its nine skills and their model/effort pinning, the 44 agents by category and how skills dispatch them, the hook set (syntax check, secret redaction, Stop gate, PreCompact, worktree) and the scripts behind them. Use before changing skills, agents or hooks."
+description: "Architecture of the psd-coding-system plugin (v3.8.13): its nine skills and their model/effort pinning, the 44 agents by category and how skills dispatch them, the hook set (syntax check, secret redaction, Stop gate, PreCompact, worktree) and the scripts behind them. Use before changing skills, agents or hooks."
 tags: [psd-coding-system, skills, agents, hooks, claude-code]
 openwiki:
   roles: [architecture]
@@ -87,7 +87,7 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 
 # psd-coding-system plugin architecture
 
-Version 3.8.12 (`.claude-plugin/plugin.json`). v3.0.0 consolidated 21 overlapping skills into **three disciplined surfaces** (`/plan`, `/lfg`, `/evolve`) plus utilities. "Done" is a machine-checkable [Definition of Done](../workflows/definition-of-done-gate.md), not agent goodwill, and the Stop hook is the enforcement backstop for it. The end-to-end loop is in [plan → lfg → evolve](../workflows/plan-lfg-evolve.md). Registration and versioning rules are in [marketplace structure](./marketplace-structure.md).
+Version 3.8.13 (`.claude-plugin/plugin.json`). v3.0.0 consolidated 21 overlapping skills into **three disciplined surfaces** (`/plan`, `/lfg`, `/evolve`) plus utilities. "Done" is a machine-checkable [Definition of Done](../workflows/definition-of-done-gate.md), not agent goodwill, and the Stop hook is the enforcement backstop for it. The end-to-end loop is in [plan → lfg → evolve](../workflows/plan-lfg-evolve.md). Registration and versioning rules are in [marketplace structure](./marketplace-structure.md).
 
 ## Layout and counts
 
