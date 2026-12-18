@@ -86,12 +86,12 @@ This repo is the **PSD Plugin Marketplace** for Claude Code and Claude Cowork, m
 
 | Plugin | Current version | What it is | Wiki page |
 |---|---|---|---|
-| `psd-coding-system` | 3.8.12 | 9 skills (`/plan`, `/lfg`, `/evolve`, `/setup`, `/worktree`, `/bump-version`, `/psd-sign`, `/chad-review`, `/hallmark`), 44 agents, hooks, scripts | [coding-system](./coding-system.md) |
+| `psd-coding-system` | 3.8.13 | 9 skills (`/plan`, `/lfg`, `/evolve`, `/setup`, `/worktree`, `/bump-version`, `/psd-sign`, `/chad-review`, `/hallmark`), 44 agents, hooks, scripts | [coding-system](./coding-system.md) |
 | `psd-productivity` | 3.1.0 | 33 skills and 1 agent (`enrollment-validator`), Cowork-friendly | [productivity-plugin](./productivity-plugin.md) |
 | `n8n`, `documenso` | 1.0.0 each | Opt-in MCP connections (`defaultEnabled: false`), each with a stdio proxy script and no skills | [mcp-plugins](../integrations/mcp-plugins.md) |
 | `collab` | 2.6.1 | Hooks plus a hosted MCP server for threads between colleagues' agents; published from upstream | [collab-plugin](../integrations/collab-plugin.md) |
 
-The marketplace itself is at version 2.38.1 (`metadata.version`), the same value that `CLAUDE.md` and the root `README.md` badge state.
+The marketplace itself is at version 2.38.2 (`metadata.version`), the same value that `CLAUDE.md` and the root `README.md` badge state.
 
 Plugins are leaf directories. The `n8n` and `documenso` plugins only *pair* with the `/n8n-manager` and `/documenso-manager` skills that ship in `psd-productivity`; that pairing is a convention in the descriptions, not a declared dependency.
 

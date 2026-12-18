@@ -29,6 +29,8 @@ jobs:
         (cd plugins/psd-productivity/skills/parentsquare/cli && go test ./...)
         (cd plugins/psd-productivity/skills/class-intercom/cli && go test ./...)
         bun test plugins/psd-productivity/skills/psd-atrium/
+        # WorktreeCreate hook: stdout must be exactly the worktree path.
+        bun test plugins/psd-coding-system/scripts/
         # Third-party catalog entries must be SHA-pinned (psd-dev-standards standards/06).
         bun test ci/
         bun ci/check-marketplace-pins.js
