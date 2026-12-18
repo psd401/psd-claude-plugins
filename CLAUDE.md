@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the **PSD Plugin Marketplace** — a multi-plugin marketplace for Claude Code and Claude Cowork, maintained by Peninsula School District.
 
-**Version**: 2.38.0
+**Version**: 2.38.1
 **Status**: Production-Ready
 
 ### Plugins
@@ -104,7 +104,7 @@ The `psd-coding-system` plugin configures a Context7 MCP server providing live f
 - Output is injected into compacted conversation to preserve task context
 
 **WorktreeCreate/Remove Hooks** (v2.1.50+):
-- Auto-symlinks `.env` into worktrees; logs cleanup on removal
+- WorktreeCreate (`scripts/worktree-create.sh`) replaces Claude Code's own worktree creation: it must create the worktree and print only its absolute path on stdout (all other output to stderr). It creates `.claude/worktrees/<name>` on branch `worktree-<name>` and symlinks `.env`. WorktreeRemove logs cleanup
 
 ## Marketplace Structure & Critical Files
 
