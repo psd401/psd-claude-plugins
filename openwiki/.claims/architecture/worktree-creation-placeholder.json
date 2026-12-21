@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1eba4cbb0e8de637a720cf67be65af39559581a13e4a86b5512b182255012370",
+  "claims": [
+    {
+      "id": "claim_f2b0103cefa343a9829ba859e8d334e2",
+      "statement": "The repository's CHANGELOG records a WorktreeCreate hook in the psd-coding-system plugin that creates worktrees under .claude/worktrees; this placeholder page intentionally does not describe that behavior.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L32-L32",
+          "version": "repo-lines-v1:sha256:770d2679c463605061f60011b7e0bd724fc26c2284da604a62d748ddc8ad1ced:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcwZDI2NzljNDYzNjA1MDYxZjYwMDExYjdlMGJkNzI0ZmMyNmMyMjg0ZGE2MDRhNjJkNzQ4ZGRjOGFkMWNlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcwZDI2NzljNDYzNjA1MDYxZjYwMDExYjdlMGJkNzI0ZmMyNmMyMjg0ZGE2MDRhNjJkNzQ4ZGRjOGFkMWNlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ3NDJlZmEzZjI1Mjg0YWZmMmJiZTljZjY1N2IxY2E1N2NhNmIzNjUwZmUzNTE1OWIzMTVmMzBhNTAxZTcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg4NTk2ZDI4YjI5MDNiYTY3ZmQwMDE5MWYxZTlkZTJlODI1MjNlMDExMTQzNDQwMmUzYzk3ZDE3MmNjNTE4NiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T08:01:59.203Z"
+  }
+}

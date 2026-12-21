@@ -26,7 +26,7 @@ openwiki:
   validation_commands: ["jq -r .version plugins/collab/.claude-plugin/plugin.json"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-21T08:01:59.203Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml

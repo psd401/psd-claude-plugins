@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f1c2c04f73ee5fd343d7efc9ce57fd542827e342a7c2484c8038210b1fd34a8c",
+  "pageVersion": "sha256:f107698f491db83e67917038542071ab1df00d8af9b14c8a71e8d1c73822922e",
   "claims": [
     {
       "id": "claim_c171311f95cc46afaed5aae2e829849e",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md",
-          "version": "repo-file-v1:sha256:b622304436e6b77f8acd1758ffc2232c24fb328af8fe561016be6982809a4d33"
+          "version": "repo-file-v1:sha256:a3ba045d9c879024b0de1bd2aabbda1b121d16e46e21d242dae4d459dfbdeb67"
         }
       ]
     },
@@ -282,11 +282,11 @@
     },
     {
       "id": "claim_774a22ac12f145a5a51e046ad54e7067",
-      "statement": "The CI test command runs the Go suites of the parentsquare and class-intercom CLIs, the bun tests of psd-atrium and the repo-level workflow and marketplace pin checks, the psd-brand-guidelines pytest suite, and the 27-case enrollment pytest suite; shellcheck lints the shell scripts, and no CI suite covers the input-handling scripts.",
+      "statement": "The psd-ci.yml test command runs the Go suites of the parentsquare and class-intercom CLIs, the bun tests of psd-atrium, the bun tests of the psd-coding-system scripts and the ci/ directory, the marketplace and workflow SHA-pin checks, the psd-brand-guidelines pytest suite, and the 27-case enrollment pytest suite; its lint step runs gofmt and go vet on both CLIs and shellcheck --severity=error over tracked shell scripts, and no CI suite exercises the plugin's input-handling scripts.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa"
+          "version": "repo-file-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f"
         },
         {
           "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py",
@@ -356,7 +356,7 @@
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md",
-          "version": "repo-file-v1:sha256:b622304436e6b77f8acd1758ffc2232c24fb328af8fe561016be6982809a4d33"
+          "version": "repo-file-v1:sha256:a3ba045d9c879024b0de1bd2aabbda1b121d16e46e21d242dae4d459dfbdeb67"
         },
         {
           "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh",
@@ -371,10 +371,46 @@
           "version": "repo-file-v1:sha256:d085f88e50850e2485a5b7a4cde62b7b268ea65ea1cf517507f894b930887e81"
         }
       ]
+    },
+    {
+      "id": "claim_b363178b91124f4c8cc5d48d3174edd8",
+      "statement": "The /enrollment skill in psd-productivity 3.1.0 builds the Consecutive Absence list in Phase 3 from each school's saved report plus secondary schedule reports, applying the 20-day look-back from the count day (WAC 392-121-108), and its test mode is guarded by a _district/TEST_RUN marker that blocks posting, sharing, and tracker rows.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md",
+          "version": "repo-file-v1:sha256:a3ba045d9c879024b0de1bd2aabbda1b121d16e46e21d242dae4d459dfbdeb67"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py",
+          "version": "repo-file-v1:sha256:2209d7b6df96eab4f2a358b4acfd6761c9fae41c8ec6e1786638784c08966223"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py",
+          "version": "repo-file-v1:sha256:d3320259e6402a6bd43af5365d51b4ccc1eb74bac78d204b2b51bb3a950aaa65"
+        }
+      ]
+    },
+    {
+      "id": "claim_376da40d909641aa8d7fe9e8311f05b4",
+      "statement": "Both the parentsquare and class-intercom ensure-binary.sh scripts pin VERSION to v1.0.3, which must match the GitHub Release tag the matching CLI release workflow publishes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
+          "version": "repo-file-v1:sha256:3c4b9fa53c31a0434075c879a584a8d795193f8d28b7f1d3ea2dedf5a0424f06"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:1b5d4dbc88ee705be94a17f66ae920338e982bd4dbd78ab3c77fc1cc19da049f"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh",
+          "version": "repo-file-v1:sha256:56f3c55d086ef92fb22cd1f45a202a9045fbba360072622dfac8eeef865dccba"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:02:02.378Z"
+    "at": "2026-12-21T08:01:59.203Z"
   }
 }

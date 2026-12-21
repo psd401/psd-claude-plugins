@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c2da05b8b040f76ef56a411a7c83b6d1563dae432ee5691a44bd72e40bc67500",
+  "pageVersion": "sha256:27903d3759573afeb92ba2fb94cfe9083b32607ad6e0b943ee8894b526dc5bf8",
   "claims": [
     {
       "id": "claim_4b858a4648c646f2a958035590bd3f7e",
@@ -8,17 +8,17 @@
       "evidence": [
         {
           "resource": "repo://.claude-plugin/marketplace.json",
-          "version": "repo-file-v1:sha256:16e9f6df61f14f7922bfee2ead181dd1849001d73a11fbb94d488d75a8c11c63"
+          "version": "repo-file-v1:sha256:05160c8d6fbe3dc5af50a72927ec08ac72c5401d60edef2eccb6cbb3df8f52a2"
         }
       ]
     },
     {
       "id": "claim_06f65c68a11d493e98a881c8caa0e7d3",
-      "statement": "Versions must agree across manifests: the marketplace is at metadata.version 2.38.0, and each in-repo plugin's marketplace entry version matches its plugins/<name>/.claude-plugin/plugin.json (psd-coding-system 3.8.11, psd-productivity 3.1.0, n8n 1.0.0, documenso 1.0.0, collab 2.6.1).",
+      "statement": "Versions must agree across manifests: the marketplace is at metadata.version 2.38.2, and each in-repo plugin's marketplace entry version matches its plugins/<name>/.claude-plugin/plugin.json (psd-coding-system 3.8.13, psd-productivity 3.1.0, n8n 1.0.0, documenso 1.0.0, collab 2.6.1).",
       "evidence": [
         {
           "resource": "repo://.claude-plugin/marketplace.json",
-          "version": "repo-file-v1:sha256:16e9f6df61f14f7922bfee2ead181dd1849001d73a11fbb94d488d75a8c11c63"
+          "version": "repo-file-v1:sha256:05160c8d6fbe3dc5af50a72927ec08ac72c5401d60edef2eccb6cbb3df8f52a2"
         },
         {
           "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
@@ -34,7 +34,7 @@
         },
         {
           "resource": "repo://plugins/psd-coding-system/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:240d34dc6422523a395e469eecf2878ab22468573c6e1d0e2f43ecc89f181c07"
+          "version": "repo-file-v1:sha256:a780b965d3eaa908666ba76e80e0a98d797504bd943e1f57d2c78cd0815fcead"
         },
         {
           "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
@@ -48,11 +48,11 @@
       "evidence": [
         {
           "resource": "repo://.claude-plugin/marketplace.json",
-          "version": "repo-file-v1:sha256:16e9f6df61f14f7922bfee2ead181dd1849001d73a11fbb94d488d75a8c11c63"
+          "version": "repo-file-v1:sha256:05160c8d6fbe3dc5af50a72927ec08ac72c5401d60edef2eccb6cbb3df8f52a2"
         },
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         }
       ]
     },
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         },
         {
           "resource": "repo://plugins/collab/.claude-plugin/plugin.json",
@@ -129,8 +129,8 @@
       "statement": "The psd-ci.yml workflow runs only on pull_request and its test command runs the bun ci/ tests, the marketplace pin check and the workflow SHA-pin check, so third-party pin violations fail PR CI.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L1-L38",
-          "version": "repo-lines-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L40",
+          "version": "repo-lines-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -140,7 +140,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         },
         {
           "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
@@ -164,7 +164,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         },
         {
           "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L300-L331",
@@ -178,7 +178,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         },
         {
           "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
@@ -196,7 +196,7 @@
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa"
+          "version": "repo-file-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f"
         },
         {
           "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
@@ -248,7 +248,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
         },
         {
           "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md",
@@ -270,31 +270,77 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:fd3433b69bbc1abc280095379014f4ffa49f4528756a63d079eb8fb0cc1f3c62"
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L1-L30",
+          "version": "repo-lines-v1:sha256:023931b651dfaa59ca435097c81b6428c1dab0897d89fbfcdbfe793ba38d4bbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjQ3ZmI4Yjg3YWM0OWM2ODllMDRmODRmOTExMWU2N2Y2ZWUwZjg0NTY5MDc0NzY2OTdjYzNhYTNkM2NhNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NjBjOWFlNTBjMDhmYzlmOWYxZmMxYjU2OTZlZGYzMjE2ODA4OGVmNmMzYmVjNDBmZjk5MDc2NDFlMDExNTgifQ"
         }
       ]
     },
     {
       "id": "claim_d257dc09db5b48a9b701259b58e2a6e5",
-      "statement": "The 2.38.0 release, recorded in the CHANGELOG, moved the marketplace from 2.37.2 to 2.38.0 and psd-productivity from 3.0.2 to 3.1.0 while psd-coding-system stayed at 3.8.11; the marketplace version is mirrored in the CLAUDE.md **Version** line and the root README.md badge and text, so the marketplace and per-plugin version tracks were bumped separately in one release.",
+      "statement": "The CHANGELOG 2.38.0 entry records marketplace 2.37.2 to 2.38.0 and psd-productivity 3.0.2 to 3.1.0 with psd-coding-system unchanged at 3.8.11, so the marketplace and per-plugin version tracks were bumped separately within one release; CLAUDE.md's **Version** line carries the marketplace version (2.38.2 currently).",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L8-L17",
-          "version": "repo-lines-v1:sha256:98bde69ab50a6277f4407656f0b7827992c90946d4f34d33cc4636526a993146:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhOGFiYzEyODQzYzQ4NGNmZGRiMzI1NTg2MjVhOGZlNWEyNTc1ODE0NmU3NDljMDFiODFjMTM1MjY0ZjRmNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYzBiMDViYjg1NDlhODcxMDQ2ZWNkNDI4ZmI2YWE3OTQ5MjZjYjFlYmFkM2Q0ODI4OTIzOGNjODIwNjJlNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjYwYzZhYTg0OWQ3ZjQ0NTBkYzFkYjk3NTY1ZjUwMzliZDk5MGNmOTJlNTA3NWFkMzkwNGJjNzA2ZmY2ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZWM0NDA0YWZmZjMxNGMxZjQ5ZjIyODhlM2RjNTFlOTI0ODQwNGQ1ZDc3YjdlMDdlOTJiYzI4YjIzNTBjOWUifQ"
+          "resource": "repo://CHANGELOG.md#L37-L44",
+          "version": "repo-lines-v1:sha256:4a21efaef218aaa7abb79674f6eb4f2def88a8623d602bf2ba2f4b8cf76676cc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJiOThhODI1ZDBhYTczMDY3Y2E5MDdlNzI0M2NhNTZjNzVmODczZWQ1ZDYwN2Q1YmY1YmZkYWQwYTUwNzFjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBjMGIwNWJiODU0OWE4NzEwNDZlY2Q0MjhmYjZhYTc5NDkyNmNiMWViYWQzZDQ4Mjg5MjM4Y2M4MjA2MmU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEyNWJhYTA0N2ZhMjMyNGQwZjEyNjUzY2VlMzNiM2YwMThiZjc0NzhhMzNiYjUyZDQzMjM0YjE1MmU1MzllNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBlYzQ0MDRhZmZmMzE0YzFmNDlmMjI4OGUzZGM1MWU5MjQ4NDA0ZDVkNzdiN2UwN2U5MmJjMjhiMjM1MGM5ZSJ9"
         },
         {
           "resource": "repo://CLAUDE.md#L9-L9",
-          "version": "repo-lines-v1:sha256:16ff6418d1fb97c54fb1478be5f180fc33c9c8ab7e0ab95c1335cdac68669a69:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZmZjY0MThkMWZiOTdjNTRmYjE0NzhiZTVmMTgwZmMzM2M5YzhhYjdlMGFiOTVjMTMzNWNkYWM2ODY2OWE2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZmZjY0MThkMWZiOTdjNTRmYjE0NzhiZTVmMTgwZmMzM2M5YzhhYjdlMGFiOTVjMTMzNWNkYWM2ODY2OWE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAxNjMxZDA0MWU5MjhkNzg4Y2NkNTVkMTMzMWZjNzViNzVkNDRjMzc2ZjliZTUyYTE3YjQ0ZTcwYWYxZTM1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ3OTk4OTM3MWY1NDA2N2JiYjE1NGI0OTNhMWYzOTRiMGMzNzBkODI3ODgwNzYzMmYwNzQ5YzEyOGJiMzBkMyJ9"
+          "version": "repo-lines-v1:sha256:6db42ffaf23a3b7b47f767b8cdb7e5d50bacd5b98da694af861c3dea2456cc1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiNDJmZmFmMjNhM2I3YjQ3Zjc2N2I4Y2RiN2U1ZDUwYmFjZDViOThkYTY5NGFmODYxYzNkZWEyNDU2Y2MxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiNDJmZmFmMjNhM2I3YjQ3Zjc2N2I4Y2RiN2U1ZDUwYmFjZDViOThkYTY5NGFmODYxYzNkZWEyNDU2Y2MxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAxNjMxZDA0MWU5MjhkNzg4Y2NkNTVkMTMzMWZjNzViNzVkNDRjMzc2ZjliZTUyYTE3YjQ0ZTcwYWYxZTM1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ3OTk4OTM3MWY1NDA2N2JiYjE1NGI0OTNhMWYzOTRiMGMzNzBkODI3ODgwNzYzMmYwNzQ5YzEyOGJiMzBkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9dfb9e11b4c4f47ac92597616c0346f",
+      "statement": "The root README.md shows the marketplace version in two literal places: a static Version badge on line 7 (a shields.io image with an empty link target) and a **Version**: 2.38.2 line on line 13. Neither is derived from marketplace.json; they are text kept in step by the release track.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L13-L13",
+          "version": "repo-lines-v1:sha256:6db42ffaf23a3b7b47f767b8cdb7e5d50bacd5b98da694af861c3dea2456cc1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiNDJmZmFmMjNhM2I3YjQ3Zjc2N2I4Y2RiN2U1ZDUwYmFjZDViOThkYTY5NGFmODYxYzNkZWEyNDU2Y2MxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiNDJmZmFmMjNhM2I3YjQ3Zjc2N2I4Y2RiN2U1ZDUwYmFjZDViOThkYTY5NGFmODYxYzNkZWEyNDU2Y2MxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMwOTRkMDNkOGJiODY0ZDY4MTVlMWJjMmFmOTFjZDlkYTVkMDUwODQwZmY4MWY2YjYyYTNmZmJhMmZkMzQwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
         },
         {
-          "resource": "repo://README.md#L7-L13",
-          "version": "repo-lines-v1:sha256:4f53974fe584d25ab5c2087ad82c09fc9805b445a9a2d7453ce2637a5995e122:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMxZjc1YmY3ZjBkNDQ1OGIzMTRkOTNlMDQ1N2UzZGQzYzA1MjRkODc2YzQ1ZjcxZDE4NGE0NDA0ZGMyNDliOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZmZjY0MThkMWZiOTdjNTRmYjE0NzhiZTVmMTgwZmMzM2M5YzhhYjdlMGFiOTVjMTMzNWNkYWM2ODY2OWE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGJiZmJiNGNhOGZlYjhhZDgyYzAxOWVkN2RmYjIzMzg2ODJkYWVhZTk1YzIwOGEyZjU1YWFkOWY1MTAxODljMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+          "resource": "repo://README.md#L7-L7",
+          "version": "repo-lines-v1:sha256:45874e440136023b8dca5818b6dc1627a4f596a12260e6e3f55d23ef11922aaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU4NzRlNDQwMTM2MDIzYjhkY2E1ODE4YjZkYzE2MjdhNGY1OTZhMTIyNjBlNmUzZjU1ZDIzZWYxMTkyMmFhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU4NzRlNDQwMTM2MDIzYjhkY2E1ODE4YjZkYzE2MjdhNGY1OTZhMTIyNjBlNmUzZjU1ZDIzZWYxMTkyMmFhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGJiZmJiNGNhOGZlYjhhZDgyYzAxOWVkN2RmYjIzMzg2ODJkYWVhZTk1YzIwOGEyZjU1YWFkOWY1MTAxODljMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVlZDE4MDBmNzQ2MTY5OTU2ODdjZDRlYzhhYjJiMGZkNmNkZTI3MTViYzM4ZTEwNGM4N2M5ZjVkOTc5OGE3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1cf66cb8e7d43c98dbecd4f46140c9f",
+      "statement": "Version agreement is not checked by CI: psd-ci.yml runs only the test, lint and pin commands, so cross-manifest version and count agreement is verified only by the manual /bump-version Phase 8 gate (jq comparisons and recounts) before tagging.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L40",
+          "version": "repo-lines-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L237-L262",
+          "version": "repo-lines-v1:sha256:1c3e666aa938524628c12b6d6cc14cc9a5f7d322c929bd76dcd87587572c6d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTk2NWMzODk1MTAzMGRlMmFhYjdlMDg2MDU3YWRhNjFiYmI0NjE2NzA0NTc1NGY1MThlMDQ3NTY4NzdjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTYzNmRjNjJjZGYwMjI5ZWRhYzIzZGE3ZTRlNDI3YTdmZjdiZmEwOThjNDk4NDMxNTY1NjNjYzIyZjA3NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYTAxYjExZmU0ODBjODBmNzhjZjkzMWU3NDkyMDBlOTJlY2NlOTViZTYyZWI2ZGYwYTZjZTEwZWRlZTMzMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDJkNzI4NzJlMzE1YTI0MTNjOTdlY2U4MDhmNjQzOTY4M2MwMGRmYzVjMzdhMTU5MTdjZGQ3ODhkYmZlNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_96ed132d04c84880818d1d0f00ae8a3d",
+      "statement": "When a plugin, skill or agent is added, renamed or removed, the counts and versions must agree across README.md, CLAUDE.md, the plugin README, the plugin's plugin.json description and the marketplace.json description; the change-navigation guidance lists where the counts appear.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:2f72a7e4b627f089deb67b86b4cb21fd2aba765bfa96eea43aae2785d067aadb"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:da721f1100e15f83c62abad74e9139d05047d1cd6c638ad34091186c3bb5324e"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L237-L262",
+          "version": "repo-lines-v1:sha256:1c3e666aa938524628c12b6d6cc14cc9a5f7d322c929bd76dcd87587572c6d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTk2NWMzODk1MTAzMGRlMmFhYjdlMDg2MDU3YWRhNjFiYmI0NjE2NzA0NTc1NGY1MThlMDQ3NTY4NzdjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTYzNmRjNjJjZGYwMjI5ZWRhYzIzZGE3ZTRlNDI3YTdmZjdiZmEwOThjNDk4NDMxNTY1NjNjYzIyZjA3NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYTAxYjExZmU0ODBjODBmNzhjZjkzMWU3NDkyMDBlOTJlY2NlOTViZTYyZWI2ZGYwYTZjZTEwZWRlZTMzMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDJkNzI4NzJlMzE1YTI0MTNjOTdlY2U4MDhmNjQzOTY4M2MwMGRmYzVjMzdhMTU5MTdjZGQ3ODhkYmZlNzYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:02:02.378Z"
+    "at": "2026-12-21T08:01:59.203Z"
   }
 }

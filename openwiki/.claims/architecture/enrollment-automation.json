@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2d406b198177974320b120a04d182adb26e187ada48f1a15b28b9582f11012b9",
+  "claims": [
+    {
+      "id": "claim_b297c663732f4272acee12674f86573b",
+      "statement": "The enrollment skill is human-in-the-loop: it surfaces issues and prepares files, and a person reviews the findings, submits to EDS and confirms the submission; the skill never submits to EDS itself.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_7610242999954a068d47803251383c58",
+      "statement": "Browser collection runs only in the operator's main Claude session through the Claude in Chrome tools, because subagents cannot access those tools; PowerSchool logins are done by a person and the automation never types a password or retries a login.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/references/machine-setup.md",
+          "version": "repo-file-v1:sha256:b5a33e44dc98a7acf7158dd03c062d67003fca8debe79bfcc7c3aa56c3994c33"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c0c246f031947bab845f1697534ade2",
+      "statement": "All skill files and scripts are referenced relative to the skill directory, never by repository-relative paths, because the plugin runs from the marketplace directory on installed machines.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_07723bbbfeb8485cb0c51163df9a88da",
+      "statement": "Local staging for each month is ~/Enrollment/P223-<Month>-<Year>/ and ~/Desktop is not used; reruns and test runs use sibling folders.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f1746c3855f486d9a21758ba91b95a5",
+      "statement": "Google Drive is the home of record: every report must be uploaded to the month's Drive folder before the month counts as done, local files are staging only, and reports are retained four years after submission.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_83a4934108c646febbff9809834252c3",
+      "statement": "Drive layout is AUTOMATION BACKUP (P223) / <Month YYYY> / Run <date> / one folder per school plus District; each run gets its own Run folder so an original collection is never overwritten, and drive_layout.py prints the folder IDs as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/drive_layout.py",
+          "version": "repo-file-v1:sha256:2e360f5cb0b9f0baa4164d03818f0c11fda33e25bfeab3f8a851667206a59cc7"
+        }
+      ]
+    },
+    {
+      "id": "claim_2397c1c9ec124bbaabe8979fd62ddff1",
+      "statement": "With --share, drive_layout.py grants each building contact from the tracking sheet's Buildings tab Content manager access to that school's folder only, and sharing must run under a person's login because the automation account cannot share.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/drive_layout.py",
+          "version": "repo-file-v1:sha256:2e360f5cb0b9f0baa4164d03818f0c11fda33e25bfeab3f8a851667206a59cc7"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f9099c1994b4d389802c8ef8ea04b78",
+      "statement": "The tracking sheet is the shared state for a count: Calendar holds count dates, ReminderDate and RerunDate; SchoolStatus holds one row per school per month; DistrictStatus holds per-month phase flags and notification columns; Buildings holds school contacts. The skill reads and writes it through the gws CLI with RAW values.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_66ff06c28a5c4327b6ddc471fb190e74",
+      "statement": "Notification addresses and sheet secrets are not stored in the skill, the sheet or any committed file; the notification webhook URL and token are resolved from an environment variable, then the login Keychain, then on admin machines from the live n8n workflow, and are never printed.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/references/machine-setup.md",
+          "version": "repo-file-v1:sha256:b5a33e44dc98a7acf7158dd03c062d67003fca8debe79bfcc7c3aa56c3994c33"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e19bb45ff36464caf0e9535aba87a86",
+      "statement": "n8n owns the schedule and notification layer: count-day calendar, T-1 reminders, count-day kickoff email, monthly Drive folder creation, Running Start arrival watch, and the notification workflows; these n8n workflows are live and are not in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4996aac50544f79a054c52b2a7648a5",
+      "statement": "The skill posts events to one n8n notifications webhook: collection_complete (findings link and completion email), building_followups (one email per school plus a summary), and eds_submitted (only after a person confirms EDS submission, marking EDS and notification columns).",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a279130405dd49e1bdf69f1ec6dfbd09",
+      "statement": "Every command that posts to the notifications webhook begins with a guard that exits when the _district/TEST_RUN marker exists, so test runs post nothing; the test suite checks the guard count and the documented marker command.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py",
+          "version": "repo-file-v1:sha256:d3320259e6402a6bd43af5365d51b4ccc1eb74bac78d204b2b51bb3a950aaa65"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ba05c26e0f04dfdb85ea92d102281d2",
+      "statement": "Computation is done by Python scripts under scripts/, run with uv run and declaring dependencies inline (PEP 723); they read the month folder and write outputs into its _district subfolder, while the browser collection and the webhook calls stay outside Python.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py",
+          "version": "repo-file-v1:sha256:2209d7b6df96eab4f2a358b4acfd6761c9fae41c8ec6e1786638784c08966223"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py",
+          "version": "repo-file-v1:sha256:6445f13ec5f4ba8415cfcb01c67907dac1f37a76092d273f84e706e5e08d98ab"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/eds_txt.py",
+          "version": "repo-file-v1:sha256:c6612eb6e085dde65f928bf03220a0c5b58eb1d838269bd7f6ed20f122105b2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_17850b168a9041cf84f78b2f392346b6",
+      "statement": "consec_abs.py applies the 20-day exclusion as a look-back from the count day: it lists only students whose absence is still open on the count day, compares secondary students with their scheduled classes, and only the listed statuses (current_all, current_most, current_unverified, term_carry) are sent to buildings.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py",
+          "version": "repo-file-v1:sha256:2209d7b6df96eab4f2a358b4acfd6761c9fae41c8ec6e1786638784c08966223"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py",
+          "version": "repo-file-v1:sha256:73e26872c1b3325d576321d22962e24ba5c2e6e53229ff98d9b80023a1e90119"
+        }
+      ]
+    },
+    {
+      "id": "claim_25a5c4bfb8124310949de0176d4b83ba",
+      "statement": "eds_txt.py rebuilds the EDS upload file from the PowerSchool state files and audit CSVs because PowerSchool's own WA_P223 export omits TK and Open Doors fields; the skill never uploads PowerSchool's P223 text file directly.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/eds_txt.py",
+          "version": "repo-file-v1:sha256:c6612eb6e085dde65f928bf03220a0c5b58eb1d838269bd7f6ed20f122105b2c"
+        }
+      ]
+    },
+    {
+      "id": "claim_276f1c30e311429889a891a76caf7773",
+      "statement": "Every student number the scripts write is labeled as 'Student ID: <number>' and student names are never read into script output, findings documents, the tracking sheet or webhook payloads.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/consec_abs.py",
+          "version": "repo-file-v1:sha256:2209d7b6df96eab4f2a358b4acfd6761c9fae41c8ec6e1786638784c08966223"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py",
+          "version": "repo-file-v1:sha256:73e26872c1b3325d576321d22962e24ba5c2e6e53229ff98d9b80023a1e90119"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dc99cd0785745e98b33c647e3bf668b",
+      "statement": "The enrollment test suite (tests/test_consec_abs.py and tests/test_test_mode.py) runs offline with invented fixtures and is executed in CI by psd-ci.yml through pytest with the markdown dependency; it does not exercise PowerSchool, the browser steps, gws, or the n8n workflows.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L40-L40",
+          "version": "repo-lines-v1:sha256:de1cb8f9b063dfe063930eac3f149c7d8dc13bea5c7366a4fad128a3613271aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxY2I4ZjliMDYzZGZlMDYzOTMwZWFjM2YxNDljN2Q4ZGMxM2JlYTVjNzM2NmE0ZmFkMTI4YTM2MTMyNzFhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxY2I4ZjliMDYzZGZlMDYzOTMwZWFjM2YxNDljN2Q4ZGMxM2JlYTVjNzM2NmE0ZmFkMTI4YTM2MTMyNzFhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlkNzczNjExY2E1N2I0OThhYWQyNTkxNTFlODhjZjA2MTY3YjJmNTcxOTBlMjRmYTkyZTY4Njc3NzRjZjgxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py",
+          "version": "repo-file-v1:sha256:73e26872c1b3325d576321d22962e24ba5c2e6e53229ff98d9b80023a1e90119"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py",
+          "version": "repo-file-v1:sha256:d3320259e6402a6bd43af5365d51b4ccc1eb74bac78d204b2b51bb3a950aaa65"
+        }
+      ]
+    },
+    {
+      "id": "claim_0640fedde9224db4b029020564f9a7e1",
+      "statement": "Test mode is a full collection that sends nothing and shares nothing: a marker is written before anything else, drive_layout.py --test places folders under a Test Runs root and never shares even with --share, and no tracker rows are written.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/drive_layout.py",
+          "version": "repo-file-v1:sha256:2e360f5cb0b9f0baa4164d03818f0c11fda33e25bfeab3f8a851667206a59cc7"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py",
+          "version": "repo-file-v1:sha256:d3320259e6402a6bd43af5365d51b4ccc1eb74bac78d204b2b51bb3a950aaa65"
+        }
+      ]
+    },
+    {
+      "id": "claim_01ed5ef00c46430288d5d2598e1e1d60",
+      "statement": "Known drift: the enrollment-validator agent reference text gives a Running Start combined cap of 1.20, while the skill and district_checks.py use the 1.30 cap with a September zero rule and a high-school share of at most 1.00; the scripts and SKILL.md are the current rule source.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
+          "version": "repo-file-v1:sha256:1de993ee08ae668af902dad3821b21526468f5443aed05e0a78822ef8ee941ea"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/SKILL.md",
+          "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py",
+          "version": "repo-file-v1:sha256:6445f13ec5f4ba8415cfcb01c67907dac1f37a76092d273f84e706e5e08d98ab"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T08:01:59.203Z"
+  }
+}

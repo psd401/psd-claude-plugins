@@ -1,11 +1,11 @@
 ---
 type: Reference
 title: Testing and validation map
-description: Map of every runnable test suite in psd-claude-plugins (Go CLI tests, bun tests for ci/ and psd-atrium, Python tests for brand guidelines and enrollment), the exact commands psd-ci.yml runs, the excluded suites (plugins/collab/test, browser-driven enrollment steps, cloud routines), and the narrowest proof for each kind of change.
-tags: [testing, ci, validation, go, bun, pytest, enrollment, marketplace, pin-check]
+description: Map of every runnable test suite in psd-claude-plugins (Go CLI tests, bun tests for ci/, psd-atrium and the WorktreeCreate hook, Python tests for brand guidelines and enrollment), the exact commands psd-ci.yml runs, the excluded suites (plugins/collab/test, browser-driven enrollment steps, cloud routines), and the narrowest proof for each kind of change.
+tags: [testing, ci, validation, go, bun, pytest, enrollment, marketplace, pin-check, worktree]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-21T08:01:59.203Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -47,7 +47,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js
   - id: openwiki-source-34a3ef6178a2bf02245956ed
     resource: repo://plugins/psd-productivity/skills/psd-brand-guidelines/test_brand.py
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
 ---
 
 # Testing and validation map
@@ -56,36 +56,38 @@ This repository has no root build and no root test runner. Its only automated ga
 
 ## What CI runs
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart LR
-  PR["pull_request"] --> INST["install-command<br/>uv 0.12.17, bun 1.4.2, go version"]
-  INST --> LINT["lint-command<br/>gofmt -l and go vet per Go CLI<br/>shellcheck --severity=error"]
-  LINT --> TEST["test-command<br/>eight commands, in order"]
+  PR["pull_request"] --> INST["install-command: uv 0.12.17, bun 1.4.2, go version"]
+  INST --> LINT["lint-command: gofmt and go vet per Go CLI, shellcheck severity error"]
+  LINT --> TEST["test-command: nine commands, in order"]
   TEST --> OK["PR check passes"]
 ```
 
-**Install.** `uv` 0.12.17 and `bun` 1.4.2 are installed explicitly. Go comes from the runner, and `go` fetches the toolchain declared in each `go.mod`. There is no root lockfile, so the reusable workflow installs no project runtime.
+The reusable CI runs install, lint and test in sequence for each pull request. Only the test step runs test suites.
+
+**Install.** `uv` 0.12.17 and `bun` 1.4.2 are installed explicitly. Go comes from the runner, and `go` fetches the toolchain declared in each `go.mod`. There is no root lockfile, so the reusable workflow installs no project runtime. The install step does not install `jq`.
 
 **Lint.** The lint job is not a test suite, but it fails PRs:
 
 - In both Go CLI directories, `gofmt -l .` must print nothing and `go vet ./...` must pass.
 - `shellcheck --severity=error $(git ls-files '*.sh')` runs across every tracked shell script in CI. Only error-severity findings fail the job, and this covers every tracked `*.sh`, not only the files a PR touches.
 
-**Test.** `test-command` runs these commands, in this order:
+**Test.** `test-command` runs these nine commands, in this order:
 
 | # | Command as `psd-ci.yml` runs it | Suite |
 |---|---|---|
 | 1 | `(cd plugins/psd-productivity/skills/parentsquare/cli && go test ./...)` | ParentSquare CLI Go tests |
 | 2 | `(cd plugins/psd-productivity/skills/class-intercom/cli && go test ./...)` | Class Intercom CLI Go tests |
 | 3 | `bun test plugins/psd-productivity/skills/psd-atrium/` | psd-atrium helper tests |
-| 4 | `bun test ci/` | Unit tests for the two pin checks, including the "this repo passes" cases |
-| 5 | `bun ci/check-marketplace-pins.js` | Marketplace third-party SHA-pin gate |
-| 6 | `bun ci/check-workflow-pins.js` | GitHub Actions `uses:` SHA-pin gate |
-| 7 | `(cd plugins/psd-productivity/skills/psd-brand-guidelines && uv run --with pytest pytest -q test_brand.py)` | Brand guidelines pytest |
-| 8 | `(cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/)` | Enrollment pytest |
+| 4 | `bun test plugins/psd-coding-system/scripts/` | WorktreeCreate hook stdout contract |
+| 5 | `bun test ci/` | Unit tests for the two pin checks, including the "this repo passes" cases |
+| 6 | `bun ci/check-marketplace-pins.js` | Marketplace third-party SHA-pin gate |
+| 7 | `bun ci/check-workflow-pins.js` | GitHub Actions `uses:` SHA-pin gate |
+| 8 | `(cd plugins/psd-productivity/skills/psd-brand-guidelines && uv run --with pytest pytest -q test_brand.py)` | Brand guidelines pytest |
+| 9 | `(cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/)` | Enrollment pytest |
 
-Steps 4 to 6 are the pin gates. Steps 5 and 6 run the check scripts against this repository. Step 4 unit-tests the same rules, and it also asserts that this repository's `marketplace.json` and workflow files pass, so a new unpinned reference fails step 4 as well.
+Steps 5 to 7 are the pin gates. Steps 6 and 7 run the check scripts against this repository. Step 5 unit-tests the same rules, and it also asserts that this repository's `marketplace.json` and workflow files pass, so a new unpinned reference fails step 5 as well.
 
 ## Suites
 
@@ -106,6 +108,18 @@ The CLIs' `Makefile` `test` target is `go test ./...`. Its `lint` target runs `g
 ### psd-atrium helper tests (bun)
 
 [`common.test.js`](../../plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js) covers the pure helpers in `common.js` where a silent mistake would show up as a confusing server rejection. It checks the WAF-inert base64 body encoding (no literal `<script` or `<style` in the wire body) and the no-op for metadata-only creates. It also covers the base64url digest, magic-byte image type detection, presigned PUT headers, the argument, list and grant parsers, and the idempotency key. The tests do not call the live Atrium API.
+
+### WorktreeCreate hook contract (bun test, psd-coding-system)
+
+Step 4 runs [`worktree-create.test.js`](../../plugins/psd-coding-system/scripts/worktree-create.test.js) against [`worktree-create.sh`](../../plugins/psd-coding-system/scripts/worktree-create.sh). A WorktreeCreate hook replaces Claude Code's own worktree creation, so the script must print the absolute worktree path on stdout and nothing else, and Claude Code reads that stdout as the path. The test spawns the script with `bash`, feeds it JSON input, and runs it in throwaway git repositories. It checks:
+
+- A new worktree is created on branch `worktree-<name>`, only its path is printed, and a `.env` in the main checkout is symlinked into it.
+- Calling it again for the same name reuses the worktree. Calling it from inside a linked worktree nests the new one under the main checkout, including when the git directory is separate.
+- A plain folder, or an unrelated clone, at the target path is refused with a non-zero exit and empty stdout.
+- Unsafe names (empty, `.`, `..`, names with `..` segments, absolute paths) are rejected with empty stdout, and so is a call made outside any git repository.
+
+<!-- openwiki: broken internal link [../workflows/worktree-creation.md] file "../workflows/worktree-creation.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+The script exits 1 when `jq` is missing, and the install step does not install `jq`, so this suite depends on the runner image providing it. For what the hook does at runtime, see [Worktree creation](../workflows/worktree-creation.md).
 
 ### Pin-check tests (bun test ci/)
 
@@ -131,7 +145,7 @@ Only `consec_abs.py`, `findings_doc.py` and `drive_layout.py` are imported by a 
 
 ### Not a CI gate: test_pipeline.js
 
-[`plugins/psd-productivity/scripts/test_pipeline.js`](../../plugins/psd-productivity/scripts/test_pipeline.js) is an offline Bun harness for the pdf-builder, Documenso and n8n pipeline. It has four suites: `manifest`, `documenso`, `n8n` and `snapshot`, and it makes no live API calls. `psd-ci.yml` does not run it. Run it by hand with the usage in its header. Its `manifest` suite reads the `pdf-builder` skill scripts.
+[`plugins/psd-productivity/scripts/test_pipeline.js`](../../plugins/psd-productivity/scripts/test_pipeline.js) is an offline Bun harness for the pdf-builder, Documenso and n8n pipeline. It has four suites: `manifest`, `documenso`, `n8n` and `snapshot`, and it makes no live API calls. `psd-ci.yml` does not run it. Run it by hand with the usage in its header. Its `manifest` suite runs the pdf-builder skill's `generate_pdf.py` to produce test PDFs and validates their field manifests.
 
 ## Change-to-proof table
 
@@ -139,35 +153,37 @@ Start with the narrowest proof that covers the change. Run the CI step that matc
 
 | Change | Narrowest proof | What CI gates |
 |---|---|---|
-| Enrollment script with a test (`consec_abs.py`, `findings_doc.py`, `drive_layout.py`) | `cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/test_consec_abs.py` (or `tests/test_test_mode.py`) | Step 8 |
-| Enrollment script without a test (for example `fte_calculator.py`, `split_p223.py`, `enrollment_validator.py`) | `python3 -m py_compile <file.py>`. No automated behavior proof exists. | Step 8 runs only the tests |
-| Enrollment `SKILL.md` marker command or `TEST_RUN` guard lines | `uv run --with pytest --with markdown pytest -q tests/test_test_mode.py` (it parses `SKILL.md`) | Step 8 |
+| Enrollment script with a test (`consec_abs.py`, `findings_doc.py`, `drive_layout.py`) | `cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/test_consec_abs.py` (or `tests/test_test_mode.py`) | Step 9 |
+| Enrollment script without a test (for example `fte_calculator.py`, `split_p223.py`, `enrollment_validator.py`) | `python3 -m py_compile <file.py>`. No automated behavior proof exists. | Step 9 runs only the tests |
+| Enrollment `SKILL.md` marker command or `TEST_RUN` guard lines | `uv run --with pytest --with markdown pytest -q tests/test_test_mode.py` (it parses `SKILL.md`) | Step 9 |
 | Go CLI code in `cli/` (`internal/cli`, `client`, `cliutil`, `store`, `mcp`) | `cd <cli> && gofmt -l . && go vet ./... && go test ./internal/<pkg>/...` | Lint for `gofmt` and `go vet`; steps 1 and 2 for `go test` |
 | `create-draft` / `post_create_draft` behavior | No test exists. Add one first, then run the CLI's `go test`. | Steps 1 and 2 (nothing covers draft-only) |
-| A `uses:` ref in `.github/workflows/*.yml` | `bun test ci/` and `bun ci/check-workflow-pins.js` | Steps 4 and 6 |
-| A third-party `source` (object type `github`, `url` or `git-subdir`) in `.claude-plugin/marketplace.json` | `bun test ci/` and `bun ci/check-marketplace-pins.js` | Steps 4 and 5 |
-| Other `marketplace.json` edits (names, versions, relative sources) | `bun ci/check-marketplace-pins.js` checks source pins only. Run `claude plugin validate .` locally; CI does not run it. | Step 5 covers source pins only. No version-agreement check runs in CI. |
+| `psd-coding-system/scripts/worktree-create.sh` | `bun test plugins/psd-coding-system/scripts/` | Step 4 |
+| Other `psd-coding-system` hooks and scripts (`verify-gate.sh`, `post-edit-validate.sh`, `security-detector.sh`, and the rest) | `shellcheck --severity=error <file>` | Lint only (shellcheck); no behavior test |
+| A `uses:` ref in `.github/workflows/*.yml` | `bun test ci/` and `bun ci/check-workflow-pins.js` | Steps 5 and 7 |
+| A third-party `source` (object type `github`, `url` or `git-subdir`) in `.claude-plugin/marketplace.json` | `bun test ci/` and `bun ci/check-marketplace-pins.js` | Steps 5 and 6 |
+| Other `marketplace.json` edits (names, versions, relative sources) | `bun ci/check-marketplace-pins.js` checks source pins only. Run `claude plugin validate .` locally; CI does not run it. | Step 6 covers source pins only. No version-agreement check runs in CI. |
 | `psd-atrium/scripts/common.js` or `run.js` | `bun test plugins/psd-productivity/skills/psd-atrium/` | Step 3 |
-| `psd-brand-guidelines/brand.py` | `cd plugins/psd-productivity/skills/psd-brand-guidelines && uv run --with pytest pytest -q test_brand.py` | Step 7 |
+| `psd-brand-guidelines/brand.py` | `cd plugins/psd-productivity/skills/psd-brand-guidelines && uv run --with pytest pytest -q test_brand.py` | Step 8 |
 | Any tracked `*.sh` | `shellcheck --severity=error <file>` | Lint, over every tracked `*.sh` |
-| The pin scripts themselves (`ci/check-*.js`) | `bun test ci/` | Step 4 |
+| The pin scripts themselves (`ci/check-*.js`) | `bun test ci/` | Step 5 |
 | Productivity scripts without tests (for example `secrets.py`, `api_client.js`, `test_pipeline.js`) | `python3 -m py_compile <file.py>` or `bun build --no-bundle <file.js> > /dev/null` | None |
 | The collab plugin | Run the suites in `psd401/psd-collab-mcp`. Local checks are listed on the [collab plugin](../integrations/collab-plugin.md) page. | Not run |
 | Cloud routines and browser-driven enrollment steps | Follow the first-run checklists in the routine README, or run the steps in a scratch environment | None |
 
 ## Not covered by CI
 
-No CI suite covers the following. Each needs manual verification:
+A script that no suite covers has no CI proof. Its only automated check, if any, is the shellcheck lint for `.sh` files. The following need manual verification:
 
-- The browser-driven enrollment steps (PowerSchool collection and similar browser work). The enrollment tests cover only the offline Python scripts.
-- The productivity-plugin scripts listed on the [productivity plugin](../architecture/productivity-plugin.md) page, such as `secrets.js`, `secrets.py`, `api_client.js`, the writer extractors, and `test_pipeline.js`. They get syntax checks at most. Only `.sh` files get a CI check, and only shellcheck at error severity.
+- The browser-driven enrollment steps (PowerSchool collection and similar browser work). The enrollment tests cover only the offline Python scripts you saw above.
+- Productivity-plugin scripts that no suite imports or runs, such as `secrets.js`, `secrets.py`, `api_client.js`, the writer extractors, and `test_pipeline.js`, listed on the [productivity plugin](../architecture/productivity-plugin.md) page. CI runs no syntax check on them, because only `.sh` files get a CI check, and only shellcheck at error severity. Productivity helpers that do have a suite are the psd-atrium `common.js` helpers, the brand guidelines `brand.py`, and the enrollment scripts named above.
 - The cloud routines under `routines/`. These are covered by the [cloud routines](../operations/cloud-routines.md) page's first-run checklists.
 - `plugins/collab/test`, as described above.
-- The `psd-coding-system` plugin. It has no test suite, and its hooks and scripts get only the shellcheck lint.
+- The `psd-coding-system` plugin is only partly covered. Its WorktreeCreate hook has a CI suite (step 4). Its other hooks and scripts (`verify-gate.sh`, `post-edit-validate.sh`, `security-detector.sh`, `redact-secrets.sh`, `pre-compact-context.sh`, `language-detector.sh`, `verify-gate-stop-hook.sh`) have no behavior test and get only the shellcheck lint.
 - Tools that the repository documents but CI does not run: `golangci-lint` (the CLIs' `make lint`), `claude plugin validate .`, and `go test -race`.
 
 ## Quick reference: commands to run locally
 
-Install the same tools CI uses (`uv` 0.12.17, `bun` 1.4.2, and a Go toolchain that satisfies each CLI's `go.mod`). Run every command from the repository root unless a `cd` is shown.
+Install the same tools CI uses (`uv` 0.12.17, `bun` 1.4.2, and a Go toolchain that satisfies each CLI's `go.mod`). The WorktreeCreate suite also needs `jq` on `PATH`. Run every command from the repository root unless a `cd` is shown.
 
 Use the narrowest command from the change-to-proof table first. Then run the full `test-command` steps if the change crosses suites, because the PR gate is `psd-ci.yml`, not your local run. The enrollment test data is invented, and the psd-atrium tests cover offline helpers only. Check the test file before you assume that a suite needs no credentials.

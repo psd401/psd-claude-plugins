@@ -17,7 +17,7 @@ openwiki:
     - "jq '.plugins[].name' .claude-plugin/marketplace.json"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-21T08:01:59.203Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -53,6 +53,8 @@ sources:
     resource: repo://plugins/psd-coding-system/agents/review/security-reviewer.md
   - id: openwiki-source-48193c09d00c32656abe6db1
     resource: repo://plugins/psd-coding-system/agents/validation/plan-validator.md
+  - id: openwiki-source-5d73e0b79e919de612fc9e27
+    resource: repo://plugins/psd-coding-system/hooks/hooks.json
   - id: openwiki-source-b9a01502550812966b8b8cd7
     resource: repo://plugins/psd-coding-system/skills/bump-version/SKILL.md
   - id: openwiki-source-d20e63bb94ed8f60c411b379
@@ -73,7 +75,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/n8n-manager/SKILL.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
 ---
 
 # Marketplace structure, versioning and release rules
@@ -91,7 +93,7 @@ This repo is the **PSD Plugin Marketplace** for Claude Code and Claude Cowork, m
 | `n8n`, `documenso` | 1.0.0 each | Opt-in MCP connections (`defaultEnabled: false`), each with a stdio proxy script and no skills | [mcp-plugins](../integrations/mcp-plugins.md) |
 | `collab` | 2.6.1 | Hooks plus a hosted MCP server for threads between colleagues' agents; published from upstream | [collab-plugin](../integrations/collab-plugin.md) |
 
-The marketplace itself is at version 2.38.2 (`metadata.version`), the same value that `CLAUDE.md` and the root `README.md` badge state.
+The marketplace itself is at version 2.38.2 (`metadata.version`). `CLAUDE.md` states the same value on its `**Version**` line. The root `README.md` shows it in a static Version badge (a shields.io image whose link target is empty) and on a `**Version**: 2.38.2` line; both are literal text in that file.
 
 Plugins are leaf directories. The `n8n` and `documenso` plugins only *pair* with the `/n8n-manager` and `/documenso-manager` skills that ship in `psd-productivity`; that pairing is a convention in the descriptions, not a declared dependency.
 
@@ -108,11 +110,12 @@ Each plugin's version lives in more than one file. The following table lists the
 
 The `collab` row is an exception: its `plugin.json` and marketplace entry are written by the upstream publish, not by a local edit (see below).
 
+**New, renamed or removed items.** When a plugin, skill or agent is added, renamed or removed, the counts and versions must agree across `README.md`, `CLAUDE.md`, the plugin README, the plugin's `plugin.json` description and the `marketplace.json` description. The change-navigation table below lists where each count appears. The `/bump-version` skill's Phase 8 gate recounts the numbers and compares the version fields with `jq` before a tag is made. CI does not perform this comparison.
+
 ## Invariants
 
 - **Plugin independence.** Plugins cannot declare dependencies on each other. Skills cannot invoke other skills; workflows chain through Task-tool delegation to agents. Each plugin ships its own agents. `enabledPlugins` in `.claude/settings.json` controls selective enabling. Source: [`CLAUDE.md`](../../CLAUDE.md).
-<!-- openwiki: broken internal link [../operations/ci-and-automation.md#what-ci-actually-runs-psd-ciyml] heading anchor "what-ci-actually-runs-psd-ciyml" does not exist in "../operations/ci-and-automation.md". Fix the href or restore the target, then delete this comment. -->
-- **Third-party catalog entries are SHA-pinned.** A `marketplace.json` entry whose `source` is an object of type `github`, `url` or `git-subdir` must carry `sha` as a full 40-character lowercase commit SHA. Relative-path sources such as `./plugins/...` are exempt. [`ci/check-marketplace-pins.js`](../../ci/check-marketplace-pins.js) enforces this and exits 1, naming each offending entry; its test file checks the rule and that the repo's own catalog passes. The check runs in the `psd-ci.yml` test command (see [CI and repo automation](../operations/ci-and-automation.md#what-ci-actually-runs-psd-ciyml)). The current catalog has only relative-path sources, so the check passes trivially today.
+- **Third-party catalog entries are SHA-pinned.** Every third-party entry must use a full 40-character SHA pin. A `marketplace.json` entry whose `source` is an object of type `github`, `url` or `git-subdir` must carry `sha` as a full 40-character lowercase commit SHA; a branch name, a tag, or a short or uppercase value fails. Relative-path sources such as `./plugins/...` are exempt. [`ci/check-marketplace-pins.js`](../../ci/check-marketplace-pins.js) enforces this and exits 1, naming each offending entry; its test file checks the rule (including `main`, short and uppercase values) and that the repo's own catalog passes. The check runs in the `psd-ci.yml` test command (see [CI and repo automation](../operations/ci-and-automation.md)). The current catalog has only relative-path sources, so the check passes trivially today.
 - **`collab` is not developed here.** `plugins/collab/.publish-source` records `psd401/psd-collab-mcp`. Fix defects upstream and re-publish. Do not hand-edit `plugins/collab/`. Its version (2.6.1 in both `plugin.json` and the marketplace entry) is set by the publish; upstream's own `plugin.json` carries no `version`, so installs with auto-update follow its commits.
 - **Hook definitions are nested.** Hooks must be wrapped in a `"hooks"` array inside each event entry (see [coding-system hooks](./coding-system.md#hooks)).
 - **Agent and skill frontmatter pins `model:` and `effort:` explicitly.** Model-pinned skills use `claude-opus-5-5` at `effort: high`, with `xhigh` for `/evolve`. Two exceptions: `/plan` runs `claude-fable-5-1` at `xhigh`, and `/lfg` runs `claude-opus-5-5` at `medium`. Agents default to `claude-sonnet-5`; the four heavy agents (architect-specialist, meta-reviewer, runtime-verifier, plan-validator) run `claude-opus-5-5`. Use bare aliases only, never date-suffixed IDs. Pinning `effort` means a model-default shift cannot silently change quality. Skills without `model:` inherit the session.
@@ -131,7 +134,7 @@ There are three independent version tracks, plus `n8n` and `documenso`, which ea
 
 Each track is versioned on its own. The marketplace version and the plugin versions are never copied into one another, and a release that touches one track does not have to touch the others.
 
-**Worked example: the 2.38.0 release.** The [CHANGELOG](../../CHANGELOG.md) entry for 2.38.0 records `marketplace 2.37.2 → 2.38.0` and `psd-productivity 3.0.2 → 3.1.0`, with psd-coding-system unchanged at 3.8.11. The marketplace track moved in `metadata.version`, in the `CLAUDE.md` `**Version**` line and in the root `README.md` badge and text, all to 2.38.0. The psd-productivity track moved to 3.1.0 in its `plugin.json` and its marketplace entry. The same entry lists no changes to collab, n8n or documenso. Counts are a separate check from versions: the skill and agent counts stated in `CLAUDE.md`, `README.md`, the plugin READMEs and the manifest descriptions must match the directory tree (9 skills and 44 agents for psd-coding-system; 33 skills and 1 agent for psd-productivity).
+**Worked example: the 2.38.0 release.** The [CHANGELOG](../../CHANGELOG.md) entry for 2.38.0 records `marketplace 2.37.2 → 2.38.0` and `psd-productivity 3.0.2 → 3.1.0`, with psd-coding-system unchanged at 3.8.11. The marketplace track moved in `metadata.version`, in the `CLAUDE.md` `**Version**` line and in the root `README.md` badge and text, all to 2.38.0. The psd-productivity track moved to 3.1.0 in its `plugin.json` and its marketplace entry. The same entry lists no changes to collab, n8n or documenso. Later CHANGELOG entries record marketplace 2.38.1 and 2.38.2 and psd-coding-system 3.8.12 and 3.8.13; the current manifests read 2.38.2 and 3.8.13. Counts are a separate check from versions: the skill and agent counts stated in `CLAUDE.md`, `README.md`, the plugin READMEs and the manifest descriptions must match the directory tree (9 skills and 44 agents for psd-coding-system; 33 skills and 1 agent for psd-productivity).
 
 Run the `/bump-version` skill (`plugins/psd-coding-system/skills/bump-version/SKILL.md`) rather than enumerating files by hand.
 
