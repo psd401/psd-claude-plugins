@@ -1,14 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5b9705f769464ddec3295d5319a3e0f32713292b6f259f4cbfe2e54573ee54df",
+  "pageVersion": "sha256:7805fa2722456f6f5c7e2aedf79675f7ab3c4da90053901eed23923cc6c4f59d",
   "claims": [
     {
       "id": "claim_b08129b039ba49318e795f0cbe2769f2",
-      "statement": "The marketplace registers five plugins (psd-coding-system, psd-productivity, n8n, documenso, collab); n8n and documenso are separate plugins from psd-productivity at version 1.0.0, each providing its own MCP connection, while their companion skills /n8n-manager and /documenso-manager stay in psd-productivity.",
+      "statement": "The marketplace registers five plugins (psd-coding-system, psd-productivity, n8n, documenso, collab). The n8n and documenso entries are separate plugins from psd-productivity, each at version 1.0.0, and each is described as an opt-in MCP connection that starts disabled and needs its credentials (N8N_HOST and N8N_MCP_TOKEN for n8n; DOCUMENSO_API_KEY for documenso). Their companion skills /n8n-manager and /documenso-manager remain in psd-productivity.",
       "evidence": [
         {
           "resource": "repo://.claude-plugin/marketplace.json#L1-L83",
-          "version": "repo-lines-v1:sha256:16e9f6df61f14f7922bfee2ead181dd1849001d73a11fbb94d488d75a8c11c63:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:05160c8d6fbe3dc5af50a72927ec08ac72c5401d60edef2eccb6cbb3df8f52a2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/documenso/.claude-plugin/plugin.json#L1-L28",
+          "version": "repo-lines-v1:sha256:52c29ad95c7676fd025f92cfb2582825a0f3e09c68539643c0e8f057a4707493:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/n8n/.claude-plugin/plugin.json#L1-L28",
+          "version": "repo-lines-v1:sha256:7359ef131ca53f6c8a2ac0ce45469756a99e3ddc058a41bba7835d58ab490d90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -125,7 +133,7 @@
       "statement": "The n8n and documenso proxies pin the packages they fetch (mcp-remote@0.15.1 and @documenso/sdk-typescript@0.9.1) rather than resolving the latest version at launch, which prevents silent drift but does not verify the pinned artifact.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L111-L111",
+          "resource": "repo://CHANGELOG.md#L138-L138",
           "version": "repo-lines-v1:sha256:42386d42fd0db055e78bc88d31b3b533fac05c0af38ba5b88723ef1c12f617ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIzODZkNDJmZDBkYjA1NWU3OGJjODhkMzFiM2I1MzNmYWMwNWMwYWYzOGJhNWI4ODcyM2VmMWMxMmY2MTdlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIzODZkNDJmZDBkYjA1NWU3OGJjODhkMzFiM2I1MzNmYWMwNWMwYWYzOGJhNWI4ODcyM2VmMWMxMmY2MTdlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZmNmI4OTQ1ODI0MDRiY2U4M2E3OTI3N2QwNGNiYjg4ZDdjMDFkMTM5MmE2ZWE2ZWJjMzYzZjUwNmMzNmZkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjlkNWYwZmI4YjA2YWNiNGZlOGM4YzYyYmExY2U2ZDc3ODlhZTc2ZTI1MzI5NWE2NjAxOTY2OWFiYWM5ZDBiMSJ9"
         },
         {
@@ -197,6 +205,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:02:02.378Z"
+    "at": "2026-12-21T08:01:59.203Z"
   }
 }

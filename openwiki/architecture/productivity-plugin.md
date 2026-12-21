@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: psd-productivity plugin architecture
-description: "Architecture of the psd-productivity plugin at version 3.1.0: the 33 skills and 1 agent grouped by domain, the secrets resolution order across env, macOS Keychain, legacy .env and 1Password, the vendored Go binary fetch, the BaseApiClient convention, and the input-handling rules for scripts that parse URLs, HTML or shell arguments."
+description: "Architecture of the psd-productivity plugin at version 3.1.0: the 33 skills and 1 agent grouped by domain, the shared secrets loaders and their documentation drift, the vendored Go binary fetch, the BaseApiClient convention, and the input-handling rules for scripts that parse URLs, HTML or shell arguments."
 tags: [psd-productivity, skills, secrets, keychain, api-client, enrollment, atrium, binary-fetch, input-handling, cowork]
 openwiki:
   roles: [architecture, integration]
@@ -39,7 +39,7 @@ openwiki:
     - "cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-21T08:01:59.203Z
 sources:
   - id: openwiki-source-f8cffe8370a6f1fe0dc9ba8f
     resource: repo://.github/workflows/parentsquare-cli-release.yml
@@ -109,7 +109,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/writer/scripts/extract-blog-samples.js
   - id: openwiki-source-dbaf1a16b25895b31a7fae10
     resource: repo://plugins/psd-productivity/skills/writer/scripts/extract-email-samples.js
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
 ---
 
 # psd-productivity plugin architecture
@@ -121,7 +121,7 @@ Recent history that shapes the current layout:
 - **3.0.0 (breaking)** removed the `docx`, `pdf`, `pptx`, `xlsx`, and `skill-creator` skills (38 to 33) because Claude ships built-in equivalents. `presentation-master` refers to the built-in pptx skill by name.
 - **3.0.1** was a security-fix patch to scripts (changelog entry 2.37.1). The fixes are listed under [input-handling rules](#input-handling-rules-for-scripts).
 - **3.0.2** (changelog entry 2.37.2) bumped the ParentSquare and Class Intercom CLI binaries to `v1.0.3`, which verify TLS certificates.
-- **3.1.0** (changelog entry 2.38.0) added an `/enrollment` test mode and 27 enrollment pytest cases that CI runs. The enrollment behavior itself is documented in the [P223 enrollment cycle](../workflows/p223-enrollment-cycle.md) workflow page.
+- **3.1.0** (changelog entry 2.38.0) added an `/enrollment` test mode, in which a `_district/TEST_RUN` marker blocks posting, sharing, and tracker rows. It also changed the Consecutive Absence list to follow the 20-day look-back from the count day, and added 27 enrollment pytest cases that CI runs. The skill's rules are described in [enrollment automation](./enrollment-automation.md), and the run sequence is on the [P223 enrollment cycle](../workflows/p223-enrollment-cycle.md) workflow page.
 
 The skill's own `SKILL.md` frontmatter description is the source of truth for what it does. The roster below is only a map.
 
@@ -157,43 +157,17 @@ Its nine checks cover headcount consistency, FTE recalculation, consecutive-abse
 
 The agent reads three reference documents under `plugins/psd-productivity/skills/enrollment/references/` by repo-relative path. The enrollment skill's own rules forbid repo-relative paths inside skills, because an installed plugin lives under `~/.claude/plugins/marketplaces/`, not in a checkout. The agent file is outside a skill directory, so the rule does not apply to it. Keep that distinction in mind if the agent is ever moved into a skill.
 
-## Secrets resolution
+## Secrets
 
-Secrets are looked up by variable name. The first hit wins, and a missing required secret raises an error that includes setup instructions.
+The lookup chain is defined once, on the [secrets resolution](../concepts/secrets-resolution.md) concept page. In this plugin, `scripts/secrets.js` (bun) and `scripts/secrets.py` (Python) implement it: the environment variable first, then the macOS login Keychain (darwin only), then the legacy Geoffrey `.env` file. Only `secrets.py` adds a final 1Password fallback, through `op read` and `VAULT_MAP`. A key that exists only in 1Password is therefore found by Python skills and not by bun skills. A missing required secret raises an error that includes setup instructions.
 
-```mermaid
-flowchart TD
-  A["getSecret(NAME)"] --> B{"environment variable set?"}
-  B -- yes --> Z["return env value"]
-  B -- no --> C{"macOS login Keychain entry? darwin only"}
-  C -- yes --> Z
-  C -- no --> D{"legacy Geoffrey .env has NAME?"}
-  D -- yes --> Z
-  D -- no --> E{"secrets.py only: 1Password op returns VAULT_MAP entry?"}
-  E -- yes --> Z
-  E -- no --> F["not found: requireSecret throws setup help"]
-```
+Plugin-specific notes that matter when editing these helpers:
 
-Caption: the lookup chain in `secrets.js` and `secrets.py`. The 1Password step exists only in the Python loader.
-
-Resolution order, by implementation:
-
-| Step | `secrets.js` (bun) | `secrets.py` (Python) | Shell MCP proxies (`n8n`, `documenso`) |
-|---|---|---|---|
-| 1. Environment variable | yes | yes | yes |
-| 2. macOS login Keychain | yes | yes | yes |
-| 3. Legacy Geoffrey `.env` | yes | yes | yes |
-| 4. 1Password CLI (`op read` via `VAULT_MAP`) | no | yes, last | no |
-
-- **Keychain.** Entries use service = the variable name and account = `$USER`. The lookup runs only on darwin. `secrets.js` caches hits and misses in a Map, and `secrets.py` uses `lru_cache`, so an absent secret shells out once. Unattended runs need the login user logged in.
-- **Legacy file.** Both loaders read only `~/Library/Mobile Documents/com~apple~CloudDocs/Geoffrey/secrets/.env`, which is being retired. Do not add new secrets there.
-- **Documentation drift.** `SECRETS-SETUP.md` and the README describe `~/.config/psd-productivity/.env` as the second lookup step. The `_load_env_file` docstring in `secrets.py` names it too, and the `pdf-to-markdown` conversion script tells users to put keys there. Neither loader reads that path. Treat the `~/.config` instructions as a documentation bug, and fix the docs or the loaders rather than relying on that location.
-- **1Password.** `secrets.py` checks `op account list` and then runs `op read` for the reference mapped in `VAULT_MAP`. The mapping covers every known secret. Only the Python loader uses it, so a key that is missing from the environment, the Keychain, and the file is found by Python skills but not by bun skills.
 - **Known names and defaults.** `secrets.js` exposes per-service getters (for example `SECRETS.atrium`). `ATRIUM_HOST` defaults to `aistudio.psd401.ai`, because the origin is pinned in every first-party client, and the variable exists only to point at a dev host. `secrets.py` keeps a `KNOWN_SECRETS` list that `--list` and `--check` print.
-
-Output discipline: `secrets.py --get <VAR>` prints `<VAR>: set` on success and exits 1 with the resolution error on stderr when the secret is missing. It must never print any part of the value, because CLI output lands in terminals and agent transcripts. The same rule applies to `secrets.js` CLI mode, which prints only `SET` or `NOT SET`. Keep that rule when editing either helper.
-
-The shell MCP proxies for n8n and Documenso are no longer shipped by this plugin. Since 2.36.0 they live in the separate `n8n` and `documenso` plugins (`n8n-mcp-proxy.sh` and `documenso-mcp-proxy.sh`), and they apply the same environment, Keychain, and legacy-file chain in shell, without 1Password. See [MCP plugins](../integrations/mcp-plugins.md). Which skill needs which key is tabulated in `SECRETS-SETUP.md`; never document or log key values.
+- **Legacy file.** Both loaders read only `~/Library/Mobile Documents/com~apple~CloudDocs/Geoffrey/secrets/.env`, which is being retired. Do not add new secrets there.
+- **Documentation drift.** `SECRETS-SETUP.md` and the README describe `~/.config/psd-productivity/.env` as a place to keep keys, and `SECRETS-SETUP.md` lists it as the second lookup step. The `_load_env_file` docstring in `secrets.py` names it too, and the `pdf-to-markdown` conversion script tells users to put keys there. Neither loader reads that path. Treat the `~/.config` instructions as a documentation bug, and fix the docs or the loaders rather than relying on that location.
+- **Output discipline.** `secrets.py --get <VAR>` prints `<VAR>: set` on success and exits 1 with the resolution error on stderr when the secret is missing. It must never print any part of the value, because CLI output lands in terminals and agent transcripts. The same rule applies to `secrets.js` CLI mode, which prints only `SET` or `NOT SET`. Keep that rule when editing either helper.
+- **Shell MCP proxies moved.** The shell MCP proxies for n8n and Documenso are no longer shipped by this plugin. Since 2.36.0 they live in the separate `n8n` and `documenso` plugins (`n8n-mcp-proxy.sh` and `documenso-mcp-proxy.sh`), and they apply the same environment, Keychain, and legacy-file chain in shell, without 1Password. See [MCP plugins](../integrations/mcp-plugins.md). Which skill needs which key is tabulated in `SECRETS-SETUP.md`; never document or log key values.
 
 ## Vendored binary fetch
 
@@ -216,7 +190,7 @@ Caption: the three-tier binary resolution. The first tier is a cache hit, the se
 - **Cache.** The directory is `${XDG_CACHE_HOME:-$HOME/.cache}/<name>-pp-cli/<VERSION>`. Each `VERSION` gets its own directory, so a bump forces a fresh download.
 - **Contract.** Callers capture stdout (`BIN="$(ensure-binary.sh)"`). All diagnostics go to stderr, and the script exits 1 with a fix hint when no tier succeeds.
 - **Platform matrix.** The script maps `uname` to `darwin`, `linux`, or `windows`, and `arm64` or `aarch64` to `arm64`, with everything else treated as `amd64`. The release workflows publish only `darwin/arm64`, `linux/amd64`, and `windows/amd64`. An Intel Mac or Linux arm64 machine therefore requests an asset that is never published. It falls back to the Go build only if `go` is on `PATH`, and otherwise exits 1.
-- **Version pin.** `VERSION` in each script must match the GitHub Release tag (`<name>-cli-vX.Y.Z`) that the matching workflow publishes. The release must exist before the bump, or users fall back to a Go build.
+- **Version pin.** `VERSION` in each script must match the GitHub Release tag (`<name>-cli-vX.Y.Z`) that the matching workflow publishes. Both scripts currently pin `v1.0.3`. The release must exist before the bump, or users fall back to a Go build.
 - **Lint.** CI runs `shellcheck --severity=error` over every tracked `*.sh` file, so these scripts are covered by lint but not by a behavior test.
 
 ## API client convention
@@ -236,33 +210,36 @@ Many skill scripts take untrusted data (a document URL, scraped HTML, workflow J
 - **Use private temp dirs.** `scripts/test_pipeline.js` writes the n8n validation file inside a `mkdtempSync` directory and removes the directory in `finally`, instead of a predictable name in shared `/tmp`.
 - **Strip HTML with a real tokenizer, and decode entities once, with `&amp;` last.** `writer/scripts/extract-email-samples.js` uses Bun's `HTMLRewriter` rather than regexes and drops `<script>`, `<style>`, and `<head>` with their content. `legislative-tracker/scripts/get_committees.js` decodes `&amp;` last, so `&amp;lt;` becomes `&lt;`, not `<`.
 - **Escape data before `innerHTML`.** `html-artifact/assets/chart-snippets.html` routes every data-derived string, including SVG `aria-label` values, through `esc()`. Follow this pattern when adding chart or dashboard snippets.
+- **Never echo secrets or build shell strings from data.** Secret helpers print only set or unset status (see [Secrets](#secrets)), and data from URLs, HTML, or workflow JSON never becomes part of a shell command string.
 
 No automated test covers these scripts (see [Tests and validation](#tests-and-validation)). Validate syntax with `python3 -m py_compile <file.py>` or `bun build --no-bundle <file.js> > /dev/null`, then check behavior with a hostile input, such as an `<img onerror=...>` label for the chart snippet.
 
 ## Notable skills
 
 - **psd-atrium** (`scripts/run.js`, `common.js`, `atrium_client.js`): version-based read/write over AI Studio's `/api/v1/content` REST API. Subcommands include `status`, `collections`, `create-document`, `create-artifact`, `edit`, `publish`, `set-visibility`, and image uploads (20 MiB cap, presigned PUT). Exit codes: 0 ok (including approval-required), 1 usage or config, 11 unauthorized or missing scope, 12 upstream error, 14 rate-limited. Key scopes are `content:read|create|update|publish_internal`; `publish_public` is deliberately withheld, so a public publish returns a queued-for-approval result that an admin must approve. Live collaborative-editor features are not reachable.
-- **enrollment** (P223 monthly enrollment): a short summary here. The skill drives PowerSchool report collection through Claude in Chrome and runs deterministic Python checks and reconcilers from `scripts/` with `uv run`. It is human-in-the-loop, so it flags issues and people submit to EDS. Its SKILL.md portability rules keep file references relative to the skill directory. The full cycle, shared state, test mode, and machine setup are documented on the [P223 enrollment cycle](../workflows/p223-enrollment-cycle.md) page. The sibling agent is described above.
+- **enrollment** (P223 monthly enrollment): a short summary here. The skill drives PowerSchool report collection through Claude in Chrome and runs deterministic Python checks and reconcilers from `scripts/` with `uv run`. It is human-in-the-loop, so it flags issues and people submit to EDS. Its SKILL.md portability rules keep file references relative to the skill directory. The rules for FTE validation, the 20-day absence list, and test mode are covered on the [enrollment automation](./enrollment-automation.md) page, and the full cycle and machine setup are on the [P223 enrollment cycle](../workflows/p223-enrollment-cycle.md) page. The sibling agent is described above.
 - **board-policy-formatter**: Python pipeline (`extract_*`, `format_*`, `build_*_docx|pdf`, `verify_fidelity.py`) with a zero-text-modification fidelity check.
 - **html-artifact**, **image-gen**, **pdf-builder**, **multi-model-research** (`research.py`, `llm_client.py`, `pyproject.toml`), and **elevenlabs-tts** / **local-tts** are script and reference bundles; consult each `SKILL.md`.
 
 ## Tests and validation
 
-CI (see [CI and automation](../operations/ci-and-automation.md)) runs these plugin suites:
+CI (see [CI and automation](../operations/ci-and-automation.md)) runs these suites from `.github/workflows/psd-ci.yml`:
 
+- `go test ./...` in the `parentsquare` and `class-intercom` `cli/` modules. The lint step runs `gofmt -l` and `go vet` on both modules first.
 - `bun test plugins/psd-productivity/skills/psd-atrium/` covers `scripts/common.test.js`: body encoding, sha256, content-type detection, presigned headers, argument, collection, and grant parsers, and the idempotency key.
 - `uv run --with pytest pytest -q test_brand.py` in `psd-brand-guidelines`.
-- `uv run --with pytest --with markdown pytest -q tests/` in `enrollment`: 27 cases on invented data in `test_consec_abs.py` (the 20-day absence list) and `test_test_mode.py` (the test-run guards).
-- `go test ./...` in the `parentsquare` and `class-intercom` `cli/` modules, preceded by `gofmt` and `go vet` in lint.
+- `uv run --with pytest --with markdown pytest -q tests/` in `enrollment`: 27 cases on invented data, 22 in `test_consec_abs.py` (the 20-day absence list) and 5 in `test_test_mode.py` (the test-run guards).
 - `shellcheck --severity=error` over every tracked `*.sh` file.
 
-All other scripts are untested. Validate them by running `health_check.js` or `--help` against a configured environment, which requires credentials.
+The same CI job also runs repo-level checks that are not owned by this plugin: bun tests for the `psd-coding-system` scripts and the `ci/` directory, and the marketplace and workflow SHA-pin checks. The `collab` plugin's tests are not run in CI.
+
+All other scripts are untested. Validate them by running `health_check.js` or `--help` against a configured environment, which requires credentials. For the wider test layout, see [test suites](../testing/test-suites.md).
 
 ## Change navigation
 
 - **New skill:** `skills/<name>/SKILL.md` with explicit `model`, `effort`, `allowed-tools`, and `paths` if script-bearing. Update counts in `plugin.json`, the marketplace entry, both READMEs, and `CLAUDE.md`. Add keys to `SECRETS-SETUP.md`. Bump the version per [version tracks](./marketplace-structure.md#version-tracks-never-mix).
 - **New API-backed skill:** subclass `BaseApiClient`, add a `SECRETS` entry in `secrets.js` and `secrets.py`, and add a `health_check.js` that uses `runHealthCheck`.
-- **Secrets change:** keep the order env, Keychain, legacy file, with 1Password only in `secrets.py`. Update `SECRETS-SETUP.md` in the same change, including the `~/.config` drift noted above.
+- **Secrets change:** keep the chain order defined on the [secrets resolution](../concepts/secrets-resolution.md) page, with 1Password only in `secrets.py`. Update `SECRETS-SETUP.md` in the same change, including the `~/.config` drift noted above.
 - **Vendored CLI change:** push a `<name>-cli-vX.Y.Z` tag to publish the release, then bump `VERSION` in that skill's `ensure-binary.sh` to match.
 - **Script input or output change:** follow the [input-handling rules](#input-handling-rules-for-scripts). Do not reintroduce substring URL checks, shell-string interpolation, or secret echoes.
 - **Do not** commit credentials or compiled Go binaries, and do not use repo-relative paths inside skills.

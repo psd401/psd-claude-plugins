@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:dcf2c81a779fdfab6dbf040877cfc414e8b5015f9840a0acd64d9d0a02364c0c",
+  "pageVersion": "sha256:36619827cbeca9538fe5dbe42904ee93839b992acaf58c44d239c9c07f590bad",
   "claims": [
     {
       "id": "claim_0caa699215194145b967889581291b39",
-      "statement": "Both vendored CLIs are Go modules named parentsquare-pp-cli and classintercom-pp-cli that declare go 1.27 with toolchain go1.27.4 in go.mod; the CI runner's Go fetches that toolchain automatically.",
+      "statement": "Both vendored CLIs are Go modules named parentsquare-pp-cli and classintercom-pp-cli that declare go 1.27 and toolchain go1.27.4 in go.mod. psd-ci.yml does not install a Go version; it only runs go version on the runner, so the toolchain under test is the one named in go.mod, which the Go command fetches on its own.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L10-L16",
-          "version": "repo-lines-v1:sha256:658cdf0f30998af821b3aefdba72e559e37cfb2707ce40aec1722937c1a6f590:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhlNDk1ZWIwY2FkMDFhNDdlMTEzNDFiNWE1Y2M0ZTdhMTFiMDk2NGE5NGY5NDVkM2QxZGQ3NjkyZDZhMWNkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ1YTA3NDIxYjQ5ODA3M2MzYzVjYmIzNmI3MGIzMWVkZjQ3Mzk4NjY3MWYxOTVjMmY2ODc5NzU5MDNlZWE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ5YTMxM2Y4NjMzYmY0YTk4MGRjYjhjMTFiYTAwYzQ0OWMxMmEyMjE3YjVmY2UyOTQ3YmEwODczZWQxYzI1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU4Y2Q4OGM5MThkZmEyNmVjNGJhNDJhMzRhZTg3ZTIxMGFmYTY2NWM3OGViZjllOWY1NzFiOTBmNDkzZTllNSJ9"
+          "resource": "repo://.github/workflows/psd-ci.yml#L10-L19",
+          "version": "repo-lines-v1:sha256:de32d9c18cf49ce30cf11fe9c97c4e3ec0ffe8f91afb28c44668b783e084da68:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMGIxOWUzOTFiYjc1ZTFlYTYzZDNmNTA1ZGJiNWY0N2RhNTRmOGY2Y2E5ZTAzZmRmNWFjMjcwMjA5MmM0MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMWNkYmFkYmU4YTI4YTFkZTczY2Y5NjhmODg0ZWZlMjQyMzYwOGRiNmIyOGE3NjVkZWNkMDBjZjNlMDc4M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkOWEzMTNmODYzM2JmNGE5ODBkY2I4YzExYmEwMGM0NDljMTJhMjIxN2I1ZmNlMjk0N2JhMDg3M2VkMWMyNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMjgwNTc5NTE0YjY3OWQ2ZjQ3NWRiODcwN2ZmZjU0MDcyOTU1YjJiMTZjYjA4OTY1MDgzNDhkOTEzYTE3ZTUifQ"
         },
         {
-          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/go.mod#L1-L4",
-          "version": "repo-lines-v1:sha256:bdf766cc8a972b57b99871d2da5da16f22deb5bfe4c4fc14352e58aef5901084:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzZDJiMDdhYTI5MDA3NjBkNWQyOWIwNjAxYWQxOTdkZGRmNjM2NTgyMjBlYTVjNmM5ZjU2ZTIwY2IwYjg3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEwZmVkN2NmNmZhY2MyNWFjMGExNWE4ZmQ2Mjc2NGQ2M2JiNDM1NDg0MWRlY2I5ZmZiZWYxYjgwMThhZTA0NyJ9"
+          "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/go.mod#L1-L5",
+          "version": "repo-lines-v1:sha256:577bef028c0ad4f647ca385e7d94da38de960faf5fb9f1f9ef1fb0fa0f0d3630:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzZDJiMDdhYTI5MDA3NjBkNWQyOWIwNjAxYWQxOTdkZGRmNjM2NTgyMjBlYTVjNmM5ZjU2ZTIwY2IwYjg3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI5ZGU5M2QwMjA5NmQ4NGMwN2JmMDRjNGRjOGNlNTMxZjE2YmRmZmM0NTM3NDA4OTUwYTdkMDAwMTllNTY5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA2YWNlZDYyNGUxYTMzNmFjMTUyZTcxNTI0ZDZjNDA1OGU5MGU4YTdkNzRlYjcwYzdhNWNlMjA2MmIzYzIwNCJ9"
         },
         {
-          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/go.mod#L1-L4",
-          "version": "repo-lines-v1:sha256:3942695f46e46a970aa364fcc16bfb051a832018acc370de987c43806cfa8cef:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRhOGEzMmYxOWE5YTNiYzI2M2JhMzEzM2JmODlkMWExYjg3MDRmNmEyMDc5NTRkNTdlYTFiOGJjOGUzZmU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEwZmVkN2NmNmZhY2MyNWFjMGExNWE4ZmQ2Mjc2NGQ2M2JiNDM1NDg0MWRlY2I5ZmZiZWYxYjgwMThhZTA0NyJ9"
+          "resource": "repo://plugins/psd-productivity/skills/parentsquare/cli/go.mod#L1-L5",
+          "version": "repo-lines-v1:sha256:4c80a6188080da2dc285318d83924deea0699aeeb8d4e2086805b38924127ef2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRhOGEzMmYxOWE5YTNiYzI2M2JhMzEzM2JmODlkMWExYjg3MDRmNmEyMDc5NTRkNTdlYTFiOGJjOGUzZmU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI5ZGU5M2QwMjA5NmQ4NGMwN2JmMDRjNGRjOGNlNTMxZjE2YmRmZmM0NTM3NDA4OTUwYTdkMDAwMTllNTY5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBkMmM3NGY0ZDA2MGI3NjA4ZDM3OGI5YjFhM2U0MjBjZjAzOGJmODE5YmZiZGQyMDM3NzVjNjNmM2VlMzg1MCJ9"
         }
       ]
     },
@@ -124,11 +124,19 @@
     },
     {
       "id": "claim_805ff45e86614792a41b15314b09ea33",
-      "statement": "Pull-request CI runs, for both CLI directories, a gofmt -l check that fails on any output followed by go vet ./..., and runs go test ./... for both CLIs in the test job; psd-ci.yml triggers only on pull_request.",
+      "statement": "Pull-request CI runs only on pull_request. Its lint-command runs gofmt -l . in each CLI directory and fails on any output, then go vet ./... there, and its test-command runs go test ./... in each CLI directory.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L1-L30",
-          "version": "repo-lines-v1:sha256:76e23e797f4b358a34fed287643380af4739a79305da5121a73f518a2191b2f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMTUzMmE1NWI2NzY3ZTQzOGRjYzk2OWU4YjE4YTNhM2Y4ZjlmZDUzYjhiYTE5M2Y2Yzc5ZmY2NTM3MDliZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjM2NjZmJkYTU1NzA2OGQ5MDZkYmE1N2QwMWRlYmQ1NDg2OGRkMTYyZWY5NWRkMjZiYmE4MTQ1OGQ1NTcyYTUifQ"
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L24",
+          "version": "repo-lines-v1:sha256:fe852c7f7c6995c97314669ae94fa0a990d906c3a244740799ff8a1905340074:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIwN2RlZWY5Nzk1YjNhOGRhZTY2YzUzMmRjMWI0YzlhZTZlOWZlNTcxYmQzYjc5MjA5NjJlZTI5ZGY3MjlkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNlZjlhNzM0Yjc5ZWU0ZTM5ZGZhM2RiYzBkMDAzMTc0NjA0MDNlNDRhMDEyNDcyN2M0NjZmMzNlNDMyOTI3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU4Y2Q4OGM5MThkZmEyNmVjNGJhNDJhMzRhZTg3ZTIxMGFmYTY2NWM3OGViZjllOWY1NzFiOTBmNDkzZTllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVlNWNkNWE3MzczNmQwNjY3YWE2ZWE0YjU0MzQ2MjI5NzE4NmUwY2YwMzZiNTQyNWI0OTE3ODFmMWUzMGViNyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L28-L30",
+          "version": "repo-lines-v1:sha256:36cd8c230360a00fb3a7c0188b812ceaf71d187a3aa77bfe28d311532e13bbbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhMmExZDM0MjUzYWE1ZTk3MGE1YzZiM2ZlYmNkMTkzZWI3ODlkNWQzMWEyMzJiMWEzMDg3Mjg5YTk3ZGM4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QxNTMyYTU1YjY3NjdlNDM4ZGNjOTY5ZThiMThhM2EzZjhmOWZkNTNiOGJhMTkzZjZjNzlmZjY1MzcwOWJmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVlNWNkNWE3MzczNmQwNjY3YWE2ZWE0YjU0MzQ2MjI5NzE4NmUwY2YwMzZiNTQyNWI0OTE3ODFmMWUzMGViNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhkNDkzYzkxNTg0MTJlODE5NjY3MDQ4ZGVjZjcxNDI4NzU1MTgwODIxOThjMmVmYmEyNzg0ZTkxZWM4YTk1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L3-L4",
+          "version": "repo-lines-v1:sha256:9fe00168c0267700b4db670b654bea2492d39d5e0c552e06085a2e601d466a70:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJhMjBmMzgwZDc5MTEyYzc0OWE4YjUzOWZkNmYyZGI3YzBmMGU2NDg0MjI3ZDY5YWYwM2JmY2U1YjJlNTE5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhODYxMTcyZTY0ZGVmN2E1NTAxN2ZlZDc5YzgyMTY4YzA2ZTc5ZGM2ZWE0YjQ4NWIwZmQ3ZjU3MDFjZDE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTViNWUxNDgxY2QwN2MyMGFjNjIwNDM0NTk2ZTg1YTI4MmYyYTcxNmE2YjI4ZmUyYWUxYzYxYzdmM2Q5MmI4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ1YTZhNTQwZmQxZDMxNThjYjFkMjI3ODg2ZGQ3MWY3NDEyNGMxYjk3NjgwMWUzMmMxYzdhZWUzYjcyZThkYiJ9"
         }
       ]
     },
@@ -251,10 +259,24 @@
           "version": "repo-lines-v1:sha256:7dbfc9bc185a4e7a3670f820ad11bcfe01d8420c2086ee7440013b8c6b9a5bb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MDE0ZDRhZjFlMDYwNWFiODA2MjhkZmYwYTFhM2MzYjllNzcxZDc4M2MzMjQxNWZjZmRmN2E5NmMxNjFlNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZDVmNWM1ZGI4Y2Q2MmFiY2RlZWE5YWQ4NWM1YTVjZDE2ZWJhNjUzMGM4OWEzYmVlNGFjMmMyNTVlYTNkZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MjNkYTljOWY0YjEwYWU3ZDNmMzA4ZmFiMzhkNGZhNDQzZmUyNjk1ZjE0YzM4NWJiMjA2MDMwZGQyYzQyMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDE0MDgyNjg4MDFjYTgzYzMzN2RkZWRmOGIwOGQ2MWEwZWYxNDU1Yjk1ZDU5MDBiNDJkMzc0OTJlNGU0MjQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_1c2f9c57f4944e34a4f632cf2437e5f4",
+      "statement": "The parentsquare and class-intercom release workflows set up Go 1.27.x through actions/setup-go, which is separate from the go.mod toolchain that pull-request CI uses.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml#L35-L39",
+          "version": "repo-lines-v1:sha256:c537dfc43c26ebf4222669a090d1269c9d72dac222f4b7bce1997b2b1e15106a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNlMmYxNWQxZDkwMGM2MGVkNWM3NjJhYzY4ODBmZDhkMWZmZmJkMTg0MzQ3NTg2MjZhN2ExYmMyMWE0MWZmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNhYTJkOGM0NjkyMTczNTk4NzQxMDk2YzJlNmFlYTUzMDM3NWM0MzZhYTM4YWIwYTEwMjQzNzBhODRkMWM0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY2YjM3OGIzOWFkMDYyMDFkNzBkYTQ1M2NjYWUwZmU3YmIxZmFhMTUxNTFmYTAwODlmNjdlOTQzMWRjN2Q0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMzZWVjNjQ3MWE4ZTc1OWIxODY5YWY3M2ZkNThjYmFlY2Q3ODM4MjBjMDM4ZTJjNWQ5NWMwMzAxNGI2ODQyYyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/parentsquare-cli-release.yml#L35-L39",
+          "version": "repo-lines-v1:sha256:c537dfc43c26ebf4222669a090d1269c9d72dac222f4b7bce1997b2b1e15106a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNlMmYxNWQxZDkwMGM2MGVkNWM3NjJhYzY4ODBmZDhkMWZmZmJkMTg0MzQ3NTg2MjZhN2ExYmMyMWE0MWZmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNhYTJkOGM0NjkyMTczNTk4NzQxMDk2YzJlNmFlYTUzMDM3NWM0MzZhYTM4YWIwYTEwMjQzNzBhODRkMWM0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY2YjM3OGIzOWFkMDYyMDFkNzBkYTQ1M2NjYWUwZmU3YmIxZmFhMTUxNTFmYTAwODlmNjdlOTQzMWRjN2Q0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMzZWVjNjQ3MWE4ZTc1OWIxODY5YWY3M2ZkNThjYmFlY2Q3ODM4MjBjMDM4ZTJjNWQ5NWMwMzAxNGI2ODQyYyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:02:02.378Z"
+    "at": "2026-12-21T08:01:59.203Z"
   }
 }

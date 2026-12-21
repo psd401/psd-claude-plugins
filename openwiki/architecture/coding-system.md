@@ -22,7 +22,7 @@ openwiki:
     - "shellcheck --severity=error plugins/psd-coding-system/scripts/*.sh"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-21T08:01:59.203Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -52,6 +52,8 @@ sources:
     resource: repo://plugins/psd-coding-system/docs/agent-manifest.md
   - id: openwiki-source-cbeb24d658486e41cf0f7418
     resource: repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md
+  - id: openwiki-source-027e84bd1d5186f462bdf43d
+    resource: repo://plugins/psd-coding-system/docs/patterns/worktrees-explained.md
   - id: openwiki-source-5d73e0b79e919de612fc9e27
     resource: repo://plugins/psd-coding-system/hooks/hooks.json
   - id: openwiki-source-8702ebf844a2a6893b44efc1
@@ -68,6 +70,10 @@ sources:
     resource: repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh
   - id: openwiki-source-5c086cdf5393570b1c18963c
     resource: repo://plugins/psd-coding-system/scripts/verify-gate.sh
+  - id: openwiki-source-9aab8f54ad8e572967d63d2d
+    resource: repo://plugins/psd-coding-system/scripts/worktree-create.sh
+  - id: openwiki-source-ecf465667b4adfd2049c93ad
+    resource: repo://plugins/psd-coding-system/scripts/worktree-create.test.js
   - id: openwiki-source-d78319a46351c7f503c4af7e
     resource: repo://plugins/psd-coding-system/skills/chad-review/SKILL.md
   - id: openwiki-source-d20e63bb94ed8f60c411b379
@@ -80,9 +86,7 @@ sources:
     resource: repo://plugins/psd-coding-system/skills/plan/SKILL.md
   - id: openwiki-source-d57515d1c7ba094a67b155f0
     resource: repo://plugins/psd-coding-system/skills/setup/SKILL.md
-  - id: openwiki-source-3a530bb54e723da42e5a49ee
-    resource: repo://plugins/psd-coding-system/tests/fixtures/meta-compound-analyze-fixture.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
 ---
 
 # psd-coding-system plugin architecture
@@ -97,6 +101,7 @@ plugins/psd-coding-system/
   skills/<name>/SKILL.md                       # 9 skills
   agents/<category>/<name>.md                  # 44 agents, 8 category dirs
   hooks/hooks.json   scripts/*.sh              # hook wiring and implementations
+  scripts/worktree-create.test.js              # bun test for the WorktreeCreate stdout contract
   workflows/chad-review.js                     # vendored workflow-tool script
   docs/{patterns,agent-manifest.md,how-to-use.md}
   tests/fixtures/                              # meta-compound-analyze-fixture.json only
@@ -157,10 +162,10 @@ Defined in `hooks/hooks.json`. Script hooks use the exec form `"command": "bash"
 |---|---|---|---|---|
 | PostToolUse | `Edit\|Write`, `if` path matches `.py` or `.json` | `post-edit-validate.sh` | Syntax check; `continueOnBlock: true` | 10 s |
 | PostToolUse | `Bash` | `redact-secrets.sh` | `outputReplace: true`; redacts secrets in output | 5 s |
-| Stop | none | `verify-gate-stop-hook.sh` | Blocks finishing unless the gate is verifiably green | 30 s |
+| Stop | none | `verify-gate-stop-hook.sh` | Blocks finishing only while the `.psd/finalizing` sentinel is present and the cached gate is not GREEN at HEAD with a clean tree | 30 s |
 | PreCompact | none | `pre-compact-context.sh` | Prints a branch/changes snapshot into the compacted context | 10 s |
-| WorktreeCreate | none | `worktree-create.sh` | Creates the worktree at `.claude/worktrees/<name>` on branch `worktree-<name>`, symlinks `.env`, prints the path on stdout (the only stdout; Claude Code reads it as the worktree path) | 60 s |
-| WorktreeRemove | none | inline shell | Logs the removal | 5 s |
+| WorktreeCreate | none | `worktree-create.sh` | Replaces Claude Code's built-in worktree creation: creates the worktree at `.claude/worktrees/<name>` on branch `worktree-<name>`, symlinks `.env`, and prints exactly the worktree path on stdout | 60 s |
+| WorktreeRemove | none | inline shell | Echoes the removed worktree path; does not delete anything | 5 s |
 
 ```mermaid
 flowchart TD
@@ -176,6 +181,9 @@ flowchart TD
   Cache -- yes --> Clear["sentinel removed, stop allowed"]
   Cache -- no --> BlockStop["exit 2, stop blocked"]
   Compact["PreCompact event"] --> Snap["pre-compact-context.sh prints snapshot"]
+  Create["WorktreeCreate event"] --> WtCreate["worktree-create.sh"]
+  WtCreate --> WtPath["stdout is only the worktree path"]
+  Remove["WorktreeRemove event"] --> WtRemove["echo removed path"]
 ```
 
 *Caption: the hook events and their decision points, as wired in `hooks/hooks.json` and implemented by the scripts.*
@@ -188,7 +196,11 @@ flowchart TD
 
 **PreCompact snapshot.** `pre-compact-context.sh` prints the current branch, the count of uncommitted files with the first 15 entries, up to 10 commits since the default branch, and the issue number when the branch matches `feature/NNN`. Outside a git worktree it prints a skip message and exits 0.
 
-**Worktree hooks.** `WorktreeCreate` symlinks the repository's `.env` into the new worktree when both exist, and reports a warning if the link fails. `WorktreeRemove` only echoes the removed path. `/lfg` Phase 2 relies on the create hook for `.env`.
+**Worktree hooks.** `WorktreeCreate` is the plugin's replacement for Claude Code's built-in worktree creation, so its output contract is strict. Claude Code passes a JSON payload on stdin with `name` and `cwd`. `worktree-create.sh` resolves the main checkout (even when called from inside a linked worktree), then creates `<main checkout>/.claude/worktrees/<name>` on branch `worktree-<name>` from HEAD. If the branch already exists it is reused. An existing folder is reused only when it is already a worktree of this same repository; any other folder is refused. Names that are absolute or contain `.` or `..` segments are rejected. The hook symlinks the main checkout's `.env` into the worktree when both exist, and warns if the link fails. It requires `jq`.
+
+The output contract is the important invariant. On success, stdout must be exactly the absolute worktree path followed by a newline, and every diagnostic goes to stderr. Empty stdout fails with "hook succeeded but returned no worktree path", and any other stdout is read as the path, so stray output breaks the session. On failure the script exits non-zero with empty stdout. The contract is pinned by `scripts/worktree-create.test.js`, which covers the path-only stdout, reuse, nested calls from a linked worktree, a non-`.git` git dir, refusal of plain folders and unrelated clones, and unsafe names. The worktree-creation behaviour is not yet documented on a dedicated workflow page in this wiki.
+
+`WorktreeRemove` only echoes `=== Worktree removed: ... ===`; it does not delete the worktree. `/lfg` Phase 2 relies on the create hook for `.env`. `docs/patterns/worktrees-explained.md` describes worktrees under `.worktrees/`, but the hook places them under `.claude/worktrees/`; trust the script and the `/worktree clean` coverage of both paths.
 
 ## Scripts and the Definition of Done gate
 
@@ -201,5 +213,5 @@ flowchart TD
 
 - **Add or modify a skill or agent:** edit `skills/<name>/SKILL.md` or `agents/<category>/<name>.md`. Keep explicit `model:` and `effort:` on skills, and keep agent model pins on `claude-sonnet-5` unless the agent is one of the four heavy opus agents. Update counts in `CLAUDE.md`, both READMEs, `plugin.json` and the marketplace entry, and update `docs/agent-manifest.md` if dispatch changes. Bump the version per [version tracks](./marketplace-structure.md#version-tracks-never-mix).
 - **Add a hook:** keep per-edit checks single-file and sub-second. Add the entry to `hooks.json` in the nested `hooks` array shape. Shellcheck the script; CI lints all tracked `*.sh` with `--severity=error`.
-- **Validation:** `claude plugin validate .` runs locally when structure or frontmatter changes. CI does not run it. Shellcheck runs in CI over every tracked `*.sh` file (see [CI and automation](../operations/ci-and-automation.md)), but CI's `test-command` runs only other plugins' suites, so no CI step exercises this plugin's hooks or scripts. The plugin has no unit tests; `tests/fixtures/` holds only `meta-compound-analyze-fixture.json`.
+- **Validation:** `claude plugin validate .` runs locally when structure or frontmatter changes. CI does not run it. CI shellchecks every tracked `*.sh` file at `--severity=error` and runs `bun test plugins/psd-coding-system/scripts/`, which exercises the WorktreeCreate contract in `worktree-create.test.js` (see [CI and automation](../operations/ci-and-automation.md)). No CI step exercises the other hooks (post-edit validation, redaction, Stop gate, PreCompact) or `verify-gate.sh`. `tests/fixtures/` holds only `meta-compound-analyze-fixture.json`.
 - **Do not** edit vendored `chad-review.js` or hallmark upstream files in place without recording the divergence.
