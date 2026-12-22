@@ -4,13 +4,13 @@ on:
     types: [opened, synchronize, ready_for_review, reopened]
 jobs:
   claude-review:
-    # Dependabot cannot grant id-token: write to the reusable (startup_failure).
+    # Dependabot PRs aren't reviewed: they can't read the BEDROCK_API_KEY
+    # Actions secret.
     if: github.actor != 'dependabot[bot]'
     permissions:
       contents: read
-      pull-requests: read
+      pull-requests: write # the reusable posts the review; caller must grant
       issues: read
-      id-token: write
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@c911a6a7e23f5a9fa4673576f164b7b6f2149ffd # v1.27.0
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@599c4f15b9441b76f34bd20a8fbfc427517c3f7c # v1.28.4
     secrets:
       BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
