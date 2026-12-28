@@ -21,7 +21,7 @@ openwiki:
     - "shellcheck --severity=error plugins/psd-coding-system/scripts/verify-gate.sh plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -41,7 +41,7 @@ sources:
     resource: repo://plugins/psd-coding-system/skills/lfg/SKILL.md
   - id: openwiki-source-d57515d1c7ba094a67b155f0
     resource: repo://plugins/psd-coding-system/skills/setup/SKILL.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # Definition-of-Done verify gate
@@ -83,7 +83,7 @@ The gate is **opt-in**. It is meaningful only in repositories that have a `.psd/
 
 - A step with no configured command prints `(not configured — skipped)` and counts as success. This applies to `e2e` even when `e2e_required` is `true`, so a required E2E step with no command does not turn the gate red.
 - A configured command runs through `eval`. A non-zero exit is a failure. The step is a hard failure (added to `FAILED_STEPS`) when required, and a warning (added to `WARNED_STEPS`) when optional.
-- The script does not stop at the first failure. Every configured step runs, and the summary lists all failing steps. The `set -uo pipefail` setting omits `-e`, so one failing step does not abort the run.
+- The script does not stop at the first failure. Every configured step runs, and the summary lists all failing steps. The `set -uo pipefail` setting omits `-e`, so one failing step does not abort the run. The DoD pattern document's sentence that the script exits "on the first hard failure" is stale; the script runs every step before it decides the exit code.
 
 After the steps, the summary is printed. If no required step failed, the gate writes `STATUS=GREEN` and exits 0; optional warnings are listed but do not change the status. If any required step failed, it writes `STATUS=RED`, then exits 1 for `strictness=block` or 0 for `strictness=warn`.
 
@@ -105,6 +105,8 @@ The cache is written with `HEAD` from `git rev-parse HEAD` (or `nogit`) and `DIR
 ## Stop hook and finalize sentinel
 
 The Stop hook (`verify-gate-stop-hook.sh`) is armed only at finalize. In `/lfg` Phase 9 the skill first refreshes the gate at the final HEAD (`bash "$GATE" || true`, so the refresh's own exit code is ignored), dispatches the learning writer, optionally commits learnings, and then runs `mkdir -p .psd && touch .psd/finalizing`. Because the sentinel is created only there, mid-implementation turns and the PR watch-loop polling waits are never gated.
+
+The order inside Phase 9 matters. The gate is refreshed before the learnings commit, and the learnings commit (made when `commit_learnings` is not `false`) moves `HEAD` after the cache was written. The Stop hook then finds a cached `HEAD` that differs from the current one and blocks with "HEAD moved". The skill text does not re-run the gate after that commit, so the finalize step must run `verify-gate.sh` again after any commit it makes before the turn can end.
 
 ```mermaid
 sequenceDiagram

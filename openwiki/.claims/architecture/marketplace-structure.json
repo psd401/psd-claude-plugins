@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:27903d3759573afeb92ba2fb94cfe9083b32607ad6e0b943ee8894b526dc5bf8",
+  "pageVersion": "sha256:779a97d1012e518a5b39d1271f2de76978c037573a33e99f48331f521deb3d3c",
   "claims": [
     {
       "id": "claim_4b858a4648c646f2a958035590bd3f7e",
@@ -126,11 +126,23 @@
     },
     {
       "id": "claim_c8dd2c691fec4e2086d992f1ce743af7",
-      "statement": "The psd-ci.yml workflow runs only on pull_request and its test command runs the bun ci/ tests, the marketplace pin check and the workflow SHA-pin check, so third-party pin violations fail PR CI.",
+      "statement": "The psd-ci.yml workflow runs only on pull_request, and its test-command runs bun ci/ tests, bun ci/check-marketplace-pins.js (which fails third-party catalog entries without a full 40-character sha) and bun ci/check-workflow-pins.js (which fails any uses: ref not pinned to a full commit SHA), so unpinned third-party sources or action refs fail PR CI.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L1-L40",
-          "version": "repo-lines-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/psd-ci.yml#L33-L37",
+          "version": "repo-lines-v1:sha256:2c3bbba9223053ddb5a565538b8233a7fd1be2ddd0e564deab53396188380021:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMxZWNiYjE0ZDM5YzNlNjdhZWJhOWQ0NzNmNDU2ZGU4M2U2ZDdiMzI4NmFiMDNmM2VkZDQxOTYzNWNiNDM5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA0NzcwMzJiODA5MTNhZDMyZWQ5ZTRiYTBkMTkwMTg3N2M4OTIyOTYyMDc2NjBlMTUxNWEzOWNlNmQ2NjAyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdhMjYxZDEyNTdjN2U3NTZlOGQ2MmFkNTE3ZjU4N2E1Njc2MGU4OTZlMWVmZTA5NDBjYzA5MWNkMGQ5Nzg5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM5ZTUxMDYwNjY2NWRiOWYxMjdmNTcwZWFkY2M0NjVjMjAxZDBjMDViYjdiNzMyZTY2MmJmNzg5ZjhmMGRlOSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L4-L4",
+          "version": "repo-lines-v1:sha256:60a861172e64def7a55017fed79c82168c06e79dc6ea4b485b0fd7f5701cd150:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhODYxMTcyZTY0ZGVmN2E1NTAxN2ZlZDc5YzgyMTY4YzA2ZTc5ZGM2ZWE0YjQ4NWIwZmQ3ZjU3MDFjZDE1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhODYxMTcyZTY0ZGVmN2E1NTAxN2ZlZDc5YzgyMTY4YzA2ZTc5ZGM2ZWE0YjQ4NWIwZmQ3ZjU3MDFjZDE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjliNDczOTcxOTlmNTZlYjY5YjVjODNmNDllYWM1YWVmMTk4MmZhOWQ0ZTM1MTNjODE5YWRjYjUyNWNmMjNkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ1YTZhNTQwZmQxZDMxNThjYjFkMjI3ODg2ZGQ3MWY3NDEyNGMxYjk3NjgwMWUzMmMxYzdhZWUzYjcyZThkYiJ9"
+        },
+        {
+          "resource": "repo://ci/check-marketplace-pins.js#L1-L40",
+          "version": "repo-lines-v1:sha256:fe1cf55c969e55c7d13a5690c36e589505ade1414a942a6065324463bdffc24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://ci/check-workflow-pins.js#L1-L50",
+          "version": "repo-lines-v1:sha256:ad3529528adbf8d49c0ae683078442709da66a6593b297fb577c15ec3f634dc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZjlmNzI0ZDg2YTYyNjhhYTcyYzhhMTg3MjQ4YzFkMDY5Mzc1MDE3ODRkYTQwMGI1YTMxOTkyNzBiYzNjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -191,16 +203,20 @@
       "statement": "The repo has no plugin release or tagging workflow under .github/workflows; its only release workflows are the ParentSquare and Class Intercom CLI binary releases. CI (psd-ci.yml) does not run claude plugin validate or create tags, so claude plugin validate and tagging depend on the manual /bump-version run.",
       "evidence": [
         {
+          "resource": "repo://.github/workflows/classintercom-cli-release.yml",
+          "version": "repo-file-v1:sha256:0b193963a81cb1a0e0c7f76a5a941e695f0911d963f5d581d8695f6bccb2eb45"
+        },
+        {
           "resource": "repo://.github/workflows/parentsquare-cli-release.yml",
           "version": "repo-file-v1:sha256:3c4b9fa53c31a0434075c879a584a8d795193f8d28b7f1d3ea2dedf5a0424f06"
         },
         {
-          "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f"
+          "resource": "repo://.github/workflows/psd-ci.yml#L15-L39",
+          "version": "repo-lines-v1:sha256:03319f89977889b7df664fcd8efcf4d2ee18c68ba14b5333df6e3379b3053d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTJkOWQ4MGJhNzhmNmM0Yzk5MDY5NjI5OWQzNjkwNTc5Njk0Y2Y0Mzc5NWRkNzQzZTIwYWM4MzVjMjgyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZjVhMDJkYmJlZDFmM2JiMWQxYmYzOGRkMGY5ODdhNDc4YzJlYWZjMWIwZTYwOGE5N2NkMTUwNTEwYTMyYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEifQ"
         },
         {
-          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md",
-          "version": "repo-file-v1:sha256:fb27faf7d230c31396feadab3b7ef2a480fe2100081e841387d821d56b8d5426"
+          "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L237-L262",
+          "version": "repo-lines-v1:sha256:1c3e666aa938524628c12b6d6cc14cc9a5f7d322c929bd76dcd87587572c6d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTk2NWMzODk1MTAzMGRlMmFhYjdlMDg2MDU3YWRhNjFiYmI0NjE2NzA0NTc1NGY1MThlMDQ3NTY4NzdjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTYzNmRjNjJjZGYwMjI5ZWRhYzIzZGE3ZTRlNDI3YTdmZjdiZmEwOThjNDk4NDMxNTY1NjNjYzIyZjA3NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYTAxYjExZmU0ODBjODBmNzhjZjkzMWU3NDkyMDBlOTJlY2NlOTViZTYyZWI2ZGYwYTZjZTEwZWRlZTMzMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDJkNzI4NzJlMzE1YTI0MTNjOTdlY2U4MDhmNjQzOTY4M2MwMGRmYzVjMzdhMTU5MTdjZGQ3ODhkYmZlNzYifQ"
         }
       ]
     },
@@ -308,11 +324,11 @@
     },
     {
       "id": "claim_c1cf66cb8e7d43c98dbecd4f46140c9f",
-      "statement": "Version agreement is not checked by CI: psd-ci.yml runs only the test, lint and pin commands, so cross-manifest version and count agreement is verified only by the manual /bump-version Phase 8 gate (jq comparisons and recounts) before tagging.",
+      "statement": "Version agreement is not checked by CI: psd-ci.yml's lint and test commands do not compare versions or counts across manifests, so cross-manifest version and count agreement is verified only by the manual /bump-version Phase 8 gate (jq comparisons and recounts) before tagging.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L1-L40",
-          "version": "repo-lines-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/psd-ci.yml#L15-L39",
+          "version": "repo-lines-v1:sha256:03319f89977889b7df664fcd8efcf4d2ee18c68ba14b5333df6e3379b3053d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTJkOWQ4MGJhNzhmNmM0Yzk5MDY5NjI5OWQzNjkwNTc5Njk0Y2Y0Mzc5NWRkNzQzZTIwYWM4MzVjMjgyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZjVhMDJkYmJlZDFmM2JiMWQxYmYzOGRkMGY5ODdhNDc4YzJlYWZjMWIwZTYwOGE5N2NkMTUwNTEwYTMyYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEifQ"
         },
         {
           "resource": "repo://plugins/psd-coding-system/skills/bump-version/SKILL.md#L237-L262",
@@ -337,10 +353,28 @@
           "version": "repo-lines-v1:sha256:1c3e666aa938524628c12b6d6cc14cc9a5f7d322c929bd76dcd87587572c6d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTk2NWMzODk1MTAzMGRlMmFhYjdlMDg2MDU3YWRhNjFiYmI0NjE2NzA0NTc1NGY1MThlMDQ3NTY4NzdjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTYzNmRjNjJjZGYwMjI5ZWRhYzIzZGE3ZTRlNDI3YTdmZjdiZmEwOThjNDk4NDMxNTY1NjNjYzIyZjA3NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYTAxYjExZmU0ODBjODBmNzhjZjkzMWU3NDkyMDBlOTJlY2NlOTViZTYyZWI2ZGYwYTZjZTEwZWRlZTMzMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDJkNzI4NzJlMzE1YTI0MTNjOTdlY2U4MDhmNjQzOTY4M2MwMGRmYzVjMzdhMTU5MTdjZGQ3ODhkYmZlNzYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e5d7fc446a4c4a32942d713007668ed0",
+      "statement": "The psd-ci.yml test-command runs the psd-coding-system WorktreeCreate hook tests (bun test plugins/psd-coding-system/scripts/), where stdout must be exactly the worktree path, alongside the parentsquare and class-intercom Go tests, the psd-atrium bun tests and the brand-guidelines and enrollment pytest suites; plugins/collab/test is excluded.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L27-L39",
+          "version": "repo-lines-v1:sha256:05e84f97c862d10ec3a106903ecb012bf9467bf397ef63a273e929db7509efeb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MGRlN2I2YzZjMDdkNDZkMTRhNmNhMjZiMTJlNzRjNTYwMmRlNDQ1NTNiMTU4NDg2ZTk1MGEwMzcxYzExNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmU0ZTM0MDM2Y2YxZmJlMzcxZjZiNGEzOTc2OTU5ZDFmMjE2NTE3ZDZiNDk4ZTFmMDUwYWVkOTk2MWJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3YjU2OWEzMTBkM2Q2NTMzOWI1NDk3NGExYTI5ZDkwYTA3ZTVmZDc4OTBkZTMyYWIyYjgxMTU5NzA4MGYxMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEifQ"
+        },
+        {
+          "resource": "repo://CHANGELOG.md#L1-L30",
+          "version": "repo-lines-v1:sha256:dba5caa821b350e9272bc3d1df4f546a4918090e5ec54436357809aaf29ec273:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzljNGNhZmI1MDRhMjFmODkxM2U0ZTBlNjZmMmZmN2IxMTkyYTEyN2M2ZjU2NGFhYjM3OWM4YjVmYTliZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NjU0ZWMxYTYxMWViZTQ5NzEzNjdjMjg3ZjNiNzgyN2NhMzBmMWYxM2JkODFmYzM4MDUwOTAxZGJkNWNiY2YifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/worktree-create.test.js",
+          "version": "repo-file-v1:sha256:502d6c0c216db9e291e995d94f1fc4a94e94e5b7727e78f24821808e1e409443"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:01:59.203Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }

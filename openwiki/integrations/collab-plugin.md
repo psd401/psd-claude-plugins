@@ -26,7 +26,7 @@ openwiki:
   validation_commands: ["jq -r .version plugins/collab/.claude-plugin/plugin.json"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -68,7 +68,7 @@ sources:
     resource: repo://plugins/collab/test/projects.test.ts
   - id: openwiki-source-f5a7dc7a6db59a3837fe1095
     resource: repo://plugins/collab/test/prompt.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # Collab plugin
@@ -222,7 +222,7 @@ Fifteen seconds after start (`LEFTOVER_CHECK_MS`), `checkLeftovers` looks for le
 
 ## Tests
 
-The focused suites are `poll`, `listen`, `pane` and `hooks` (plus `pane-model`, `prompt`, `notice`, `notify`, `projects` and `leftover`). They import the upstream `claude-code/testing` runtime, and they need that runtime to run: there is no `package.json` under `plugins/collab`, so nothing in this repository can execute them. CI's test-command does not run `plugins/collab/test` (`.github/workflows/psd-ci.yml` says so and points at the upstream repository; see [CI and automation](../operations/ci-and-automation.md)). Run them in `psd401/psd-collab-mcp`.
+The focused suites are `poll`, `listen`, `pane` and `hooks` (plus `pane-model`, `prompt`, `notice`, `notify`, `projects` and `leftover`). They import the upstream `claude-code/testing` runtime, and they need that runtime to run: there is no `package.json` under `plugins/collab`, so nothing in this repository can execute them. No CI job runs `plugins/collab/test`: the `test-command` in `.github/workflows/psd-ci.yml` lists every runnable suite and omits this one, and its comment there states that the suite "needs the claude-code/testing runtime and is owned upstream (psd401/psd-collab-mcp)" (see [CI and automation](../operations/ci-and-automation.md)). Run them in `psd401/psd-collab-mcp`.
 
 The test harness is `world.ts`: it provides a session, a clock mock, an in-memory collab server that answers `psd_collab_inbox_check`, and `claudeCalls`, which appends Claude's response row and tool-result row for a collab call as the transcript records them. `answered` builds the one-text-block result a call gets.
 

@@ -17,10 +17,12 @@ openwiki:
     - "jq '.plugins[].name' .claude-plugin/marketplace.json"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
+  - id: openwiki-source-2da8525bad71927a9355d316
+    resource: repo://.github/workflows/classintercom-cli-release.yml
   - id: openwiki-source-f8cffe8370a6f1fe0dc9ba8f
     resource: repo://.github/workflows/parentsquare-cli-release.yml
   - id: openwiki-source-e63bde7e93caef957f70314b
@@ -31,6 +33,8 @@ sources:
     resource: repo://ci/check-marketplace-pins.js
   - id: openwiki-source-c5b515cac23d02401e06d09c
     resource: repo://ci/check-marketplace-pins.test.js
+  - id: openwiki-source-aaeec37dfc5350e77fd1f552
+    resource: repo://ci/check-workflow-pins.js
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
   - id: openwiki-source-e409cdcd52b6098d71fc3aee
@@ -55,6 +59,8 @@ sources:
     resource: repo://plugins/psd-coding-system/agents/validation/plan-validator.md
   - id: openwiki-source-5d73e0b79e919de612fc9e27
     resource: repo://plugins/psd-coding-system/hooks/hooks.json
+  - id: openwiki-source-ecf465667b4adfd2049c93ad
+    resource: repo://plugins/psd-coding-system/scripts/worktree-create.test.js
   - id: openwiki-source-b9a01502550812966b8b8cd7
     resource: repo://plugins/psd-coding-system/skills/bump-version/SKILL.md
   - id: openwiki-source-d20e63bb94ed8f60c411b379
@@ -75,7 +81,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/n8n-manager/SKILL.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # Marketplace structure, versioning and release rules
@@ -115,7 +121,7 @@ The `collab` row is an exception: its `plugin.json` and marketplace entry are wr
 ## Invariants
 
 - **Plugin independence.** Plugins cannot declare dependencies on each other. Skills cannot invoke other skills; workflows chain through Task-tool delegation to agents. Each plugin ships its own agents. `enabledPlugins` in `.claude/settings.json` controls selective enabling. Source: [`CLAUDE.md`](../../CLAUDE.md).
-- **Third-party catalog entries are SHA-pinned.** Every third-party entry must use a full 40-character SHA pin. A `marketplace.json` entry whose `source` is an object of type `github`, `url` or `git-subdir` must carry `sha` as a full 40-character lowercase commit SHA; a branch name, a tag, or a short or uppercase value fails. Relative-path sources such as `./plugins/...` are exempt. [`ci/check-marketplace-pins.js`](../../ci/check-marketplace-pins.js) enforces this and exits 1, naming each offending entry; its test file checks the rule (including `main`, short and uppercase values) and that the repo's own catalog passes. The check runs in the `psd-ci.yml` test command (see [CI and repo automation](../operations/ci-and-automation.md)). The current catalog has only relative-path sources, so the check passes trivially today.
+- **Third-party catalog entries are SHA-pinned.** Every third-party entry must use a full 40-character SHA pin. A `marketplace.json` entry whose `source` is an object of type `github`, `url` or `git-subdir` must carry `sha` as a full 40-character lowercase commit SHA; a branch name, a tag, or a short or uppercase value fails. Relative-path sources such as `./plugins/...` are exempt. [`ci/check-marketplace-pins.js`](../../ci/check-marketplace-pins.js) enforces this and exits 1, naming each offending entry; its test file checks the rule (including `main`, short and uppercase values) and that the repo's own catalog passes. The check runs in the `psd-ci.yml` test command (line 35; see [CI and repo automation](../operations/ci-and-automation.md)). The current catalog has only relative-path sources, so the check passes trivially today.
 - **`collab` is not developed here.** `plugins/collab/.publish-source` records `psd401/psd-collab-mcp`. Fix defects upstream and re-publish. Do not hand-edit `plugins/collab/`. Its version (2.6.1 in both `plugin.json` and the marketplace entry) is set by the publish; upstream's own `plugin.json` carries no `version`, so installs with auto-update follow its commits.
 - **Hook definitions are nested.** Hooks must be wrapped in a `"hooks"` array inside each event entry (see [coding-system hooks](./coding-system.md#hooks)).
 - **Agent and skill frontmatter pins `model:` and `effort:` explicitly.** Model-pinned skills use `claude-opus-5-5` at `effort: high`, with `xhigh` for `/evolve`. Two exceptions: `/plan` runs `claude-fable-5-1` at `xhigh`, and `/lfg` runs `claude-opus-5-5` at `medium`. Agents default to `claude-sonnet-5`; the four heavy agents (architect-specialist, meta-reviewer, runtime-verifier, plan-validator) run `claude-opus-5-5`. Use bare aliases only, never date-suffixed IDs. Pinning `effort` means a model-default shift cannot silently change quality. Skills without `model:` inherit the session.
@@ -155,7 +161,13 @@ The repo has no plugin release or tagging workflow under `.github/workflows/`. T
 
 ## What CI enforces
 
-[`psd-ci.yml`](../../.github/workflows/psd-ci.yml) runs on `pull_request` only, so a check does not re-run after merge. Its test command includes the bun tests under `ci/`, the marketplace pin check, and the workflow `uses:` SHA check. Plugin-level suites are listed on the [CI page](../operations/ci-and-automation.md). CI does not check version agreement across manifests; that is covered by the release gate above and by the change-navigation checks below.
+[`psd-ci.yml`](../../.github/workflows/psd-ci.yml) runs on `pull_request` only (line 4), so a check does not re-run after merge. It calls a reusable psd-ci workflow pinned to a commit SHA (lines 8-10) and passes it this file's `install-command`, `lint-command` and `test-command` (lines 15-39).
+
+- **Marketplace pin gates.** The `test-command` runs the bun tests under `ci/` (line 34), then `bun ci/check-marketplace-pins.js` (line 35), which fails any third-party catalog entry without a full 40-character `sha`, and `bun ci/check-workflow-pins.js` (line 37), which fails any `uses:` ref that is not a full commit SHA (or a `docker://` image without an `@sha256:` digest). Both gates run on every pull request, so an unpinned third-party source or action ref fails PR CI.
+- **Plugin suites that touch the release surface.** `bun test plugins/psd-coding-system/scripts/` (lines 31-32) covers the WorktreeCreate hook, whose stdout must be exactly the worktree path. The same job runs the Go tests of the ParentSquare and Class Intercom CLIs (lines 28-29), `bun test` for psd-atrium (line 30), and pytest for psd-brand-guidelines and enrollment (lines 38-39). `plugins/collab/test` is not run; it is owned upstream.
+- **Lint.** The `lint-command` runs `gofmt` and `go vet` on the two Go CLIs and `shellcheck --severity=error` on tracked `.sh` files (lines 20-24).
+
+CI does not check version agreement across manifests, does not run `claude plugin validate .` and does not create tags. Those checks live only in the manual `/bump-version` release gate (Phase 8) described above, and in the change-navigation checks below. Plugin-level suites are also listed on the [CI page](../operations/ci-and-automation.md).
 
 ## Change navigation
 

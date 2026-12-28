@@ -7,6 +7,7 @@ openwiki:
   roles: [architecture, integration]
   change_kinds: [skill, secrets, api-client, binary-fetch, script-input]
   source_paths:
+    - .github/workflows/psd-ci.yml
     - plugins/psd-productivity/.claude-plugin/plugin.json
     - plugins/psd-productivity/scripts/secrets.js
     - plugins/psd-productivity/scripts/secrets.py
@@ -26,8 +27,8 @@ openwiki:
     - plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py
     - plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py
   invariants:
-    - Secrets resolve environment first, then macOS login Keychain, then the legacy Geoffrey .env file; secrets.py additionally tries 1Password last.
-    - The legacy .env path read by the loaders is the Geoffrey iCloud path; the ~/.config/psd-productivity/.env location in SECRETS-SETUP.md is not read by either loader.
+    - Secrets resolve environment first, then macOS login Keychain, then the legacy .env file in the iCloud Drive secrets folder; secrets.py additionally tries 1Password last.
+    - The legacy .env path read by the loaders is the iCloud Drive secrets path; the ~/.config/psd-productivity/.env location in SECRETS-SETUP.md is not read by either loader.
     - Skills in this plugin work without psd-coding-system installed.
     - Skill file references are relative to the skill directory, never repo paths.
     - Scripts never echo secret values; secrets.py --get reports only that a secret is set.
@@ -39,7 +40,7 @@ openwiki:
     - "cd plugins/psd-productivity/skills/enrollment && uv run --with pytest --with markdown pytest -q tests/"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-f8cffe8370a6f1fe0dc9ba8f
     resource: repo://.github/workflows/parentsquare-cli-release.yml
@@ -109,7 +110,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/writer/scripts/extract-blog-samples.js
   - id: openwiki-source-dbaf1a16b25895b31a7fae10
     resource: repo://plugins/psd-productivity/skills/writer/scripts/extract-email-samples.js
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # psd-productivity plugin architecture
@@ -159,7 +160,7 @@ The agent reads three reference documents under `plugins/psd-productivity/skills
 
 ## Secrets
 
-The lookup chain is defined once, on the [secrets resolution](../concepts/secrets-resolution.md) concept page. In this plugin, `scripts/secrets.js` (bun) and `scripts/secrets.py` (Python) implement it: the environment variable first, then the macOS login Keychain (darwin only), then the legacy Geoffrey `.env` file. Only `secrets.py` adds a final 1Password fallback, through `op read` and `VAULT_MAP`. A key that exists only in 1Password is therefore found by Python skills and not by bun skills. A missing required secret raises an error that includes setup instructions.
+The lookup chain is defined once, on the [secrets resolution](../concepts/secrets-resolution.md) concept page. In this plugin, `scripts/secrets.js` (bun) and `scripts/secrets.py` (Python) implement it: the environment variable first, then the macOS login Keychain (darwin only), then the legacy `.env` file in the iCloud Drive secrets folder. Only `secrets.py` adds a final 1Password fallback, through `op read` and `VAULT_MAP`. A key that exists only in 1Password is therefore found by Python skills and not by bun skills. A missing required secret raises an error that includes setup instructions.
 
 Plugin-specific notes that matter when editing these helpers:
 
@@ -223,7 +224,7 @@ No automated test covers these scripts (see [Tests and validation](#tests-and-va
 
 ## Tests and validation
 
-CI (see [CI and automation](../operations/ci-and-automation.md)) runs these suites from `.github/workflows/psd-ci.yml`:
+CI (see [CI and automation](../operations/ci-and-automation.md)) runs from `.github/workflows/psd-ci.yml`. That workflow triggers on `pull_request` only, so a check does not re-run after merge. It calls a SHA-pinned reusable workflow from the PSD401 `.github` repository, installs uv 0.12.17 and bun 1.4.2, and takes Go from the runner, which fetches the `go.mod` toolchain. Its test command runs these suites:
 
 - `go test ./...` in the `parentsquare` and `class-intercom` `cli/` modules. The lint step runs `gofmt -l` and `go vet` on both modules first.
 - `bun test plugins/psd-productivity/skills/psd-atrium/` covers `scripts/common.test.js`: body encoding, sha256, content-type detection, presigned headers, argument, collection, and grant parsers, and the idempotency key.
@@ -233,7 +234,7 @@ CI (see [CI and automation](../operations/ci-and-automation.md)) runs these suit
 
 The same CI job also runs repo-level checks that are not owned by this plugin: bun tests for the `psd-coding-system` scripts and the `ci/` directory, and the marketplace and workflow SHA-pin checks. The `collab` plugin's tests are not run in CI.
 
-All other scripts are untested. Validate them by running `health_check.js` or `--help` against a configured environment, which requires credentials. For the wider test layout, see [test suites](../testing/test-suites.md).
+The Python and JS helpers are not all covered by CI. Of the shared helpers, only the psd-atrium `scripts/common.js` has a CI-run unit test. `scripts/secrets.js`, `scripts/secrets.py`, `scripts/api_client.js`, and `scripts/health_check_base.js` have no CI test. `scripts/test_pipeline.js` is an offline cross-skill harness that CI does not run, and the input-handling scripts listed above have no CI test either. Validate those by running `health_check.js` or `--help` against a configured environment, which requires credentials. For the wider test layout, see [test suites](../testing/test-suites.md).
 
 ## Change navigation
 

@@ -5,7 +5,7 @@ description: End-to-end monthly P223 enrollment run for Peninsula School Distric
 tags: [enrollment, p223, powerschool, n8n, google-drive, workflow, psd-productivity]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -29,7 +29,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py
   - id: openwiki-source-05b01c8e9bb2cab00cd821e0
     resource: repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # P223 enrollment monthly cycle
@@ -214,7 +214,7 @@ Tracker writes use `gws` with `valueInputOption=RAW`. The skill never writes a s
 
 ## Tests and CI
 
-The repository's CI workflow runs `uv run --with pytest --with markdown pytest -q tests/` in the enrollment skill directory. The tests use invented data only.
+The repository's CI workflow, `.github/workflows/psd-ci.yml`, runs on `pull_request` only, so a check does not re-run after a merge. It calls the organization's reusable psd-ci workflow, pinned to a full commit SHA, and its `test-command` includes `uv run --with pytest --with markdown pytest -q tests/` in the enrollment skill directory. The other suites in the same `test-command` cover the parentsquare and class-intercom CLIs, psd-atrium, psd-coding-system and psd-brand-guidelines. The enrollment tests use invented data only, and they are the only enrollment check in CI.
 
 - `tests/test_consec_abs.py` covers the 20-day rule. It checks that a returned student is not listed, that a student missing only some classes is not listed, that a student still absent from every class is listed, that a carry at term change is handled, that withdrawn and unaudited students are treated correctly, and that the command-line output contains no names.
 - `tests/test_test_mode.py` covers test mode. It checks that a real run writes the follow-up file, that a test run leaves nothing to post, that the marker alone makes a run a test, that `drive_layout.py --test` never shares, and that the documented marker command works and that at least four posting commands carry the guard.
@@ -223,7 +223,7 @@ Browser steps are not covered by automated tests. The collection steps run only 
 
 ## Operational cautions
 
-- The enrollment-validator agent description still lists a Running Start cap of 1.20. The scripts and SKILL.md enforce 1.30 for the combined district and Running Start FTE. Use the skill's rules when they disagree. The 1.30 cap is the one in `district_checks.py`.
+- The enrollment-validator agent description refers to Running Start caps without stating a number; an earlier 1.20 figure is no longer in the agent file. The scripts and SKILL.md enforce 1.30 for the combined district and Running Start FTE, and the 1.30 default is in `district_checks.py`. Use the skill's rules when they disagree with the agent.
 - The 20-day list depends on each school's saved reports. A report that is missing or has the wrong settings changes the list, so check the WARNING lines before the findings are sent.
 - Nothing in the cycle submits to EDS. The EDS file is generated for human review, and the human submission is the final step.
 

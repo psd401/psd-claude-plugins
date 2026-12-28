@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cdcffa1cc20a1c59ea69e234f620ef8ed5abff4cd3886887daa87f191ad5c48f",
+  "pageVersion": "sha256:4d76ba1ecc48ca8c122729c6f8ee198472660e55878539561604c6987c37cf63",
   "claims": [
     {
       "id": "claim_068718c4135b42ccbe3cc593e2ceb5f4",
@@ -147,12 +147,12 @@
       "statement": "The 20-day exclusion rule moved to the look-back from the count day in psd-productivity 3.1.0 (CHANGELOG 2.38.0): the list used to include students who had returned or missed only some classes, and the December 2026 validation dropped students flagged in headcount from 26 to 11.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L1-L20",
-          "version": "repo-lines-v1:sha256:77b0645a1415f5b01f780ed50d3d20ba52edfa003c371803f21f3851f7d53933:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzljNGNhZmI1MDRhMjFmODkxM2U0ZTBlNjZmMmZmN2IxMTkyYTEyN2M2ZjU2NGFhYjM3OWM4YjVmYTliZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMDA3NWY4OTZjMjlkZDI1NWUwY2Q2MWVkYzM5ODFhMDY3MjBmYWU5M2Q2Y2QyMDlhN2RlODYyM2E1MTAxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNmVhYzRiNjc1NTk1ZmQxMjY4OGVhOTZkZTVlOTU3NTU1ZTM3OWZmZWJlOGJhYjQzODllOWY2YThjNGE1ZGIifQ"
+          "resource": "repo://CHANGELOG.md#L37-L47",
+          "version": "repo-lines-v1:sha256:5ea06ca8a31d1031368712a5562d7ffce4ad0eba0c096c5aee4e6b5f7240273d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYjk4YTgyNWQwYWE3MzA2N2NhOTA3ZTcyNDNjYTU2Yzc1Zjg3M2VkNWQ2MDdkNWJmNWJmZGFkMGE1MDcxYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMDA3NWY4OTZjMjlkZDI1NWUwY2Q2MWVkYzM5ODFhMDY3MjBmYWU5M2Q2Y2QyMDlhN2RlODYyM2E1MTAxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhMjViYWEwNDdmYTIzMjRkMGYxMjY1M2NlZTMzYjNmMDE4YmY3NDc4YTMzYmI1MmQ0MzIzNGIxNTJlNTM5ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNmVhYzRiNjc1NTk1ZmQxMjY4OGVhOTZkZTVlOTU3NTU1ZTM3OWZmZWJlOGJhYjQzODllOWY2YThjNGE1ZGIifQ"
         },
         {
-          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:d085f88e50850e2485a5b7a4cde62b7b268ea65ea1cf517507f894b930887e81"
+          "resource": "repo://plugins/psd-productivity/.claude-plugin/plugin.json#L1-L5",
+          "version": "repo-lines-v1:sha256:ceb481a4ae39c04e93790263dfac50205055acd834f436eaa7179b4a0881fe50:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk3NDM4NjE1MjgzZDU1ZTE0MDA5YmE2M2FjZjBlNTQ5NTRiZGM1MjAzMWRiNDQwMGI2YzI3OGI2MWU1ZjFmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEzMzRjNTEzM2E0YTRlZDgxODJiODQwMTRmODYzZDQ1OWM5ODQxYTI3MGM2OTVmODQzMDBlYTA3ZWNiODI5MCJ9"
         }
       ]
     },
@@ -310,29 +310,33 @@
     },
     {
       "id": "claim_159b281d936e4a51ab37fce7075519bd",
-      "statement": "CI runs the enrollment skill's pytest suite (uv run pytest -q tests/ with pytest and markdown) through psd-ci.yml; the tests use invented data and cover only the Python computation and test-mode guards, not the browser collection steps.",
+      "statement": "CI runs the enrollment skill's pytest suite (uv run --with pytest --with markdown pytest -q tests/, from the enrollment skill directory) through the test-command of psd-ci.yml, which calls the organization's reusable psd-ci workflow; the 27 tests use invented data and cover only the Python computation and test-mode guards, not the browser collection steps.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:e334abb0fbe1d2fa56e408b5fbfa04bb72d509a956dee4309be20768d4bf80aa"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L40",
+          "version": "repo-lines-v1:sha256:81fc6c70ee5821c3ad7a17291fea28ecb7954b47846e09b6f37023573440db85:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWNiOGY5YjA2M2RmZTA2MzkzMGVhYzNmMTQ5YzdkOGRjMTNiZWE1YzczNjZhNGZhZDEyOGEzNjEzMjcxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py#L1-L20",
           "version": "repo-lines-v1:sha256:01efb6355797a17c061654a611d83e379480f4e331dfaa55f0f580b392ecd8dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0N2NkM2ZlMjVlMTY1ZWJhOWUzYTNhNDY3NWNiNGFkYWY4MTFiNGNiNDczYTcxN2Q1OWEyOTc1YjJhYWJjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOGQ2N2ExNTU0NDdkN2FmN2M1ZmEwZGZhODExY2FjZDQ4NzgyYWUyMTdkMjA4MzcxOTg4ZDc3MGIyZWU0MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZWY2ZjQ0ODE5ZGFiOGMxY2I0ZTgwM2Q3Y2Y5ZTU4NDBjY2Q2M2NhMWYzOGNjNGZkOTI0NDVjNjc4ODA5ODcifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_test_mode.py#L1-L20",
+          "version": "repo-lines-v1:sha256:6b30d0486e488ac329f3975d4253f1bb6569dc8fd512401f4594f4e94a3c266f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3M2Q3MThjODUwZWM1NDc2NjM2YjE4NjdkZmVkNWFlMjg4ZjFiYmVhN2UzZDIwMTQ3MzBkMDUyYzQ5Yjc5MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzZmYjU5MWUwYzRhZjhjM2NlNzJiMDU1Y2U1MDRkNjkzMTkyMjcyZjBjMTUxNDEwOTVjN2Y5MjUxY2Q1MzYifQ"
         }
       ]
     },
     {
       "id": "claim_5e991760a630492f99ff1566f5856925",
-      "statement": "The enrollment-validator agent description still gives a Running Start combined cap of 1.20, while the scripts and SKILL.md enforce 1.30; operators should follow the skill's scripts.",
+      "statement": "The enrollment-validator agent description refers to Running Start caps without stating a number, and no longer gives the 1.20 cap; the scripts and SKILL.md enforce a combined district and Running Start FTE cap of 1.30 (the default in district_checks.py), so operators should follow the skill's scripts.",
       "evidence": [
         {
-          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md",
-          "version": "repo-file-v1:sha256:1de993ee08ae668af902dad3821b21526468f5443aed05e0a78822ef8ee941ea"
+          "resource": "repo://plugins/psd-productivity/agents/enrollment-validator.md#L1-L12",
+          "version": "repo-lines-v1:sha256:174a68c05a94a5208f9dc59ae8c169200db51ee02fff615e285252c031cbea0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZWU1OGI0MmFlNjc5MGQxMjdlOTgwOTAzNGM3ODE5YmU2MjlmODRiYjQ4NTdjYjcxMTJmZjJiM2Q5OWZjZmIifQ"
         },
         {
-          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py#L1-L15",
-          "version": "repo-lines-v1:sha256:33ec27b94b12de17dddca7ddb762c4eb1d40063749f606d21c26486393330dd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MTlhNThjN2I2NjYzY2JhNzkxZjk4OWZiMzk5OGZkM2M3MWI3NTFmYjQ1ZDFhMjY2NGE0ZmU1MzdhNzhmYjkifQ"
+          "resource": "repo://plugins/psd-productivity/skills/enrollment/scripts/district_checks.py#L1-L20",
+          "version": "repo-lines-v1:sha256:ba87b4b131862cd74f3611088841258bea5b4b62650d5896158bff96205ac6dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NjU3Y2Y5NTNkMGE2NzkzYjI0MDlkMTE0ZTc3Yjk0MmIxN2M3OTY4MGIxODMyNDA0ZWE1MTMzZmI3YTkzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NzQ3ZDk5ZmJiNTk5MGE2N2IyNDRmNjc1ODNkMjRmMjU1MGEwODg0Y2JhM2Y0ZWVjYjY2ZGVmNDU0NTQyZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YzAyNThmNDE0ZTZjOGQ3YjhiMTJhNjk1OTJlM2U1ZTE4NWYxZDFkMzYxOTBkZDdjNGE0MzkyYzQ0ZjQ4NzgifQ"
         }
       ]
     },
@@ -345,10 +349,20 @@
           "version": "repo-file-v1:sha256:10ffdc05119c79a7ce59bc53d73a5c887efd161e69ec465827d333f90add197d"
         }
       ]
+    },
+    {
+      "id": "claim_e1504fd98c6b4b16946f4062460cf5f5",
+      "statement": "The psd-ci.yml workflow is triggered only by pull_request, so the enrollment tests run on pull requests and do not re-run after a merge.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:d5d28454de54ec930758a229d0bbe9cf13cab52cdff4672111e511a4243f220f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZlMWIzMmZhMDkwNzlhZTJmMDAwMWZmZjBlY2EyN2I0OTg1OTU3ZDRlYjQ4NTc5MjliM2NmMDU4ZmFhZTU0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhlOTkyMmMyNjFiY2IxNjc0YzI0Y2NmYTg2YThiZTFlZjc3MGRkODlmZWEzNTRlOWM2YjUxNWM1MmYwMTg2MyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:02:02.378Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }

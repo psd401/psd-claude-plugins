@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f107698f491db83e67917038542071ab1df00d8af9b14c8a71e8d1c73822922e",
+  "pageVersion": "sha256:7cd572b6661e90ef38c4cfe1a74a0e5ae7b386bb6749f46d1213ef783d9d67bc",
   "claims": [
     {
       "id": "claim_c171311f95cc46afaed5aae2e829849e",
@@ -38,7 +38,7 @@
     },
     {
       "id": "claim_87653fd4a2d74eceb68c4618a65a4e93",
-      "statement": "secrets.js resolves a secret by checking the environment variable first, then the macOS login Keychain (service equals the variable name, account equals USER, darwin only), then the legacy Geoffrey .env file, and it does not consult 1Password.",
+      "statement": "secrets.js resolves a secret by checking the environment variable first, then the macOS login Keychain (service equals the variable name, account equals USER, darwin only), then the legacy .env file in the iCloud Drive secrets folder, and it does not consult 1Password.",
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/scripts/secrets.js",
@@ -48,7 +48,7 @@
     },
     {
       "id": "claim_836c56545b914a2aa42f3ad1bb592549",
-      "statement": "secrets.py uses the same environment, Keychain, and legacy Geoffrey .env order, and adds a fourth fallback that reads the mapped reference from 1Password through the op CLI when op is installed and authenticated.",
+      "statement": "secrets.py uses the same environment, Keychain, and legacy iCloud Drive .env order, and adds a fourth fallback that reads the mapped reference from 1Password through the op CLI when op is installed and authenticated.",
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/scripts/secrets.py",
@@ -58,7 +58,7 @@
     },
     {
       "id": "claim_de0178753055455daf5d67fca0342ca7",
-      "statement": "The n8n and Documenso MCP proxy shell scripts apply the environment, Keychain, and legacy Geoffrey .env order, but not 1Password, so the Python loader is the only one with a 1Password fallback.",
+      "statement": "The n8n and Documenso MCP proxy shell scripts apply the environment, Keychain, and legacy iCloud Drive .env order, but not 1Password, so the Python loader is the only one with a 1Password fallback.",
       "evidence": [
         {
           "resource": "repo://plugins/documenso/scripts/documenso-mcp-proxy.sh",
@@ -72,7 +72,7 @@
     },
     {
       "id": "claim_1eb6121f22414644be21a98df6da6dea",
-      "statement": "Both secrets loaders read only the Geoffrey iCloud .env path, so the ~/.config/psd-productivity/.env location described in SECRETS-SETUP.md is not read by either loader; the documentation is inconsistent with the code.",
+      "statement": "Both secrets loaders read only the iCloud Drive .env path, so the ~/.config/psd-productivity/.env location described in SECRETS-SETUP.md is not read by either loader; the documentation is inconsistent with the code.",
       "evidence": [
         {
           "resource": "repo://plugins/psd-productivity/SECRETS-SETUP.md",
@@ -286,7 +286,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f"
+          "version": "repo-file-v1:sha256:81fc6c70ee5821c3ad7a17291fea28ecb7954b47846e09b6f37023573440db85"
         },
         {
           "resource": "repo://plugins/psd-productivity/skills/enrollment/tests/test_consec_abs.py",
@@ -407,10 +407,38 @@
           "version": "repo-file-v1:sha256:56f3c55d086ef92fb22cd1f45a202a9045fbba360072622dfac8eeef865dccba"
         }
       ]
+    },
+    {
+      "id": "claim_ea016ed1cdfb4a3aa704d194857cd94f",
+      "statement": "psd-ci.yml triggers only on pull_request and delegates to a SHA-pinned reusable PSD401 workflow that installs uv 0.12.17 and bun 1.4.2, while Go is taken from the runner and fetches the go.mod toolchain.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:81fc6c70ee5821c3ad7a17291fea28ecb7954b47846e09b6f37023573440db85"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ab76dac4cbb47c2a356475bc9c1010b",
+      "statement": "CI-run unit tests reach only psd-atrium's common.js among the shared plugin helpers: secrets.js, secrets.py, api_client.js, and health_check_base.js have no CI test, and test_pipeline.js is an offline cross-skill harness that CI does not run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:81fc6c70ee5821c3ad7a17291fea28ecb7954b47846e09b6f37023573440db85"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/scripts/test_pipeline.js",
+          "version": "repo-file-v1:sha256:5008580ca1f8360ff8f20d41be4028a9fddbcc816914583e1ba41ed18af4ab3f"
+        },
+        {
+          "resource": "repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js",
+          "version": "repo-file-v1:sha256:c6a4dcd49f9941d33308e5e3c6fbb6fcf20d239c564b28c89ea9c75cd16b166e"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:01:59.203Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }
