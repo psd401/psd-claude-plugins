@@ -11,6 +11,6 @@ jobs:
       contents: read
       pull-requests: write # the reusable posts the review; caller must grant
       issues: read
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@599c4f15b9441b76f34bd20a8fbfc427517c3f7c # v1.28.4
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@a594985ffcf81b44a05981798ae692aef4a1de0a # v1.29.2
     secrets:
       BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
