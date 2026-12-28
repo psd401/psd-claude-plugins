@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:750b27fd2831a41760b826805aba08c8e8362386c6f981d03f9ecf94a0f67e18",
+  "pageVersion": "sha256:bdb7e04850ed3037c2ed40627e081abd9ec07fc83941bc6232129a9df759d065",
   "claims": [
     {
       "id": "claim_c2980d7e075843f89a231f7c619685b2",
@@ -332,15 +332,15 @@
     },
     {
       "id": "claim_3a3c59aff98044cb95c61f4315478f71",
-      "statement": "The plugin's tests import the upstream claude-code/testing runtime, there is no package.json under plugins/collab, and CI's test-command explicitly does not run plugins/collab/test, which is owned upstream.",
+      "statement": "psd-ci runs no collab suite: its test-command lists every runnable suite and omits plugins/collab/test, and the workflow comment says that suite needs the claude-code/testing runtime and is owned upstream in psd401/psd-collab-mcp. The collab tests import claude-code/testing, and nothing under plugins/collab defines a package.json, so this repository cannot run them.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:3089b091a5ebc297b478c308a74d0d0a850d7cebf0150ce5327854db51cfa59f"
+          "resource": "repo://.github/workflows/psd-ci.yml#L25-L28",
+          "version": "repo-lines-v1:sha256:76519c780b39a2fbe78cb4959cc089133ef0b4bc2ada1c35171a22b52043f96f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzYzk3MmVhYTFiOWIzMmNjNGI0YzUyMGEwYzY5ODY3NzFlMjAyMWI5Mjk3Zjk1MGQ0ODk2OGM4YWVhM2QyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhMmExZDM0MjUzYWE1ZTk3MGE1YzZiM2ZlYmNkMTkzZWI3ODlkNWQzMWEyMzJiMWEzMDg3Mjg5YTk3ZGM4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E1NTIyMzVlZTVhNGExMGQ4ODRkNDg2NDc0NTc3YTkwOTE5YmVhZDgzYTg2YzI0ZmUxYWM5NTYyNzFjOWI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjczNzk3NmViYjA1Y2YyMTdjZmEwODY4NDQ2M2YxNmYyMzYyZjNiNGZjZmRlMzViZThiZDQ0N2NiNjUwYmExNiJ9"
         },
         {
-          "resource": "repo://plugins/collab/test/hooks.test.ts",
-          "version": "repo-file-v1:sha256:5e278cb6c366ac219cb1bdb3a768265e3ab122dade5cbb03e7a381b73260ba7b"
+          "resource": "repo://plugins/collab/test/hooks.test.ts#L1-L5",
+          "version": "repo-lines-v1:sha256:b5bff1f16ae38c2defdf2c6d77f0c9db2c339b8e53d7eb52ba4f484a64e11ed0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI2OWQzZjcyMzU1YmVlMWE3ZGVhMzk3ZTk0NDFiYTE5YzBlMzRjYTY3Mzc4MWRkYTc4M2FiODZkN2Y0Y2YzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZlMzdiYWY5MWYyYjYxYTdlMzhjNmI4NzBmYzBjNDA3Y2RiNDBkZWY2ODU4NDJiYzFmNjY5YzY2NDMzZjg5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg4YmI0OTE1YjgyOWUxOTVmMjU5NWVlOGVjYjA2NmNiNWY3ZTUxMGJmZDc2ZTQwNTE5MjUwNzZkNTUxMzhmNiJ9"
         }
       ]
     },
@@ -361,6 +361,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:01:59.203Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }

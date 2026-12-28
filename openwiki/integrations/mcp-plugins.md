@@ -23,7 +23,7 @@ openwiki:
     - "claude plugin validate ."
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -57,7 +57,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_client.js
   - id: openwiki-source-887dd3ed4cd0504099a1e3e3
     resource: repo://plugins/psd-productivity/skills/n8n-manager/scripts/n8n_mcp_client.js
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # MCP server plugins
@@ -92,8 +92,7 @@ flowchart TD
   check -- yes --> exec[exec bunx runs mcp-remote or the Documenso SDK MCP server]
 ```
 
-<!-- openwiki: broken internal link [../architecture/productivity-plugin.md#secrets-resolution] heading anchor "secrets-resolution" does not exist in "../architecture/productivity-plugin.md". Fix the href or restore the target, then delete this comment. -->
-The chain matches `secrets.js` and `secrets.py` in psd-productivity: environment, then the Keychain (service = variable name, account = `$USER`), then the legacy `.env` file, which is being retired ([secrets resolution](../architecture/productivity-plugin.md#secrets-resolution); setup in `plugins/psd-productivity/SECRETS-SETUP.md`). The proxies only fall back to the next source for variables that are still empty, so a value set in the environment always wins.
+The chain matches `secrets.js` and `secrets.py` in psd-productivity: environment, then the Keychain (service = variable name, account = `$USER`), then the legacy `.env` file, which is being retired ([secrets resolution](../concepts/secrets-resolution.md); the psd-productivity implementation is described in its [Secrets section](../architecture/productivity-plugin.md#secrets); setup in `plugins/psd-productivity/SECRETS-SETUP.md`). The proxies only fall back to the next source for variables that are still empty, so a value set in the environment always wins.
 
 ### n8n-instance
 

@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:36619827cbeca9538fe5dbe42904ee93839b992acaf58c44d239c9c07f590bad",
+  "pageVersion": "sha256:c20f5af2fe3721f1cbe7730179a3425664ed0205abbe855af480bbe5a4098c19",
   "claims": [
     {
       "id": "claim_0caa699215194145b967889581291b39",
-      "statement": "Both vendored CLIs are Go modules named parentsquare-pp-cli and classintercom-pp-cli that declare go 1.27 and toolchain go1.27.4 in go.mod. psd-ci.yml does not install a Go version; it only runs go version on the runner, so the toolchain under test is the one named in go.mod, which the Go command fetches on its own.",
+      "statement": "Both vendored CLIs are Go modules named parentsquare-pp-cli and classintercom-pp-cli that declare go 1.27 and toolchain go1.27.4 in go.mod. psd-ci.yml does not install a Go toolchain: its install-command only runs go version on the runner. The gofmt -l, go vet and go test commands that CI runs in each CLI directory therefore use the toolchain named in go.mod, which the Go command fetches on its own.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L10-L19",
-          "version": "repo-lines-v1:sha256:de32d9c18cf49ce30cf11fe9c97c4e3ec0ffe8f91afb28c44668b783e084da68:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMGIxOWUzOTFiYjc1ZTFlYTYzZDNmNTA1ZGJiNWY0N2RhNTRmOGY2Y2E5ZTAzZmRmNWFjMjcwMjA5MmM0MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMWNkYmFkYmU4YTI4YTFkZTczY2Y5NjhmODg0ZWZlMjQyMzYwOGRiNmIyOGE3NjVkZWNkMDBjZjNlMDc4M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkOWEzMTNmODYzM2JmNGE5ODBkY2I4YzExYmEwMGM0NDljMTJhMjIxN2I1ZmNlMjk0N2JhMDg3M2VkMWMyNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMjgwNTc5NTE0YjY3OWQ2ZjQ3NWRiODcwN2ZmZjU0MDcyOTU1YjJiMTZjYjA4OTY1MDgzNDhkOTEzYTE3ZTUifQ"
+          "resource": "repo://.github/workflows/psd-ci.yml#L15-L19",
+          "version": "repo-lines-v1:sha256:5278e452cd84082e9abd2c2f3439154ccb7a63db02f051f26ec9f4d21f606225:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI5MmQ5ZDgwYmE3OGY2YzRjOTkwNjk2Mjk5ZDM2OTA1Nzk2OTRjZjQzNzk1ZGQ3NDNlMjBhYzgzNWMyODJiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxY2RiYWRiZThhMjhhMWRlNzNjZjk2OGY4ODRlZmUyNDIzNjA4ZGI2YjI4YTc2NWRlY2QwMGNmM2UwNzgzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjBmNWEwMmRiYmVkMWYzYmIxZDFiZjM4ZGQwZjk4N2E0NzhjMmVhZmMxYjBlNjA4YTk3Y2QxNTA1MTBhMzJiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQyODA1Nzk1MTRiNjc5ZDZmNDc1ZGI4NzA3ZmZmNTQwNzI5NTViMmIxNmNiMDg5NjUwODM0OGQ5MTNhMTdlNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L20-L30",
+          "version": "repo-lines-v1:sha256:f9331732fff320da5e41650d19db1842e3e42c1538b401239e98dc3581d171dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDdkZWVmOTc5NWIzYThkYWU2NmM1MzJkYzFiNGM5YWU2ZTlmZTU3MWJkM2I3OTIwOTYyZWUyOWRmNzI5ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMTUzMmE1NWI2NzY3ZTQzOGRjYzk2OWU4YjE4YTNhM2Y4ZjlmZDUzYjhiYTE5M2Y2Yzc5ZmY2NTM3MDliZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1OGNkODhjOTE4ZGZhMjZlYzRiYTQyYTM0YWU4N2UyMTBhZmE2NjVjNzhlYmY5ZTlmNTcxYjkwZjQ5M2U5ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4ZDQ5M2M5MTU4NDEyZTgxOTY2NzA0OGRlY2Y3MTQyODc1NTE4MDgyMTk4YzJlZmJhMjc4NGU5MWVjOGE5NTUifQ"
         },
         {
           "resource": "repo://plugins/psd-productivity/skills/class-intercom/cli/go.mod#L1-L5",
@@ -277,6 +281,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:01:59.203Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:967a1542410b055a8ca0ad79a405fcea322079b35e5548a00714d634cba02931",
+  "pageVersion": "sha256:052a4f03ac14b957f16269f7f3633e535c0e8dd912260afd6407c50bfdf5f5ea",
   "claims": [
     {
       "id": "claim_f9a5e491e7bd4845a50468f00e7caa6d",
@@ -233,10 +233,38 @@
           "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
         }
       ]
+    },
+    {
+      "id": "claim_63f10a0ea0c9439a8894d4c2c3a45c0b",
+      "statement": "In /lfg Phase 9, the gate is refreshed before the learnings are committed, and the learnings commit moves HEAD after the cache was written; the Stop hook then blocks with 'HEAD moved' until the gate is re-run at the new HEAD, and the skill text does not include that re-run.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh",
+          "version": "repo-file-v1:sha256:11c3965b54b3b154556a274f21420afdb4c0cdcd57bfd2c2e5cf3afdc9719623"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L218-L234",
+          "version": "repo-lines-v1:sha256:11ab3be07e310249d060fcb3bd8a96a7da880d2a40cd57ff474657ad1163a7a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMjkzYjU4NzdhNDNlZDk1NzhjYmY0ZWIwMjhkOTM2ZDFmOTViMjdiMzllMjZmOTA0ZTZiZWFhMWM0OTU2OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMzM4ZjVjNTU1M2FmZmJmOTJlNzRmODk4Y2YzNjE1ODIyZmJlOWI3MDQ2MDM1OTNkZDEyNWY1ZjIxNjY3MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNTBhZTY1MmYyMWVmMTZmMTNhM2EyODIyZmFjMTA3NWJmNzg4MDNkODU0OGNkYmIyOTJmOWU1YzkwODgyNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MTJlYTA5OTUxMmE0MDlmM2NmYjI0NjI1NzhlNzhjZTE3YzdiMzQ1ZjhiZTYyNWU1NzY0YzY4ZTI4ZmFkOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b65869c293041d593fa2d3dcfbf9b6f",
+      "statement": "The DoD pattern document says verify-gate.sh exits non-zero on the first hard failure, but verify-gate.sh runs every configured step and lists all failing steps before choosing its exit code, so that sentence is stale.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/docs/patterns/definition-of-done.md#L61-L61",
+          "version": "repo-lines-v1:sha256:df39b6a6c444f8270c1894d57959333b4c31294f2b9d21f1dd1f1e911ce399d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYzOWI2YTZjNDQ0ZjgyNzBjMTg5NGQ1Nzk1OTMzM2I0YzMxMjk0ZjJiOWQyMWYxZGQxZjFlOTExY2UzOTlkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYzOWI2YTZjNDQ0ZjgyNzBjMTg5NGQ1Nzk1OTMzM2I0YzMxMjk0ZjJiOWQyMWYxZGQxZjFlOTExY2UzOTlkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRlYjNhMjA3NmIwOGY3MzQ5N2ZhN2NhY2I4MWUxMzVlOTM1ZjZjZGFmOWJiNDgzOTMwYTZlMWIxMDAzYTUyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JhMjQ2NWYyY2I4MGIyYjI4MmM3OTQ5MzNmNDRjNTFlNGZkOWFlMzNlYmEzNmRiYzNiODE5OGU0MTY0MDEzNyJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate.sh",
+          "version": "repo-file-v1:sha256:56b7e3f87ed98a40dfb4d796e75708432524d65e151afe8170e2ba7d568dfbbb"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:01:59.203Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }

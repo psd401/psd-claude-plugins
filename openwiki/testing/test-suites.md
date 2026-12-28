@@ -5,10 +5,16 @@ description: Map of every runnable test suite in psd-claude-plugins (Go CLI test
 tags: [testing, ci, validation, go, bun, pytest, enrollment, marketplace, pin-check, worktree]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
+  - id: openwiki-source-be5cf73d76241cd97cfddc1d
+    resource: repo://.github/workflows/claude-code-review.yml
+  - id: openwiki-source-0767dcdcf3570ba72e794f9b
+    resource: repo://.github/workflows/dependabot-auto-merge.yml
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-01a5c5081c3faa596f9b20f2
     resource: repo://ci/check-marketplace-pins.js
   - id: openwiki-source-c5b515cac23d02401e06d09c
@@ -47,12 +53,12 @@ sources:
     resource: repo://plugins/psd-productivity/skills/psd-atrium/scripts/common.test.js
   - id: openwiki-source-34a3ef6178a2bf02245956ed
     resource: repo://plugins/psd-productivity/skills/psd-brand-guidelines/test_brand.py
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # Testing and validation map
 
-This repository has no root build and no root test runner. Its only automated gate is [`psd-ci.yml`](../../.github/workflows/psd-ci.yml). That workflow calls the PSD401 org reusable CI with repository-specific `install-command`, `lint-command` and `test-command` blocks. It runs on `pull_request` only, so a check does not re-run after the merge. A suite that is not in `test-command` never gates a pull request. Read [CI and automation](../operations/ci-and-automation.md) for the other workflows and the release ritual.
+This repository has no root build and no root test runner. [`psd-ci.yml`](../../.github/workflows/psd-ci.yml) is the only workflow that runs test suites on pull requests. It calls the PSD401 org reusable CI with repository-specific `install-command`, `lint-command` and `test-command` blocks. It runs on `pull_request` only, so a check does not re-run after the merge. A suite that is not in `test-command` never gates a pull request. Other workflows that also trigger on `pull_request` (`security-scan.yml`, `claude-code-review.yml`, `dependabot-auto-merge.yml`) run a security scan, a review and an auto-merge step, and none of them runs a repository test suite. Read [CI and automation](../operations/ci-and-automation.md) for the other workflows and the release ritual.
 
 ## What CI runs
 
@@ -118,8 +124,7 @@ Step 4 runs [`worktree-create.test.js`](../../plugins/psd-coding-system/scripts/
 - A plain folder, or an unrelated clone, at the target path is refused with a non-zero exit and empty stdout.
 - Unsafe names (empty, `.`, `..`, names with `..` segments, absolute paths) are rejected with empty stdout, and so is a call made outside any git repository.
 
-<!-- openwiki: broken internal link [../workflows/worktree-creation.md] file "../workflows/worktree-creation.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-The script exits 1 when `jq` is missing, and the install step does not install `jq`, so this suite depends on the runner image providing it. For what the hook does at runtime, see [Worktree creation](../workflows/worktree-creation.md).
+The script exits 1 when `jq` is missing, and the install step does not install `jq`, so this suite depends on the runner image providing it. For what the hook does at runtime, see the worktree creation workflow page. That page is not yet in the wiki: `/openwiki/workflows/worktree-creation.md` does not exist, so this reference is not a link. The only worktree entry, under `/openwiki/architecture/`, is an intentional placeholder with no content.
 
 ### Pin-check tests (bun test ci/)
 

@@ -24,7 +24,7 @@ openwiki:
     - "claude plugin validate ."
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:02:02.378Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -46,6 +46,8 @@ sources:
     resource: repo://plugins/psd-coding-system/hooks/hooks.json
   - id: openwiki-source-0d251fcfbb9503172cb352d4
     resource: repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh
+  - id: openwiki-source-9aab8f54ad8e572967d63d2d
+    resource: repo://plugins/psd-coding-system/scripts/worktree-create.sh
   - id: openwiki-source-d20e63bb94ed8f60c411b379
     resource: repo://plugins/psd-coding-system/skills/evolve/SKILL.md
   - id: openwiki-source-014622c34570ff629fb86346
@@ -58,7 +60,7 @@ sources:
     resource: repo://routines/lfg/routine-prompt.md
   - id: openwiki-source-47a594f1b096770dd2be049e
     resource: repo://routines/pr-fix/routine-prompt.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # `/plan` → `/lfg` → `/evolve`
@@ -66,15 +68,40 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:02:02.378Z" }
 Three skills of the [coding-system](../architecture/coding-system.md) form a loop: **plan** the work and define "done", **build** it autonomously to a clean PR, then **compound** what was learned back into durable docs. Each skill runs as a forked `general-purpose` agent and delegates the specialist work to named sub-agents through Task dispatch.
 
 ```mermaid
-flowchart LR
-  P["/plan: clarify, research, design, DoD"] -->|"issue with dod block + lfg-ready"| L["/lfg: implement, verify, PR, watch"]
-  T["triage routine"] -->|"same issue contract"| L
-  L -->|"learning-writer, always"| D[("docs/learnings")]
-  D -->|"8 or more unanalyzed"| E["/evolve: meta-reviewer, compound, prune"]
-  E -->|"folds into"| C["CLAUDE.md, docs/patterns, agents"]
+sequenceDiagram
+  participant User
+  participant Plan as /plan
+  participant Triage as Triage routine
+  participant Tracker as GitHub issue
+  participant Lfg as /lfg
+  participant Agents as Sub-agents
+  participant Docs as docs/learnings
+  participant Evolve as /evolve
+  User->>Plan: idea or issue number
+  Plan->>Agents: Phase 3 research in parallel
+  Agents-->>Plan: research briefs
+  Plan->>Tracker: file issue with dod block and lfg-ready
+  Triage->>Tracker: file issue with the same contract
+  Tracker->>Lfg: /lfg issue number
+  Lfg->>Lfg: Phase 1-2 load DoD, enter isolated worktree
+  Lfg->>Agents: Phase 3 work-researcher
+  Lfg->>Lfg: Phase 4 implement, atomic commits
+  Lfg->>Agents: Phase 5 runtime-verifier MODE=gate
+  Agents-->>Lfg: PASS or FAIL
+  Lfg->>Agents: Phase 6 review_agents in parallel
+  Lfg->>Tracker: Phase 7 open PR with evidence
+  loop Phase 8 up to 10 watch rounds
+    Lfg->>Tracker: wait for CI and reviewers, fix, re-run gate
+  end
+  Lfg->>Agents: Phase 9 learning-writer, always
+  Agents->>Docs: write learning file
+  Lfg->>Lfg: touch .psd/finalizing arms Stop hook
+  Docs->>Evolve: 8 or more unanalyzed learnings
+  Evolve->>Agents: Phase 3A meta-reviewer
+  Evolve->>Docs: compound into CLAUDE.md, patterns, agents, then git rm
 ```
 
-*The issue contract is the interface between planning surfaces and the build loop; learnings are the interface between the build loop and `/evolve`.*
+*The issue contract is the interface between planning surfaces and the build loop; learnings are the interface between the build loop and `/evolve`. Phase numbers refer to `/plan`, `/lfg` and `/evolve` skill sections.*
 
 ## Sub-agent dispatch map
 
@@ -147,14 +174,15 @@ sequenceDiagram
 Phase summary:
 
 1. **Load the DoD.** Issue number goes through `gh issue view`; otherwise the argument is treated as quick-fix text. The DoD is restated before coding.
-2. **Branch in an isolated worktree.** By default the run gets its own worktree `.claude/worktrees/<branch>`, based on `dev` when `origin/dev` exists and on the default branch otherwise. Branch names are `feature/<N>-<slug>` for issues and `fix/<slug>` for quick fixes. The session then enters the worktree with `EnterWorktree`. Setting `auto_worktree` to `false` in `.psd/verify.json` branches in place, and an already-linked worktree is used as-is. A fresh worktree has no installed dependencies, so the skill installs them before Phase 5. The `WorktreeCreate` hook in `plugins/psd-coding-system/hooks/hooks.json` symlinks `.env` into the new worktree.
+<!-- openwiki: broken internal link [./worktree-creation.md] file "./worktree-creation.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+2. **Branch in an isolated worktree.** By default the run gets its own worktree `.claude/worktrees/<branch>`, based on `dev` when `origin/dev` exists and on the default branch otherwise. Branch names are `feature/<N>-<slug>` for issues and `fix/<slug>` for quick fixes. The session then enters the worktree with `EnterWorktree`. Setting `auto_worktree` to `false` in `.psd/verify.json` branches in place, and an already-linked worktree is used as-is. A fresh worktree has no installed dependencies, so the skill installs them before Phase 5. The `WorktreeCreate` entry in `plugins/psd-coding-system/hooks/hooks.json` (lines 54-65) runs `worktree-create.sh`, which symlinks `.env` into the new worktree. That hook replaces Claude Code's own worktree creation and creates `.claude/worktrees/<name>` on a `worktree-<name>` branch from HEAD, whereas the Phase 2 shell block branches from `origin/<base>`. The worktree mechanics and the parallel-session steps are described in [worktree creation](./worktree-creation.md).
 3. **Research.** Dispatch `work-researcher`. If it fails, the run continues with what it has.
 4. **Implement.** TDD where practical, one atomic commit per buildable and lintable unit. A bug follows the absorbed debug path: reproduce, find the root cause, fix the cause, add a regression test.
 5. **Verify loop.** Dispatch `runtime-verifier` with `MODE=gate` and loop fix, commit and re-dispatch until PASS. The verifier writes `.psd/last-gate-result`, which the run confirms is GREEN at the current HEAD. The gate contents and the cached-result contract are documented in the [DoD gate page](./definition-of-done-gate.md).
 6. **Self-review.** Dispatch, once and in parallel, the reviewers configured in `.psd/verify.json` `review_agents`. Fix every P1, P2 and P3 finding, then re-run Phase 5. Details in [Self-review wiring](#self-review-wiring).
 7. **Open the PR with visual evidence.** Screenshots are committed to `screenshot_dir` (default `.verification`) and referenced by commit-SHA-pinned `https://github.com/<repo>/blob/<sha>/<path>?raw=true` URLs. When there is no UI surface the Evidence section says `N/A — no UI surface`. Local paths and `raw.githubusercontent.com` are not used.
 8. **Watch until clean (cap 10 rounds).** Each round waits for CI with `gh pr checks --watch`, polls with the Monitor tool until every login in `.psd/verify.json` `reviewers` has posted a review, categorizes comments (actionable, discussion, already addressed, stylistic), fixes what is actionable, re-runs Phase 5 and posts a round-marker comment. The exit condition is `reviewDecision == APPROVED` (or no `CHANGES_REQUESTED` from a required reviewer), no failing required check, and every actionable comment addressed. The round machinery is shared with `routines/pr-fix/routine-prompt.md`, so interactive and [routine](../operations/cloud-routines.md#pr-fix) runs can interleave. After 10 rounds the run escalates with AskUserQuestion rather than stopping silently.
-9. **Finalize.** Refresh the gate at the current HEAD, dispatch `learning-writer`, commit learnings when `commit_learnings` allows it, and touch `.psd/finalizing` to arm the Stop hook.
+9. **Finalize.** Refresh the gate at the current HEAD, dispatch `learning-writer`, commit learnings when `commit_learnings` allows it, and touch `.psd/finalizing` to arm the Stop hook. Because a learnings commit moves HEAD after the refresh, re-run the gate after it (see [Stop hook and finalize gate](#stop-hook-and-finalize-gate)).
 
 "No deferral" is a hard rule. Failing tests, lint warnings and reviewer findings are fixed in the same session, not turned into TODOs or follow-up issues, and never suppressed with `eslint-disable`, `# noqa` or `@ts-ignore`. The only exception is a fix blocked by an external constraint, which is raised with AskUserQuestion.
 
@@ -171,6 +199,8 @@ Phase summary:
 ### Stop hook and finalize gate
 
 The Stop hook is the enforcement backstop for Phase 9. It acts only when the `.psd/finalizing` sentinel exists and `.psd/verify.json` is present. It then requires the cached gate result to be GREEN, to match the current HEAD, and to sit on a clean tree. A sentinel older than 30 minutes is cleared rather than blocking forever (`plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh`). Because the sentinel is only touched at finalize, the hook does not interfere with mid-implementation turns or the watch-loop polls. The full gate behaviour is on the [DoD gate page](./definition-of-done-gate.md).
+
+The order of Phase 9 matters for the hook. The gate is refreshed first, then `learning-writer` runs, then the learnings are committed, and only then is the sentinel touched. A commit moves HEAD past the cached gate result, and a newly written learning file that is not committed (for example when `commit_learnings` is false) leaves the tree dirty. In both cases the hook blocks with "HEAD moved" or "Uncommitted changes present". The skill text does not re-run the gate after its own learnings commit, so the gate must be run again after any commit made in Phase 9 before the turn can end.
 
 ## Learnings and /evolve
 
@@ -215,7 +245,8 @@ Phase 3C never creates PRs on its own: it lists the uncontributed universal lear
 
 ## Related skills
 
-`/worktree` (`docs/patterns/worktrees-explained.md`; `clean` prunes merged branches and worktrees), `/setup` (writes `.psd/verify.json`), and `/bump-version` ([release](../architecture/marketplace-structure.md#version-tracks-never-mix)).
+<!-- openwiki: broken internal link [./worktree-creation.md] file "./worktree-creation.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+`/worktree` (`docs/patterns/worktrees-explained.md`; [worktree creation](./worktree-creation.md) for the create and parallel-session steps; `clean` prunes merged branches and worktrees), `/setup` (writes `.psd/verify.json`), and `/bump-version` ([release](../architecture/marketplace-structure.md#version-tracks-never-mix)).
 
 ## Change navigation
 

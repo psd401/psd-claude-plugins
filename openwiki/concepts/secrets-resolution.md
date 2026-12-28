@@ -1,11 +1,11 @@
 ---
 type: concept
 title: Secrets resolution
-description: The cross-cutting secret lookup chain (environment variable, macOS login Keychain, legacy Geoffrey .env, and for Python only 1Password) used by productivity scripts and MCP proxies, with the divergences between secrets.js and secrets.py and the rules for adding or rotating secrets without committing them.
+description: The cross-cutting secret lookup chain (environment variable, macOS login Keychain, legacy iCloud .env, and for Python only 1Password) used by productivity scripts and MCP proxies, with the divergences between secrets.js and secrets.py and the rules for adding or rotating secrets without committing them.
 tags: [secrets, keychain, environment-variables, configuration, security, productivity-plugin, mcp, credentials]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -29,7 +29,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/enrollment/references/machine-setup.md
   - id: openwiki-source-a6df4a17c40202ceaebf920c
     resource: repo://plugins/psd-productivity/skills/pdf-to-markdown/scripts/convert_to_markdown.py
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # Secrets resolution
@@ -60,7 +60,7 @@ flowchart TD
   B -- yes --> Z["return value"]
   B -- no --> C{"darwin and login Keychain has generic password service=NAME, account=user?"}
   C -- yes --> Z
-  C -- no --> D{"legacy Geoffrey .env has NAME=value?"}
+  C -- no --> D{"legacy iCloud .env has NAME=value?"}
   D -- yes --> Z
   D -- no --> E{"Python only: op available and VAULT_MAP has NAME?"}
   E -- yes --> Z
@@ -134,7 +134,7 @@ Secret values must never reach a terminal or an agent transcript through the hel
 
 3. **Mind long values.** The interactive prompt silently truncates values longer than 128 characters. The enrollment machine setup records a case where a 267-character API key was stored as 128 characters. For long values, read the value with `read -s` and pipe it to `security add-generic-password -w "$KEY"`, then verify the length with `tr -d '\n' | wc -c`.
 
-4. **Do not add it to the legacy `.env`.** The Geoffrey `.env` file is being retired. Its migrated entries keep a comment where the value used to be. New secrets belong in the Keychain.
+4. **Do not add it to the legacy `.env`.** The legacy iCloud `.env` file is being retired. Its migrated entries keep a comment where the value used to be. New secrets belong in the Keychain.
 
 5. **Register the name.** A new variable that skills should discover needs an entry in `KNOWN_SECRETS` in `secrets.py` and in the CLI list in `secrets.js`. A Python-side 1Password fallback also needs a `VAULT_MAP` entry. If a service getter should expose it, add it to `SECRETS` in `secrets.js` and to `SecretsAccessor` if Python needs it.
 

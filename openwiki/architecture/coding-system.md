@@ -22,7 +22,7 @@ openwiki:
     - "shellcheck --severity=error plugins/psd-coding-system/scripts/*.sh"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
@@ -86,7 +86,7 @@ sources:
     resource: repo://plugins/psd-coding-system/skills/plan/SKILL.md
   - id: openwiki-source-d57515d1c7ba094a67b155f0
     resource: repo://plugins/psd-coding-system/skills/setup/SKILL.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # psd-coding-system plugin architecture
@@ -198,7 +198,8 @@ flowchart TD
 
 **Worktree hooks.** `WorktreeCreate` is the plugin's replacement for Claude Code's built-in worktree creation, so its output contract is strict. Claude Code passes a JSON payload on stdin with `name` and `cwd`. `worktree-create.sh` resolves the main checkout (even when called from inside a linked worktree), then creates `<main checkout>/.claude/worktrees/<name>` on branch `worktree-<name>` from HEAD. If the branch already exists it is reused. An existing folder is reused only when it is already a worktree of this same repository; any other folder is refused. Names that are absolute or contain `.` or `..` segments are rejected. The hook symlinks the main checkout's `.env` into the worktree when both exist, and warns if the link fails. It requires `jq`.
 
-The output contract is the important invariant. On success, stdout must be exactly the absolute worktree path followed by a newline, and every diagnostic goes to stderr. Empty stdout fails with "hook succeeded but returned no worktree path", and any other stdout is read as the path, so stray output breaks the session. On failure the script exits non-zero with empty stdout. The contract is pinned by `scripts/worktree-create.test.js`, which covers the path-only stdout, reuse, nested calls from a linked worktree, a non-`.git` git dir, refusal of plain folders and unrelated clones, and unsafe names. The worktree-creation behaviour is not yet documented on a dedicated workflow page in this wiki.
+<!-- openwiki: broken internal link [../workflows/worktree-creation.md] file "../workflows/worktree-creation.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+The output contract is the important invariant. On success, stdout must be exactly the absolute worktree path followed by a newline, and every diagnostic goes to stderr. Empty stdout fails with "hook succeeded but returned no worktree path", and any other stdout is read as the path, so stray output breaks the session. On failure the script exits non-zero with empty stdout. The contract is pinned by `scripts/worktree-create.test.js`, which covers the path-only stdout, reuse, nested calls from a linked worktree, a non-`.git` git dir, refusal of plain folders and unrelated clones, and unsafe names. The end-to-end worktree behaviour is documented in [worktree creation](../workflows/worktree-creation.md).
 
 `WorktreeRemove` only echoes `=== Worktree removed: ... ===`; it does not delete the worktree. `/lfg` Phase 2 relies on the create hook for `.env`. `docs/patterns/worktrees-explained.md` describes worktrees under `.worktrees/`, but the hook places them under `.claude/worktrees/`; trust the script and the `/worktree clean` coverage of both paths.
 

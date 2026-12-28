@@ -30,7 +30,7 @@ openwiki:
     - "cd plugins/psd-productivity/skills/class-intercom/cli && test -z \"$(gofmt -l .)\" && go vet ./... && go test ./..."
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-2da8525bad71927a9355d316
     resource: repo://.github/workflows/classintercom-cli-release.yml
@@ -68,7 +68,7 @@ sources:
     resource: repo://plugins/psd-productivity/skills/parentsquare/cli/internal/cli/root_test.go
   - id: openwiki-source-1fa962c93cf8f193c7957848
     resource: repo://plugins/psd-productivity/skills/parentsquare/scripts/ensure-binary.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:01:59.203Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:01:37.831Z" }
 ---
 
 # Vendored Go CLIs: `parentsquare` and `class-intercom`
@@ -138,7 +138,7 @@ Each skill has its own copy of the script under `plugins/psd-productivity/skills
 The job runs on `ubuntu-latest` with `contents: write` permission, and it:
 
 1. checks out the repository with `persist-credentials: false`,
-2. sets up Go `1.27.x` (`go-version` at line 37 of each workflow, unlike CI, which relies on the `go.mod` toolchain) with dependency caching disabled, to avoid cache poisoning of published binaries,
+2. sets up Go `1.27.x` (`go-version` at line 34 of each workflow, unlike CI, which relies on the `go.mod` toolchain) with dependency caching disabled, to avoid cache poisoning of published binaries,
 3. cross-builds with `CGO_ENABLED=0 go build -ldflags "-s -w"` for `darwin/arm64`, `linux/amd64`, and `windows/amd64` (`.exe`), then gzips each binary, and
 4. runs `gh release create "$TAG" dist/*.gz` with `GH_TOKEN` from the workflow token.
 
@@ -195,7 +195,7 @@ go vet ./...
 go test ./...
 ```
 
-`psd-ci.yml` runs only on `pull_request` (lines 3-4) and delegates to a SHA-pinned reusable workflow (line 10). It does not install Go: its `install-command` only runs `go version` on the runner (lines 15-19). The toolchain under test is the one named in each module's `go.mod` (`toolchain go1.27.4`, line 5), which the Go command fetches on its own. The `lint-command` input (lines 20-24) runs `gofmt -l .` in each CLI directory and fails when it prints any file, then runs `go vet ./...` in the same directory, then runs `shellcheck --severity=error` over all tracked `*.sh` files. The `test-command` input (lines 28-30) runs `go test ./...` in each CLI directory, alongside the other suites in the repository.
+`psd-ci.yml` runs only on `pull_request` (lines 3-4) and delegates to a SHA-pinned reusable workflow (line 10). It does not install a Go toolchain: its `install-command` only runs `go version` on the runner (lines 15-19). The toolchain under test is the one named in each module's `go.mod` (`toolchain go1.27.4`, line 5), which the Go command fetches on its own. The `lint-command` input (lines 20-24) loops over both CLI directories, runs `gofmt -l .` in each and fails when it prints any file, then runs `go vet ./...` in the same directory, and finally runs `shellcheck --severity=error` over all tracked `*.sh` files. The `test-command` input (starting at line 28) runs `go test ./...` in each CLI directory (lines 29-30), alongside the other suites in the repository.
 
 The `Makefile` in each `cli/` directory also defines `build`, `test`, and `lint` targets, where `lint` runs `golangci-lint run`. CI does not run `golangci-lint`.
 

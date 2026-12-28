@@ -26,7 +26,7 @@ openwiki:
     - "shellcheck --severity=error routines/shared/bootstrap.sh routines/shared/env-setup.sh"
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-a985b362430f5771a3890e8b
     resource: repo://routines/lfg/README.md

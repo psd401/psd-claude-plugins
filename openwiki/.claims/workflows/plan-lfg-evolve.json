@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:30f2caab278a20ff6e1cab58b85b7df8b77582d68d92d4bdd1f30f75d1169f83",
+  "pageVersion": "sha256:aa5336fe0f579e5f11ecc29afb992d87dbff28e1cbc715841e673382c106e620",
   "claims": [
     {
       "id": "claim_3b6679abcbda40cfbdd6c4a358cd4aaa",
@@ -59,12 +59,16 @@
       "statement": "The WorktreeCreate hook symlinks the repository .env into a newly created worktree, but a fresh worktree has no installed dependencies, so /lfg must install them before the verify gate runs.",
       "evidence": [
         {
-          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L40-L77",
-          "version": "repo-lines-v1:sha256:4285de68a64c2be44d63f4d90cb20a8fb12ad196fbf4f30318f73d12cae2d2b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNDEyMjkxMGNiYmY2MTkzZWYxODQ3ZTIzMzBhODNlMjg1MDQxMTU5ZTU1N2FmNWVmOWQ4NTE4ZmE0ZTMzNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://plugins/psd-coding-system/hooks/hooks.json#L54-L65",
+          "version": "repo-lines-v1:sha256:d09858e7e34fd8a197f93f1804b675a64d1435492debe0cc338d6f9d2c7ed873:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmOWFmMmVmZWU4ZGVkNmY3YTliOGU3ZTdiMTFkMWVmMDZhMDgwMDYwODUyYWU1YjhlYmMxYzk5YTllYTcyYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2M2Q1MzVjZTM4MDYzZDZiNGM1MWQ4YzM4NmE3ZjliM2U1ODBhMTRhMTBjMDdiMTk4ZGZhZjE5YzkzYTNiZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0N2ZlZTRhY2NhMzA5MDIxNzMwMTE1YzhhZmQwZDk4ZDBjNDEyOWQwNjc5Mzk4Zjk3ODVmYTNkN2MyZmM4NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYTAwNjU0NzczMmVmMGJmNWRmODYxNDNmOTBhOTJmYTAzYWUyZWIxNTQ2YjMzNDA2NmUzZjk4ZDlkOGQzNTAifQ"
         },
         {
-          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L82-L90",
-          "version": "repo-lines-v1:sha256:7208d63d7cba8a952d37682905a5f8396ef56cb500d6a80f1cdd60191a87fae7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE1ZTRlN2YwYWRjN2QwMjAxY2FlOWVkMjdiZWIyYTBhNWRjOTQyZDM3MzRlM2M2YmQ4NmM5MmY5Y2ZlMWUwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMwYzUzNTllNTBhMjgwYWU0MmRmYjdkMDJmZGJiMjk5YWI0NGNkYmYwOGVmYTNhMzcxMDMxODQ2YjViZGFkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjgwMzQzODFhM2E1N2RiN2ZkZjA1YWVmMWVjNTU3YTE5NzI3YTYyMjY2MDFjZGZkZDYzNDgzOTQzMDRiYWM1NSJ9"
+          "resource": "repo://plugins/psd-coding-system/scripts/worktree-create.sh#L95-L101",
+          "version": "repo-lines-v1:sha256:bf5c79bd07ba7575a2f94efd0874f4cf35b23a3c45fe0e6fb40db1d4d08dc88a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmYzkwZmY4YTQ0MTRjNTQ0MWQwZjY3N2M1Y2JmZGEzOGI0NzRlNTFiZmQ1NTlhNTU1OWRlMGY4NzcwNTUyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg5NzBkOGM0NjY0NmFlOGJiN2ZhZmVlMzhjY2FiNzc5MTVlYTNiMWNkOTJjMDFkMzc2NTA5YTkxNmYyYTRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjcyMTAxYjk3ZTdmYTViNDM4NjNiOWU5NzI5Njg4NzI1YzBiZDJlMGM3OTE3N2JhOGZjYzQ0NTMxNjY0ZTEzOSJ9"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L88-L91",
+          "version": "repo-lines-v1:sha256:fcca1be7e6f975b507a0d650110741aadbc83b04922dfa698fd1208747fbdfbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNiYWM1MWYzMDQ0ODk2YzlhZmY1MzhmZjYzMjhhYTg3OWIzNTk3ZDU2ODA4NTgzMGEzNmYzNTI2ODllMDVjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM3NDIwMzU0ZGQ2MWU4MDY4ZjVmMjdkNDBhNWFiODcwMDZjODIwNGRiNjhiYmM4OTJkNmYxOTIzYTU0M2E0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk3NzllNTljYTU4NjRhNzI4MzJiYTU0MjI1MWFlMjlhZmJmYTRmYzZlN2I2ZTUyNjAyY2VkMmIzYjYzOTNhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE5Zjk3NGRhNmY2NWU2ZThjODYxNDQzYjk3OWFlMDNhN2UxNTVhZWI3MTM2NjI4ZjcwYWFhYzk4ODc4Mjk0NCJ9"
         }
       ]
     },
@@ -309,10 +313,42 @@
           "version": "repo-lines-v1:sha256:eb0cb6b1695dbeca6aa82e7476506d3e86a9d23472b6faff26152dcd18ece97b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlOWZiNmQxZjA4ZjMxMjZkYmI2NzcyNDNhMDRiY2ExNDIwMDc4MDdlNzE3ZDExNjI1M2NkOTIxMzViZjljODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMzFiMmQyZjAzYzA0YmNhYzIxNGU0ODEzYzJjYzQ3MjM5MGYwY2RhMmUwM2NmOTllYTE3ZTE4ZjcxMTMxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYTMxNmM0NzIwYTAwMDNiMWM2ZWVjNzU3MjJjOGMyMjM5Mjk3YzdiYWUyZTI1OTAxYmRmMWEyNGRlODc0OWQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0234060c79644738a472ac2454dbc352",
+      "statement": "The WorktreeCreate hook script replaces Claude Code's own worktree creation: it creates .claude/worktrees/<name> on a worktree-<name> branch from HEAD (reusing an existing branch or worktree of the same repository), whereas /lfg Phase 2 creates its worktree itself with git worktree add from origin/<base>.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/worktree-create.sh#L1-L12",
+          "version": "repo-lines-v1:sha256:e58ef6a64663bd63a5ef56af42cf50cea4287bf14c3c39679766639a6d2d1124:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZTY4MDY4Mjg2ZWU0NTFjOGNmMDU5MTk2YjcxZjBmNjdlYWQ4OGEyNjFkYTk1NTYyMDI4Mjc0YTg5NTg3YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwY2Y0ZmIxZDYxODI0ZmJjMzUxMGNmNGYwYjNlNDA2ODQ3Njc3ZGY5ZmJkOWM5NTUyNThkOWI5YjQ3NmM4MzkifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/worktree-create.sh#L73-L93",
+          "version": "repo-lines-v1:sha256:1663d17f959e491631d797e154e25ce283cabdf43457ab5f9af5e0f0887ff11e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZmM5MGZmOGE0NDE0YzU0NDFkMGY2NzdjNWNiZmRhMzhiNDc0ZTUxYmZkNTU5YTU1NTlkZTBmODc3MDU1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNWJjNjk3YTIzYTE0Yzc5N2UwZTc3MmU5MzBjZTNlZGZhMjY4NmUwOGUyZjRmNGY5ZWJiZmYwNGI2NTFlZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NGFmMzM0MWI0YTc4YWNiZjY1MWIxMjYxYmQ3YWUxMTE3MTM2ZTM1MWY4M2E3NGI5NWJjNmJjZTk5YzRjNDkifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L60-L80",
+          "version": "repo-lines-v1:sha256:8dde1e978666f7d9400fd0cd02a54829fa40f17fcbb0f013667010bcb72cd288:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNTlmZjkwMjcxNmRmOTMyMDYxMTUyNTRmOGIzNzU3YTVhNDcyZGM1NmZlNzlmOTUxNWRiM2FjMDg4OTNkMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmM2UzNmE1ZDRlZjkwZDI4ZWY0ZjY0MWY4ZTkxNTFkODQwY2VjOGYxNTE0NDVhMWYwYmU3ZDRjM2QzOWE4NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5N2EwYWY3MTYwNWU0YTMzOTk4ZjQxZTZjNjRiMWZlYzhkOWU3MTBmYTk2NWU4Y2FkYWY0NDlhNmI5ZWYzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZWUwNDFjYTFiMGNhOTRmMGZkMGNmNzRlNGQwMmNhNzlhYmJkZDA0N2ZjZGJhMWMxN2U5MGUwNmVjZGY0Y2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c80c6db5d7f462e9608c2636acf515c",
+      "statement": "The /lfg Phase 9 finalize order can trip the Stop hook: the gate is refreshed before the learnings commit, a commit moves HEAD so the hook blocks with 'HEAD moved', and an uncommitted learning file leaves the tree dirty so the hook blocks with 'Uncommitted changes present'; the skill does not re-run the gate after its own commit.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/psd-coding-system/scripts/verify-gate-stop-hook.sh#L38-L58",
+          "version": "repo-lines-v1:sha256:3962a44f090159d5be5b91634c051374158dbaa0bfada2539fb67fbd8af113c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhM2U2ZTk5ZDFiZThhNTZkZjRlNWVhMjQ2ZjZlN2M3ZmE1NWNhZGE4YTQxYThhNzFlOWEzNTZlNjY5NDMxYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDNiOWU4ODBhNzc5NzU0OTNkYzdlMzU5MTQ0YzAyOTVhNGY2OTRjZmUwYWY0ZjkyOGMyMjMwN2JjNWMzMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNGRiMmFhMzIxMjg2ZDNiZDNiMDY0NTc1OTgwNmM1N2NlYzkyNWY2MjgzODYzYTQxZGY4ZDliZGVmODUwNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/psd-coding-system/skills/lfg/SKILL.md#L213-L241",
+          "version": "repo-lines-v1:sha256:5313b6f21fe2c1d017c82bef96faf28d26a4b59be881b1c01663bef00027ca90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZmY0YjM1MjEzN2VhMDQ4ZGUwZDExZWY4MmRmN2M1NTM3ODlhZTBkNDBmYjVlNGJjMTg2NDhiZmM3ZTU2NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZDgxMzc3YWZkNjE1YjI4MDZmOTQ5ZmYyYTAyMzkyNmI3OGRkOGI3Y2QwOWU0YWMxZmM2ZTM5MzA2NmZiZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:02:02.378Z"
+    "at": "2026-12-28T08:01:37.831Z"
   }
 }

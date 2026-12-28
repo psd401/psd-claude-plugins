@@ -5,7 +5,7 @@ description: System boundary of the psd-productivity enrollment skill for the P2
 tags: [enrollment, p223, psd-productivity, skill, n8n, google-drive, python, pytest, architecture]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:01:59.203Z
+    at: 2026-12-28T08:01:37.831Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
